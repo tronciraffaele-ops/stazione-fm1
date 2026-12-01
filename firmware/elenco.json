@@ -38,8 +38,8 @@
   "firmware": [
     {
       "nome": "LUMEN",
-      "versione": "1.0.1",
-      "file": "lumen-1.0.1.fwsc",
+      "versione": "1.0.2",
+      "file": "lumen-1.0.2.fwsc",
       "famiglia": "lumen",
       "cosa": "Era SCINTILLA (3.50-3.59), ora riparte dalla 1.0. noctis più leggero: suoni acidi su ogni strumento, arpeggio anche sul LEAD, arpeggi e pattern minimalisti, kit LEGNI e TRIBALE, EVOLVE e CHAOS su AURA, BASS e LEAD.",
       "logo": "logo-lumen.png",
@@ -61,7 +61,7 @@
     },
     {
       "nome": "POLLAIO",
-      "versione": "1.0.1",
+      "versione": "1.0.2",
       "file": "pollaio-1.0.1.fwsc",
       "famiglia": "pollaio",
       "cosa": "LUMEN coi versi dei polli veri: DRUMSTICK (batteria di coccodè), BROODY (versi allungati e FLOCK PARTY, il pollaio che parla da solo, col gallo e la volpe), EGGPEGGIO, CROONSTER, BASSKET.",
