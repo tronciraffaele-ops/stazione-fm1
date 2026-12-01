@@ -3,7 +3,7 @@
 // Usa i moduli di fm1-base (Charles Vestal e altri, MPL-2.0): fm1ota.js (caricamento), fm1pkg.js (pacchetti),
 // fm1ports.js (porte), fm1backup.js (backup e ripristino, tolto da web/backup/index.html).
 import { Updater } from "./fm1ota.js";
-import { productOf, logicalImage } from "./fm1pkg.js";
+import { productOf, logicalImage, checkUfw, sha256hex, stockChecksum } from "./fm1pkg.js";
 import { makePB } from "./fm1backup.js";
 
 const $ = (id) => document.getElementById(id);
@@ -59,7 +59,11 @@ let LIST = null, access = null, busy = false;
 function say(html, kind = "") { const s = $("stato"); s.innerHTML = html; s.dataset.kind = kind; }
 function bar(v) { const b = $("barra"); b.hidden = v == null; if (v != null) b.value = v; }
 function log(t) { const l = $("diario"); l.textContent += t + "\n"; l.scrollTop = l.scrollHeight; }
-function setBusy(on) { busy = on; document.querySelectorAll("button[data-fw], #leggi").forEach((b) => { b.disabled = on; }); }
+function setBusy(on) {
+  busy = on;
+  document.querySelectorAll("button[data-fw], #leggi, #copia").forEach((b) => { b.disabled = on; });
+  if ($("stockgo")) $("stockgo").disabled = on || !stock;
+}
 
 async function midi() {
   if (!navigator.requestMIDIAccess) throw new Error("Questo browser non ha il MIDI per le pagine web. Apri la pagina in Chrome (su Android) o in Chrome o Edge sul computer.");
@@ -73,6 +77,18 @@ const famOf = (identity) => {
   for (const [k, f] of Object.entries(LIST.famiglie)) if (identity && identity.startsWith(f.id)) return { key: k, ...f };
   return null;
 };
+const IS_STOCK = (p) => /^FM-1_0\d\d$/.test(p || "") && p !== "FM-1_099";
+// i nomi dei firmware che non sono in elenco (quelli che conosciamo)
+function nameOf(identity) {
+  if (!identity) return "nessun FM-1 trovato";
+  const fw = fwOf(identity);
+  if (fw) return `${fw.nome} ${fw.versione}`;
+  if (IS_STOCK(identity)) return `firmware originale M-VAVE (V${parseInt(identity.slice(5), 10)})`;
+  if (/^ota-/i.test(identity)) return "modalità aggiornamento (un caricamento interrotto)";
+  const fam = famOf(identity);
+  if (fam) return `${fam.nome} (${identity})`;
+  return `un altro firmware (${identity})`;
+}
 const fwOf = (identity) => LIST.firmware.find((f) => f.product === identity) || null;
 const pbOf = (fam) => makePB({ name: fam.nome, id: fam.id, magic: fam.magic, version: fam.version, ext: fam.ext });
 
@@ -88,7 +104,8 @@ function dateText(ms) { return new Date(ms).toLocaleString("it-IT", { day: "nume
 
 async function showNow(identity) {
   const fw = fwOf(identity), fam = famOf(identity);
-  $("ora").textContent = identity ? (fw ? `${fw.nome} ${fw.versione}` : fam ? `${fam.nome} (${identity})` : identity) : "nessun FM-1 trovato";
+  $("ora").textContent = nameOf(identity);
+  $("ora").dataset.found = identity ? "1" : "";
   document.querySelectorAll(".fw").forEach((c) => c.classList.toggle("attuale", !!fw && c.dataset.product === fw.product));
 }
 
@@ -121,6 +138,25 @@ async function restoreNow(acc, fam, rec) {
   } finally { dev.link.close(); bar(null); }
 }
 
+// ---- il firmware originale M-VAVE, scelto dal telefono (non si può mettere online: è di M-VAVE) ----
+let stock = null;
+async function pickStock(file) {
+  stock = null; $("stockgo").disabled = true;
+  if (!file) return;
+  try {
+    const raw = new Uint8Array(await file.arrayBuffer());
+    const product = productOf(raw);
+    if (!IS_STOCK(product)) { say("Questo file non è il firmware originale M-VAVE. Scarica FM-1.fwsc dal link qui sopra.", "err"); return; }
+    try { checkUfw(logicalImage(raw)); } catch (_) { say("Il file è rovinato: scaricalo di nuovo.", "err"); return; }
+    const hex = await sha256hex(raw);
+    let known = false;
+    try { known = stockChecksum(product, raw.length, hex); } catch (_) { say("Il file dice di essere di M-VAVE ma è stato cambiato: non lo carico.", "err"); return; }
+    stock = { nome: "originale M-VAVE", versione: "V" + parseInt(product.slice(5), 10), raw, product, sha256: hex };
+    $("stockgo").disabled = busy;
+    say(`Pronto: firmware originale M-VAVE ${esc(stock.versione)}${known ? ", controllato" : " (versione che non conosco: l'FM-1 lo controlla da sé)"}. Premi «Rimetti l'originale».`, "ok");
+  } catch (e) { say(esc(e.message), "err"); }
+}
+
 // ---- cambiare firmware ----
 async function cambia(target) {
   if (busy) return;
@@ -132,7 +168,7 @@ async function cambia(target) {
     say("Cerco l'FM-1&hellip; Collegalo con un cavo USB per dati.");
     identity = await chi(up);
     const ota = identity ? null : await up.find((id) => IS_OTA(id));
-    const famNow = famOf(identity), famNew = { key: target.famiglia, ...LIST.famiglie[target.famiglia] };
+    const famNow = famOf(identity), famNew = target.famiglia ? { key: target.famiglia, ...LIST.famiglie[target.famiglia] } : null;
     if (!identity && !ota) throw new Error("Non trovo l'FM-1. Usa un cavo USB per dati (non solo di ricarica), accendilo e chiudi le altre app che usano il suo MIDI.");
     await showNow(identity);
 
@@ -141,10 +177,14 @@ async function cambia(target) {
     else if (identity) log(`firmware attuale ${identity}: non è in elenco, le sue scene non vengono copiate`);
 
     // 2. il firmware nuovo
-    say(`Scarico ${esc(target.nome)} ${esc(target.versione)}&hellip;`);
-    const r = await fetch("firmware/" + target.file, { cache: "no-cache" });
-    if (!r.ok) throw new Error(`Il file di ${target.nome} non si è scaricato (${r.status}). Ricarica la pagina.`);
-    const bytes = new Uint8Array(await r.arrayBuffer()), product = productOf(bytes), img = logicalImage(bytes);
+    let bytes = target.raw;
+    if (!bytes) {
+      say(`Scarico ${esc(target.nome)} ${esc(target.versione)}&hellip;`);
+      const r = await fetch("firmware/" + target.file, { cache: "no-cache" });
+      if (!r.ok) throw new Error(`Il file di ${target.nome} non si è scaricato (${r.status}). Ricarica la pagina.`);
+      bytes = new Uint8Array(await r.arrayBuffer());
+    }
+    const product = productOf(bytes), img = logicalImage(bytes);
     say(`Carico ${esc(target.nome)} ${esc(target.versione)}. Non staccare il cavo.`);
     bar(0);
     const step = (k, a, b, pct) => {
@@ -155,14 +195,16 @@ async function cambia(target) {
       if (k !== "write") log(`${k} ${a ?? ""}`);
     };
     if (ota) { ota.link.close(); if (!(await up.resume(img, step, product))) throw new Error("Il caricamento si è fermato. Premi di nuovo il firmware: riprende da dove era."); }
-    else await up.install(img, product, step);
+    else await up.install(img, product, step, target.sha256);
     bar(null); $("dettaglio").textContent = "";
     identity = product;
     await showNow(identity);
     log(`installato ${product}`);
 
     // 3. le scene del firmware nuovo (stessa famiglia: sono già lì)
-    if (famNow && famNow.key === famNew.key) {
+    if (!famNew) {
+      say(`Fatto: l'FM-1 ora ha il <b>firmware originale M-VAVE</b>. Le scene di prima sono nel telefono, qui sotto.`, "ok");
+    } else if (famNow && famNow.key === famNew.key) {
       say(`Fatto: l'FM-1 ora ha <b>${esc(target.nome)} ${esc(target.versione)}</b>. Le scene sono rimaste dove erano (stessa famiglia).`, "ok");
     } else {
       const rec = await sceneGet(famNew.key);
@@ -177,7 +219,8 @@ async function cambia(target) {
     }
   } catch (e) {
     bar(null); $("dettaglio").textContent = "";
-    say(esc(e && e.message || e), "err");
+    if (target.raw && e && e.code === "mismatch") { say("Fatto: l'FM-1 è ripartito con il firmware originale M-VAVE.", "ok"); identity = null; }
+    else say(esc(e && e.message || e), "err");
     log(String(e && e.stack || e));
   } finally {
     setBusy(false);
@@ -186,6 +229,34 @@ async function cambia(target) {
 }
 
 // ---- le scene nel telefono ----
+async function backupButton() {
+  if (busy) return; setBusy(true);
+  try {
+    const acc = await midi(); say("Cerco l'FM-1&hellip;");
+    const id = await chi(new Updater(acc, log)); await showNow(id);
+    const fam = famOf(id);
+    if (!id) throw new Error("Non trovo l'FM-1: cavo USB per dati, FM-1 acceso.");
+    if (!fam) throw new Error(`Sull'FM-1 c'è ${nameOf(id)}: le sue scene questa pagina non le sa copiare.`);
+    await backupNow(acc, fam);
+    say(`Scene di ${esc(fam.nome)} copiate nel telefono.`, "ok");
+  } catch (e) { say(esc(e.message), "err"); } finally { setBusy(false); await listScene(); }
+}
+async function restoreFile(file) {
+  if (!file || busy) return;
+  const raw = new Uint8Array(await file.arrayBuffer());
+  const ext = (file.name.split(".").pop() || "").toLowerCase();
+  const ent = Object.entries(LIST.famiglie).find(([, f]) => f.ext === ext);
+  if (!ent) { say(`Non so di che firmware sia «${esc(file.name)}». Scegli un file .${esc(Object.values(LIST.famiglie).map((f) => f.ext).join(" o ."))}.`, "err"); return; }
+  const [k, f] = ent, pb = pbOf({ key: k, ...f });
+  let image;
+  try { image = pb.split(raw).image; pb.parse(image); } catch (e) { say(`«${esc(file.name)}» è rovinato: ${esc(e.message)}`, "err"); return; }
+  setBusy(true);
+  try {
+    const acc = await midi();
+    if (await restoreNow(acc, { key: k, ...f }, { image, when: file.lastModified || Date.now() })) say(`Scene di «${esc(file.name)}» rimesse.`, "ok"); else say("Scene lasciate come erano.");
+  } catch (e) { say(esc(e.message), "err"); } finally { setBusy(false); }
+}
+
 async function listScene() {
   const box = $("scene"); box.innerHTML = "";
   for (const [k, f] of Object.entries(LIST.famiglie)) {
@@ -229,6 +300,10 @@ async function start() {
     b.onclick = () => cambia(f);
     c.append(b); grid.append(c);
   }
+  $("copia").onclick = backupButton;
+  $("dafile").onchange = (e) => { restoreFile(e.target.files && e.target.files[0]); e.target.value = ""; };
+  $("stockfile").onchange = (e) => pickStock(e.target.files && e.target.files[0]);
+  $("stockgo").onclick = () => { if (stock) cambia(stock); };
   $("leggi").onclick = async () => {
     if (busy) return; setBusy(true);
     try { const acc = await midi(); say("Cerco l'FM-1&hellip;"); const id = await chi(new Updater(acc, log)); await showNow(id); say(id ? "Trovato." : "Non trovo l'FM-1: cavo USB per dati, FM-1 acceso.", id ? "ok" : "err"); }

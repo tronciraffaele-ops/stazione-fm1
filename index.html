@@ -52,6 +52,15 @@ button:focus-visible { outline: 3px solid var(--fg); outline-offset: 2px; }
 button.piccolo, #leggi { background: transparent; color: var(--fg); border: 1px solid var(--line); padding: 8px 12px; font-size: 14px; }
 #scene { display: flex; flex-direction: column; gap: 8px; }
 .riga { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.grande { margin: 0; font-family: var(--display); font-size: 22px; font-weight: 800; color: #fff; }
+#ora[data-found=""] { color: #ffb4a8; }
+.etichetta { opacity: 0.8; }
+.nota { margin: 0; color: var(--dim); font-size: 14px; }
+section { display: flex; flex-direction: column; gap: 10px; }
+.fw ol { color: var(--fg); }
+.fw a { color: var(--accent); }
+label.file { display: inline-flex; align-items: center; cursor: pointer; border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; font: 600 14px var(--display); }
+label.file input { display: none; }
 .riga span { display: block; color: var(--dim); font-size: 14px; }
 .azioni { display: flex; gap: 8px; flex-wrap: wrap; }
 ol { margin: 0; padding-left: 20px; color: var(--dim); display: flex; flex-direction: column; gap: 4px; }
@@ -69,7 +78,8 @@ footer { font-size: 13px; color: var(--dim); }
   </header>
 
   <section class="schermo" aria-live="polite">
-    <div class="ora"><span>Sull'FM-1: <b id="ora">non ancora letto</b></span><button id="leggi" type="button">Leggi</button></div>
+    <div class="ora"><span class="etichetta">Sul tuo FM-1 ora c'è</span><button id="leggi" type="button">Leggi</button></div>
+    <p class="grande" id="ora">non ancora letto</p>
     <p id="stato">Collega l'FM-1 e premi un firmware.</p>
     <p id="dettaglio"></p>
     <progress id="barra" max="100" hidden></progress>
@@ -81,8 +91,34 @@ footer { font-size: 13px; color: var(--dim); }
   </section>
 
   <section>
-    <h2>Scene salvate nel telefono</h2>
+    <h2>Scene e preset</h2>
+    <p class="nota">Le scene e i preset che salvi sull'FM-1 restano sull'FM-1. Da qui ne fai una copia nel telefono e la rimetti quando vuoi. Cambiando firmware la pagina la fa da sola.</p>
+    <div class="azioni"><button id="copia" type="button">Copia le scene nel telefono</button>
+      <label class="file piccolo">Rimetti da un file&hellip;<input type="file" id="dafile"></label></div>
     <div id="scene"></div>
+  </section>
+
+  <section>
+    <h2>Firmware originale M-VAVE</h2>
+    <div class="fw">
+      <p>Rimette il firmware con cui è nato l'FM-1. Il file è di M-VAVE e non si può mettere su questa pagina: lo scarichi tu dal loro sito e lo scegli qui.</p>
+      <ol>
+        <li>Scarica <a href="https://yms-file-store.oss-cn-hongkong.aliyuncs.com/software/firmware/FM-1.fwsc" target="_blank" rel="noopener">FM-1.fwsc</a> (il file ufficiale M-VAVE).</li>
+        <li><label for="stockfile">Sceglilo:</label> <input type="file" id="stockfile" accept=".fwsc"></li>
+        <li>Collega l'FM-1 e premi il pulsante. Prima la pagina copia le scene di quello che c'è.</li>
+      </ol>
+      <button id="stockgo" type="button" disabled>Rimetti l'originale</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Se l'FM-1 non parte più</h2>
+    <div class="fw">
+      <p><b>1. Modalità sicura.</b> Se un firmware si blocca due volte di fila all'accensione, l'FM-1 si avvia da solo in <b>SAFE MODE</b>: niente suono, ma l'USB funziona. Collegalo e carica un firmware da questa pagina. Sull'FM-1: PLAY riprova ad avviare, REC lo mette in modalità aggiornamento.</p>
+      <p><b>2. Modalità aggiornamento.</b> Se un caricamento si interrompe (cavo staccato, batteria), l'FM-1 resta in modalità aggiornamento e qui compare «modalità aggiornamento». Premi di nuovo il firmware che volevi: riprende da dove era.</p>
+      <p><b>3. Reset profondo (hard reset).</b> Solo se lo schermo resta nero e la pagina non lo trova più. Spegni l'FM-1, <b>tieni premuto OCT−</b> mentre lo accendi, collega l'USB e lascia il tasto. Lo schermo resta nero: è normale. In questa modalità l'FM-1 non è un dispositivo MIDI e il telefono non basta. Serve un computer con <a href="https://github.com/SikkenWorks" target="_blank" rel="noopener">FM1 Recovery</a> (Windows) o <a href="https://github.com/Quixotic7/MvaveFM1Unbricker" target="_blank" rel="noopener">MvaveFM1Unbricker</a>, che rimettono il firmware originale V15. Poi da qui ricarichi i tuoi.</p>
+      <p class="nota">Le scene dei firmware stanno nella memoria dell'FM-1: un reset profondo può cancellarle. Per questo conviene tenerne sempre una copia nel telefono.</p>
+    </div>
   </section>
 
   <section>
