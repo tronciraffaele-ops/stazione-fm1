@@ -86,7 +86,7 @@ function verOf(identity, fam) {
 }
 const vnum = (v) => v[0] * 10000 + v[1] * 100 + v[2];
 const vparse = (t) => t.split(".").map((x) => parseInt(x, 10));
-// quale firmware dell'elenco è, anche se la sua versione non c'è più: dalla serie (SCINTILLA 3.50 .. , noctis prima)
+// quale firmware dell'elenco è, anche se la sua versione non c'è più: dalla serie (LUMEN, già SCINTILLA, 3.50 .. , noctis prima)
 function serieOf(identity) {
   const fam = famOf(identity);
   if (!fam) return null;
@@ -321,7 +321,7 @@ async function start() {
   try {
     LIST = await (await fetch("firmware/elenco.json", { cache: "no-cache" })).json();
   } catch (e) { say("L'elenco dei firmware non si è caricato. Ricarica la pagina.", "err"); return; }
-  LIST.firmware.sort((a, b) => (a.ordine ?? 50) - (b.ordine ?? 50));   /* (SCINTILLA sempre in cima: «ordine» in elenco.json) */
+  LIST.firmware.sort((a, b) => (a.ordine ?? 50) - (b.ordine ?? 50));   /* (LUMEN sempre in cima: «ordine» in elenco.json) */
   const grid = $("lista");
   for (const f of LIST.firmware) {
     try { const b = new Uint8Array(await (await fetch("firmware/" + f.file)).arrayBuffer()); f.product = productOf(b); f.size = b.length; } catch (_) { f.product = ""; }
