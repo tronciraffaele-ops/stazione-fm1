@@ -294,11 +294,12 @@ async function start() {
   for (const f of LIST.firmware) {
     try { const b = new Uint8Array(await (await fetch("firmware/" + f.file)).arrayBuffer()); f.product = productOf(b); f.size = b.length; } catch (_) { f.product = ""; }
     const c = document.createElement("article"); c.className = "fw"; c.dataset.product = f.product;
-    c.innerHTML = `<h3>${esc(f.nome)} <small>${esc(f.versione)}</small></h3><p>${esc(f.cosa)}</p>` +
-      `<p class="meta">${esc(LIST.famiglie[f.famiglia].nome)} · scene ${esc(LIST.famiglie[f.famiglia].ext)} · <span class="tag">in uso</span></p>`;
+    c.innerHTML = (f.logo ? `<img class="logo" src="firmware/${esc(f.logo)}" alt="La schermata d'avvio di ${esc(f.nome)}" width="240" height="240">` : "") +
+      `<div class="testo"><h3>${esc(f.nome)} <small>${esc(f.versione)}</small></h3><p>${esc(f.cosa)}</p>` +
+      `<p class="meta">${esc(LIST.famiglie[f.famiglia].nome)} · scene ${esc(LIST.famiglie[f.famiglia].ext)} · <span class="tag">in uso</span></p></div>`;
     const b = document.createElement("button"); b.textContent = `Carica ${f.nome}`; b.dataset.fw = f.file;
     b.onclick = () => cambia(f);
-    c.append(b); grid.append(c);
+    c.querySelector(".testo").append(b); grid.append(c);
   }
   $("copia").onclick = backupButton;
   $("dafile").onchange = (e) => { restoreFile(e.target.files && e.target.files[0]); e.target.value = ""; };
