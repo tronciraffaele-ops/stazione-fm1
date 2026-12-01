@@ -217,8 +217,20 @@ async function cambia(target) {
     else await up.install(img, product, step, target.sha256);
     bar(null); $("dettaglio").textContent = "";
     identity = product;
-    await showNow(identity);
     log(`installato ${product}`);
+    // 2b. i suoni che stanno fuori dal firmware (POLLAIO: i versi dei polli), se il caricatore non li ha già scritti
+    if (target.risorse) {
+      say(`Scrivo ${esc(target.risorse_cosa || "i suoni")} di ${esc(target.nome)}. Non staccare il cavo.`);
+      const r = await fetch("firmware/" + target.risorse, { cache: "no-cache" });
+      if (!r.ok) throw new Error(`Il file dei suoni di ${target.nome} non si è scaricato (${r.status}). Ricarica la pagina e riprova.`);
+      const region = new Uint8Array(await r.arrayBuffer());
+      bar(0);
+      const code = await up.installRes(region, product, (pct) => { bar(Math.min(99, pct)); $("dettaglio").textContent = `suoni ${Math.floor(pct)}%`; });
+      bar(null); $("dettaglio").textContent = "";
+      if (code) throw new Error(`${target.nome} è caricato, ma i suoni non si sono scritti (codice ${code}). Premi di nuovo ${target.nome}: riprova.`);
+      log(`suoni scritti`);
+    }
+    await showNow(identity);
 
     // 3. le scene del firmware nuovo (stessa famiglia: sono già lì)
     if (!famNew) {

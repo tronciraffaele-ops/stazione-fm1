@@ -7,9 +7,31 @@
       "version": 1,
       "ext": "noctis",
       "nota": "SCINTILLA e noctis-bt usano le stesse scene: passando dall'uno all'altro restano dove sono."
+    },
+    "pollaio": {
+      "nome": "POLLAIO",
+      "id": "FM-1_61",
+      "magic": "PLBK",
+      "version": 1,
+      "ext": "pollaio",
+      "nota": "POLLAIO ha scene sue: quelle di SCINTILLA e noctis restano nel telefono e tornano quando rimetti uno dei due."
     }
   },
   "firmware": [
+    {
+      "nome": "POLLAIO",
+      "versione": "1.0.0",
+      "file": "pollaio-1.0.0.fwsc",
+      "famiglia": "pollaio",
+      "cosa": "SCINTILLA coi versi dei polli veri: DRUMSTICK (batteria di coccodè), BROODY (versi allungati e FLOCK PARTY, il pollaio che parla da solo, col gallo e la volpe), EGGPEGGIO, CROONSTER, BASSKET.",
+      "logo": "logo-pollaio.png",
+      "risorse": "pollaio-1.0.0-res.bin",
+      "risorse_cosa": "i versi dei polli",
+      "serie": [
+        "1.0.0",
+        "1.99.99"
+      ]
+    },
     {
       "nome": "SCINTILLA",
       "versione": "3.53.1",
