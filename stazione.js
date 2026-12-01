@@ -331,7 +331,13 @@ async function start() {
       `<p class="meta">${esc(LIST.famiglie[f.famiglia].nome)} · scene ${esc(LIST.famiglie[f.famiglia].ext)} · <span class="tag">in uso</span></p></div>`;
     const b = document.createElement("button"); b.textContent = `Carica ${f.nome}`; b.dataset.fw = f.file;
     b.onclick = () => cambia(f);
-    c.querySelector(".testo").append(b); grid.append(c);
+    c.querySelector(".testo").append(b);
+    if (f.guida) {                        /* la guida PDF, sempre quella della versione in elenco */
+      const g = document.createElement("a"); g.className = "guida"; g.href = f.guida; g.target = "_blank"; g.rel = "noopener";
+      g.textContent = `Guida PDF di ${f.nome} ${f.versione}`;
+      c.querySelector(".testo").append(g);
+    }
+    grid.append(c);
   }
   $("copia").onclick = backupButton;
   $("dafile").onchange = (e) => { restoreFile(e.target.files && e.target.files[0]); e.target.value = ""; };

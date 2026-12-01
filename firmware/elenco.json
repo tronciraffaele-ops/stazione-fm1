@@ -20,8 +20,8 @@
   "firmware": [
     {
       "nome": "SCINTILLA",
-      "versione": "3.56.0",
-      "file": "scintilla-3.56.0.fwsc",
+      "versione": "3.57.0",
+      "file": "scintilla-3.57.0.fwsc",
       "famiglia": "noctis",
       "cosa": "noctis più leggero: suoni acidi su ogni strumento, arpeggio anche sul LEAD, arpeggi e pattern minimalisti, kit LEGNI e TRIBALE, EVOLVE e CHAOS su AURA, BASS e LEAD.",
       "logo": "logo-scintilla.png",
@@ -29,7 +29,8 @@
         "3.50.0",
         "3.99.99"
       ],
-      "ordine": 1
+      "ordine": 1,
+      "guida": "guide/scintilla.pdf"
     },
     {
       "nome": "POLLAIO",
@@ -57,7 +58,8 @@
         "0.0.0",
         "3.49.99"
       ],
-      "ordine": 9
+      "ordine": 9,
+      "guida": "guide/noctis-bt.pdf"
     }
   ]
 }
