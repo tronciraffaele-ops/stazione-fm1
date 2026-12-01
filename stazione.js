@@ -321,6 +321,7 @@ async function start() {
   try {
     LIST = await (await fetch("firmware/elenco.json", { cache: "no-cache" })).json();
   } catch (e) { say("L'elenco dei firmware non si è caricato. Ricarica la pagina.", "err"); return; }
+  LIST.firmware.sort((a, b) => (a.ordine ?? 50) - (b.ordine ?? 50));   /* (SCINTILLA sempre in cima: «ordine» in elenco.json) */
   const grid = $("lista");
   for (const f of LIST.firmware) {
     try { const b = new Uint8Array(await (await fetch("firmware/" + f.file)).arrayBuffer()); f.product = productOf(b); f.size = b.length; } catch (_) { f.product = ""; }
