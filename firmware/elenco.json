@@ -38,8 +38,8 @@
   "firmware": [
     {
       "nome": "LUMEN",
-      "versione": "1.0.0",
-      "file": "lumen-1.0.0.fwsc",
+      "versione": "1.0.1",
+      "file": "lumen-1.0.1.fwsc",
       "famiglia": "lumen",
       "cosa": "Era SCINTILLA (3.50-3.59), ora riparte dalla 1.0. noctis più leggero: suoni acidi su ogni strumento, arpeggio anche sul LEAD, arpeggi e pattern minimalisti, kit LEGNI e TRIBALE, EVOLVE e CHAOS su AURA, BASS e LEAD.",
       "logo": "logo-lumen.png",
