@@ -79,10 +79,29 @@ const famOf = (identity) => {
 };
 const IS_STOCK = (p) => /^FM-1_0\d\d$/.test(p || "") && p !== "FM-1_099";
 // i nomi dei firmware che non sono in elenco (quelli che conosciamo)
+// la versione nell'identità: FM-1_48 + XXYYZZ -> [X, Y, Z] (una build di prova, FM-1_4800: null)
+function verOf(identity, fam) {
+  const d = identity.slice(fam.id.length);
+  return /^\d{6}$/.test(d) ? [0, 2, 4].map((i) => parseInt(d.slice(i, i + 2), 10)) : null;
+}
+const vnum = (v) => v[0] * 10000 + v[1] * 100 + v[2];
+const vparse = (t) => t.split(".").map((x) => parseInt(x, 10));
+// quale firmware dell'elenco è, anche se la sua versione non c'è più: dalla serie (SCINTILLA 3.50 .. , noctis prima)
+function serieOf(identity) {
+  const fam = famOf(identity);
+  if (!fam) return null;
+  const v = verOf(identity, fam);
+  if (!v) return null;
+  const fw = LIST.firmware.find((f) => f.famiglia === fam.key && f.serie &&
+    vnum(v) >= vnum(vparse(f.serie[0])) && vnum(v) <= vnum(vparse(f.serie[1])));
+  return fw ? { fw, ver: v.join(".") } : null;
+}
 function nameOf(identity) {
   if (!identity) return "nessun FM-1 trovato";
   const fw = fwOf(identity);
   if (fw) return `${fw.nome} ${fw.versione}`;
+  const se = serieOf(identity);
+  if (se) return `${se.fw.nome} ${se.ver}` + (vnum(vparse(se.ver)) < vnum(vparse(se.fw.versione)) ? ` (qui c'è la ${se.fw.versione})` : "");
   if (IS_STOCK(identity)) return `firmware originale M-VAVE (V${parseInt(identity.slice(5), 10)})`;
   if (/^ota-/i.test(identity)) return "modalità aggiornamento (un caricamento interrotto)";
   const fam = famOf(identity);
@@ -103,7 +122,7 @@ async function chi(up) {
 function dateText(ms) { return new Date(ms).toLocaleString("it-IT", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); }
 
 async function showNow(identity) {
-  const fw = fwOf(identity), fam = famOf(identity);
+  const se = identity ? serieOf(identity) : null, fw = fwOf(identity) || (se && se.fw);
   $("ora").textContent = nameOf(identity);
   $("ora").dataset.found = identity ? "1" : "";
   document.querySelectorAll(".fw").forEach((c) => c.classList.toggle("attuale", !!fw && c.dataset.product === fw.product));
