@@ -12,10 +12,10 @@
   "firmware": [
     {
       "nome": "SCINTILLA",
-      "versione": "3.52.0",
-      "file": "scintilla-3.52.0.fwsc",
+      "versione": "3.53.0",
+      "file": "scintilla-3.53.0.fwsc",
       "famiglia": "noctis",
-      "cosa": "noctis più leggero, con i suoni acidi su ogni strumento, l'arpeggiatore anche sul LEAD, arpeggi minimalisti (MODULI, SFASATO, ADDITIVO, PULSO…) e il volume del LEAD con OCT+ e K4.",
+      "cosa": "noctis più leggero, con i suoni acidi su ogni strumento, l'arpeggiatore anche sul LEAD, arpeggi minimalisti, EVOLVE e CHAOS su AURA, BASS e LEAD, il volume del LEAD con OCT+ e K4.",
       "logo": "logo-scintilla.png"
     },
     {
