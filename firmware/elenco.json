@@ -34,18 +34,19 @@
     },
     {
       "nome": "POLLAIO",
-      "versione": "1.0.0",
-      "file": "pollaio-1.0.0.fwsc",
+      "versione": "1.0.1",
+      "file": "pollaio-1.0.1.fwsc",
       "famiglia": "pollaio",
       "cosa": "SCINTILLA coi versi dei polli veri: DRUMSTICK (batteria di coccodè), BROODY (versi allungati e FLOCK PARTY, il pollaio che parla da solo, col gallo e la volpe), EGGPEGGIO, CROONSTER, BASSKET.",
       "logo": "logo-pollaio.png",
-      "risorse": "pollaio-1.0.0-res.bin",
+      "risorse": "pollaio-1.0.1-res.bin",
       "risorse_cosa": "i versi dei polli",
       "serie": [
         "1.0.0",
         "1.99.99"
       ],
-      "ordine": 2
+      "ordine": 2,
+      "guida": "guide/pollaio.pdf"
     },
     {
       "nome": "noctis-bt",
