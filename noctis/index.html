@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NOCTIS</title>
+<meta name="theme-color" content="#121417">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icona-192.png">
+<link rel="apple-touch-icon" href="icona-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* the studio's shelf: one card per synth, its screen as the picture, three things to do with it */
+:root { --bg: #121417; --panel: #1a1d22; --panel2: #20242a; --line: #2c3038; --fg: #e9e6df; --mute: #9a958b;
+  --teal: #6cc4a8; --flame: #f0a35e; --flame2: #ffd28a;
+  --pix: "Press Start 2P", ui-monospace, monospace; --body: "Atkinson Hyperlegible", -apple-system, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace; color-scheme: dark }
+* { box-sizing: border-box }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.55 var(--body) }
+.in { max-width: 980px; margin: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+header { padding-top: calc(env(safe-area-inset-top, 0px) + 34px); padding-bottom: 8px }
+.marca { display: flex; align-items: center; gap: 16px }
+.marca img { width: 56px; height: 56px; image-rendering: pixelated; border-radius: 12px; border: 1px solid var(--line) }
+h1 { font: 22px/1.4 var(--pix); letter-spacing: 6px; margin: 0 }
+.sotto { font: 500 12px var(--mono); color: var(--mute); letter-spacing: 1px; margin-top: 6px }
+.intro { color: #d6d2ca; max-width: 62ch; margin: 22px 0 6px }
+.sezione { font: 9px var(--pix); color: var(--mute); letter-spacing: 1px; margin: 30px 0 14px }
+.lista { display: grid; gap: 18px; padding-bottom: 40px }
+.synth { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
+  display: grid; grid-template-columns: 200px minmax(0, 1fr) }
+.synth .schermo { background: #000; display: grid; place-items: center }
+.synth .schermo img { width: 100%; max-width: 200px; aspect-ratio: 1; image-rendering: pixelated; display: block }
+.corpo { padding: 18px 20px; min-width: 0 }
+.riga { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap }
+h2 { font: 14px/1.5 var(--pix); margin: 0; letter-spacing: 1px; color: var(--flame2) }
+.ver { font: 700 12px var(--mono); color: var(--teal); background: var(--panel2); border-radius: 6px; padding: 2px 8px }
+.cosa { color: #d6d2ca; margin: 10px 0 16px; font-size: 16px }
+.azioni { display: flex; gap: 8px; flex-wrap: wrap }
+.azioni a { font: 700 13px var(--mono); text-decoration: none; padding: 10px 13px; border-radius: 10px; border: 1px solid var(--line);
+  color: var(--fg); background: var(--panel2); display: inline-flex; gap: 6px; align-items: center }
+.azioni a:hover { border-color: var(--teal) }
+.azioni a.sim { background: var(--flame); color: #1a0f06; border-color: var(--flame) }
+.azioni a.sim:hover { background: var(--flame2) }
+.azioni a.carica { color: var(--teal) }
+.vuoto { color: var(--mute) }
+footer { color: var(--mute); font-size: 14px; border-top: 1px solid var(--line); padding-block: 20px calc(env(safe-area-inset-bottom, 0px) + 30px) }
+footer a { color: var(--mute) }
+:focus-visible { outline: 2px solid var(--flame); outline-offset: 2px }
+@media (max-width: 620px) {
+  .synth { grid-template-columns: 1fr }
+  .synth .schermo img { max-width: 240px }
+  h1 { font-size: 18px; letter-spacing: 4px }
+}
+</style></head>
+<body>
+<header class="in">
+  <div class="marca"><img src="icona-192.png" alt=""><div><h1>NOCTIS</h1><div class="sotto">FIRMWARE PER M-VAVE FM-1</div></div></div>
+  <p class="intro">I synth dello studio, tutti in un posto. Per ognuno trovi il simulatore da provare qui nel telefono, la guida, e il pulsante per caricarlo sull'FM-1 con la Stazione.</p>
+</header>
+<main class="in">
+  <div class="sezione">I SYNTH</div>
+  <div class="lista" id="lista"><p class="vuoto">Carico l'elenco…</p></div>
+</main>
+<footer class="in">
+  Si caricano con la <a href="../">Stazione FM-1</a> (Chrome su Android, cavo USB-C per dati). Il codice di LUMEN è su
+  <a href="https://github.com/tronciraffaele-ops/lumen-fm1" target="_blank" rel="noopener">GitHub</a>. Costruiti su FRASIL di Styves Goupil e fm1-base.
+</footer>
+<script>
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const url = (p) => "../" + p;
+fetch("../firmware/elenco.json", { cache: "no-cache" }).then((r) => r.json()).then((L) => {
+  const fw = L.firmware.slice().sort((a, b) => (a.ordine ?? 50) - (b.ordine ?? 50));
+  document.getElementById("lista").innerHTML = fw.map((f) => {
+    const a = [];
+    if (f.simulatore) a.push(`<a class="sim" href="${esc(url(f.simulatore))}">▶ Simulatore</a>`);
+    if (f.guida_web) a.push(`<a href="${esc(url(f.guida_web))}">Guida</a>`);
+    if (f.guida) a.push(`<a href="${esc(url(f.guida))}" target="_blank" rel="noopener">Guida PDF</a>`);
+    if (f.guida_en) a.push(`<a href="${esc(url(f.guida_en))}" target="_blank" rel="noopener">Guide EN</a>`);
+    a.push(`<a class="carica" href="../">Carica sull'FM-1</a>`);
+    return `<article class="synth"><div class="schermo"><img src="${esc(url("firmware/" + f.logo))}" alt="Schermata di ${esc(f.nome)}"></div>` +
+      `<div class="corpo"><div class="riga"><h2>${esc(f.nome)}</h2><span class="ver">${esc(f.versione)}</span></div>` +
+      `<p class="cosa">${esc(f.cosa)}</p><div class="azioni">${a.join("")}</div></div></article>`;
+  }).join("");
+}).catch(() => { document.getElementById("lista").innerHTML = '<p class="vuoto">Non riesco a leggere l\'elenco dei firmware. Controlla la connessione e ricarica.</p>'; });
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("../sw.js", { scope: "../" }).catch(() => {});
+</script>
+</body></html>
