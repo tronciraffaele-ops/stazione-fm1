@@ -33,6 +33,14 @@
       "version": 1,
       "ext": "pollaio",
       "nota": "POLLAIO ha scene sue: quelle di LUMEN e noctis restano nel telefono e tornano quando rimetti uno dei due."
+    },
+    "farfyson": {
+      "nome": "FARFY-SON",
+      "id": "FM-1_62",
+      "magic": "FSBK",
+      "version": 1,
+      "ext": "farfyson",
+      "nota": "FARFY-SON ha scene sue: quelle di LUMEN, noctis e POLLAIO restano nel telefono e tornano quando rimetti uno di loro."
     }
   },
   "firmware": [
@@ -88,6 +96,20 @@
       ],
       "ordine": 9,
       "guida": "guide/noctis-bt.pdf"
+    },
+    {
+      "nome": "FARFY-SON",
+      "versione": "1.0.0",
+      "file": "farfy-son-1.0.0.fwsc",
+      "famiglia": "farfyson",
+      "cosa": "Le tastiere italiane degli anni '60 e '70 in sintesi: organi combo a linguette (Farfisa, Welson, Eko, Elka), string machine, synth italiani, piani elettrici, organetti e fisarmoniche, l'unità ritmica con l'accompagnamento a un dito e una drum machine. Sei temi colore.",
+      "logo": "logo-farfy-son.png",
+      "serie": [
+        "1.0.0",
+        "99.99.99"
+      ],
+      "ordine": 3,
+      "guida": "guide/farfy-son.pdf"
     }
   ]
 }
