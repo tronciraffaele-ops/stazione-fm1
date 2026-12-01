@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Stazione FM-1</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#d8452b">
+<link rel="icon" href="icona-192.png">
+<meta name="description" content="Cambia il firmware dell'FM-1 dal telefono: salva le scene, carica, rimette le scene.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* layout: una colonna da telefono, le schede dei firmware come cartucce, lo stato in alto sempre visibile */
+:root {
+  --bg: #ecebe6; --panel: #f7f6f2; --fg: #1d1f22; --dim: #5d6168; --line: #cfcdc5;
+  --accent: #d8452b; --on-accent: #fff; --ok: #1f7a4a; --bad: #b3261e; --screen: #121619; --screen-fg: #9fe3c0;
+  --display: "Archivo", "Helvetica Neue", Arial, sans-serif; --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root { --bg: #16181b; --panel: #1f2226; --fg: #eceae4; --dim: #a3a7ad; --line: #33373d;
+  --accent: #f0664b; --on-accent: #16181b; --ok: #6fd39c; --bad: #ff8a80; --screen: #0b0e10; --screen-fg: #9fe3c0; color-scheme: dark; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.5 var(--display); }
+main { max-width: 640px; margin: 0 auto; padding-block: 24px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 20px; }
+h1 { font-weight: 800; font-size: 28px; letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
+h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--dim); margin: 0; font-weight: 600; }
+.lede { margin: 0; color: var(--dim); max-width: 60ch; }
+.schermo { background: var(--screen); color: var(--screen-fg); border-radius: 10px; padding: 14px 16px; font-family: var(--mono);
+  font-size: 14px; display: flex; flex-direction: column; gap: 8px; position: sticky; top: env(safe-area-inset-top, 0px); z-index: 2; }
+.schermo .ora { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.schermo .ora b { color: #fff; font-weight: 600; }
+#stato { margin: 0; color: #e6efe9; font-family: var(--display); font-size: 15px; }
+#stato[data-kind="ok"] { color: #8ff0b8; }
+#stato[data-kind="err"] { color: #ffb4a8; }
+#dettaglio { margin: 0; opacity: 0.8; min-height: 1em; }
+progress { width: 100%; height: 8px; accent-color: var(--screen-fg); }
+#lista { display: grid; gap: 12px; }
+.fw { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+.fw h3 { margin: 0; font-size: 20px; font-weight: 800; }
+.fw h3 small { font-family: var(--mono); font-weight: 400; font-size: 13px; color: var(--dim); }
+.fw p { margin: 0; }
+.fw .meta { font-family: var(--mono); font-size: 12px; color: var(--dim); }
+.fw .tag { display: none; color: var(--ok); font-weight: 600; }
+.fw.attuale { border-color: var(--ok); }
+.fw.attuale .tag { display: inline; }
+button { font: 600 16px var(--display); border: 0; border-radius: 8px; padding: 12px 16px; background: var(--accent); color: var(--on-accent); cursor: pointer; }
+button:disabled { opacity: 0.45; cursor: default; }
+button:focus-visible { outline: 3px solid var(--fg); outline-offset: 2px; }
+button.piccolo, #leggi { background: transparent; color: var(--fg); border: 1px solid var(--line); padding: 8px 12px; font-size: 14px; }
+#scene { display: flex; flex-direction: column; gap: 8px; }
+.riga { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.riga span { display: block; color: var(--dim); font-size: 14px; }
+.azioni { display: flex; gap: 8px; flex-wrap: wrap; }
+ol { margin: 0; padding-left: 20px; color: var(--dim); display: flex; flex-direction: column; gap: 4px; }
+details summary { cursor: pointer; color: var(--dim); }
+#diario { font: 12px/1.4 var(--mono); white-space: pre-wrap; max-height: 200px; overflow: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px; margin: 8px 0 0; }
+footer { font-size: 13px; color: var(--dim); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Stazione FM-1</h1>
+    <p class="lede">Collega l'FM-1 al telefono con un cavo USB-C per dati e scegli il firmware. La pagina copia le scene di quello che c'è, carica il nuovo e rimette le sue scene.</p>
+  </header>
+
+  <section class="schermo" aria-live="polite">
+    <div class="ora"><span>Sull'FM-1: <b id="ora">non ancora letto</b></span><button id="leggi" type="button">Leggi</button></div>
+    <p id="stato">Collega l'FM-1 e premi un firmware.</p>
+    <p id="dettaglio"></p>
+    <progress id="barra" max="100" hidden></progress>
+  </section>
+
+  <section>
+    <h2>Firmware</h2>
+    <div id="lista"></div>
+  </section>
+
+  <section>
+    <h2>Scene salvate nel telefono</h2>
+    <div id="scene"></div>
+  </section>
+
+  <section>
+    <h2>Come si usa</h2>
+    <ol>
+      <li>Apri la pagina in Chrome. La prima volta Chrome chiede il permesso di usare i dispositivi MIDI: rispondi sì. Poi dal menu di Chrome scegli «Aggiungi a schermata Home»: avrai l'icona FM-1 come un'app, che funziona anche senza internet.</li>
+      <li>Ferma l'FM-1 (niente che suona) e collegalo col cavo: la pagina lo riconosce da sola e scrive che firmware ha.</li>
+      <li>Premi il firmware che vuoi. Non staccare il cavo finché non dice «Fatto».</li>
+      <li>Se l'FM-1 chiede RESTORE FROM USB, premi SEL: sono le scene di quel firmware che tornano.</li>
+    </ol>
+  </section>
+
+  <details>
+    <summary>Diario tecnico</summary>
+    <pre id="diario"></pre>
+  </details>
+
+  <footer>Caricamento e backup con il codice di fm1-base (Charles Vestal e altri, MPL-2.0).</footer>
+</main>
+<script type="module" src="stazione.js"></script>
+<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});</script>
+</body>
+</html>

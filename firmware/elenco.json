@@ -1,0 +1,12 @@
+{
+  "famiglie": {
+    "noctis": { "nome": "NOCTIS-BT", "id": "FM-1_48", "magic": "FRBK", "version": 1, "ext": "noctis",
+                "nota": "SCINTILLA e noctis-bt usano le stesse scene: passando dall'uno all'altro restano dove sono." }
+  },
+  "firmware": [
+    { "nome": "SCINTILLA", "versione": "3.51.0", "file": "scintilla-3.51.0.fwsc", "famiglia": "noctis",
+      "cosa": "noctis con la batteria più leggera e i suoni acidi su ogni strumento: ACID, ACID SQ, FUZZ, kit ACID e FUZZ." },
+    { "nome": "noctis-bt", "versione": "3.9.1", "file": "noctis-bt-3.9.1.fwsc", "famiglia": "noctis",
+      "cosa": "Il noctis di prima, senza i suoni acidi." }
+  ]
+}
