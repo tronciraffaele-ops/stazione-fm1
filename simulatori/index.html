@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Simulatori FM-1</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root { --bg: #121417; --panel: #1a1d22; --line: #2c3038; --fg: #e9e6df; --mute: #9a958b; --teal: #6cc4a8; --flame: #f0a35e; color-scheme: dark }
+* { box-sizing: border-box }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.55 "Atkinson Hyperlegible", -apple-system, sans-serif;
+  padding: max(24px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 40px max(16px, env(safe-area-inset-left)) }
+main { max-width: 760px; margin: auto }
+h1 { font: 18px/1.6 "Press Start 2P", monospace; color: var(--flame); margin: 0 0 10px }
+p { color: var(--mute); margin: 0 0 22px }
+.lista { display: grid; gap: 14px }
+a.fw { display: flex; gap: 16px; align-items: center; text-decoration: none; color: var(--fg); background: var(--panel);
+  border: 1px solid var(--line); border-radius: 14px; padding: 12px }
+a.fw:hover { border-color: var(--teal) }
+a.fw img { width: 84px; height: 84px; border-radius: 8px; image-rendering: pixelated; flex: 0 0 84px; background: #000 }
+a.fw b { font: 12px "Press Start 2P", monospace; display: block; margin-bottom: 8px }
+a.fw span { color: var(--mute); font-size: 15px }
+.torna { display: inline-block; margin-top: 24px; color: var(--teal) }
+</style></head>
+<body><main>
+<h1>Simulatori</h1>
+<p>Provali prima di caricarli sull'FM-1: lo stesso codice del firmware, qui nel browser. Tocca il pulsante arancione per accenderlo; gira il telefono in orizzontale per avere i comandi più grandi. Il suono parte dopo il primo tocco.</p>
+<div class="lista">
+  <a class="fw" href="lumen/"><img src="../firmware/logo-lumen.png" alt=""><div><b>LUMEN</b><span>Drone, minimalismo e acid: la versione nella Stazione.</span></div></a>
+  <a class="fw" href="pollaio/"><img src="../firmware/logo-pollaio.png" alt=""><div><b>POLLAIO</b><span>LUMEN coi versi dei polli veri.</span></div></a>
+</div>
+<a class="torna" href="../">← Stazione FM-1</a>
+</main></body></html>
