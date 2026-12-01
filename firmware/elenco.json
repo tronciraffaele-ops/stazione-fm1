@@ -1,12 +1,30 @@
 {
   "famiglie": {
+    "lumen": {
+      "nome": "LUMEN",
+      "id": "FM-1_55",
+      "magic": "FRBK",
+      "version": 1,
+      "ext": "noctis",
+      "scene": "noctis",
+      "nota": "LUMEN dalla 1.0 ha un'identità sua, ma usa le stesse scene di noctis: passando dall'uno all'altro le scene vengono rimesse (SEL sull'FM-1).",
+      "ids": [
+        "FM-1_55",
+        "FM-1_48"
+      ]
+    },
     "noctis": {
-      "nome": "LUMEN e noctis",
+      "nome": "noctis",
       "id": "FM-1_48",
       "magic": "FRBK",
       "version": 1,
       "ext": "noctis",
-      "nota": "LUMEN e noctis-bt usano le stesse scene: passando dall'uno all'altro restano dove sono."
+      "nota": "noctis-bt (e SCINTILLA, il vecchio nome di LUMEN fino alla 3.58).",
+      "nome_scene": "LUMEN e noctis",
+      "ids": [
+        "FM-1_55",
+        "FM-1_48"
+      ]
     },
     "pollaio": {
       "nome": "POLLAIO",
@@ -20,17 +38,26 @@
   "firmware": [
     {
       "nome": "LUMEN",
-      "versione": "3.59.0",
-      "file": "lumen-3.59.0.fwsc",
-      "famiglia": "noctis",
-      "cosa": "Era SCINTILLA. noctis più leggero: suoni acidi su ogni strumento, arpeggio anche sul LEAD, arpeggi e pattern minimalisti, kit LEGNI e TRIBALE, EVOLVE e CHAOS su AURA, BASS e LEAD.",
+      "versione": "1.0.0",
+      "file": "lumen-1.0.0.fwsc",
+      "famiglia": "lumen",
+      "cosa": "Era SCINTILLA (3.50-3.59), ora riparte dalla 1.0. noctis più leggero: suoni acidi su ogni strumento, arpeggio anche sul LEAD, arpeggi e pattern minimalisti, kit LEGNI e TRIBALE, EVOLVE e CHAOS su AURA, BASS e LEAD.",
       "logo": "logo-lumen.png",
       "serie": [
-        "3.50.0",
-        "3.99.99"
+        "1.0.0",
+        "99.99.99"
       ],
       "ordine": 1,
-      "guida": "guide/lumen.pdf"
+      "guida": "guide/lumen.pdf",
+      "vecchie": [
+        {
+          "famiglia": "noctis",
+          "serie": [
+            "3.50.0",
+            "3.99.99"
+          ]
+        }
+      ]
     },
     {
       "nome": "POLLAIO",

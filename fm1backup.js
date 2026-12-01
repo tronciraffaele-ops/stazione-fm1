@@ -212,7 +212,7 @@ export function makePB(FW) {
         try { await input.open(); await output.open(); } catch (_) { continue; }
         const link = makeLink(input, output);
         const id = await handshake(link);
-        if (id && id.startsWith(ID)) return { link, id, name: input.name };
+        if (id && [].concat(ID).some((p) => id.startsWith(p))) return { link, id, name: input.name };   // (Stazione: più prefissi, LUMEN e noctis)
         if (id) other = other || id;
         link.close();
       }

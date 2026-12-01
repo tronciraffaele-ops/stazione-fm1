@@ -92,8 +92,9 @@ function serieOf(identity) {
   if (!fam) return null;
   const v = verOf(identity, fam);
   if (!v) return null;
-  const fw = LIST.firmware.find((f) => f.famiglia === fam.key && f.serie &&
-    vnum(v) >= vnum(vparse(f.serie[0])) && vnum(v) <= vnum(vparse(f.serie[1])));
+  const inS = (s) => vnum(v) >= vnum(vparse(s[0])) && vnum(v) <= vnum(vparse(s[1]));
+  const fw = LIST.firmware.find((f) => (f.famiglia === fam.key && f.serie && inS(f.serie)) ||
+    (f.vecchie || []).some((o) => o.famiglia === fam.key && inS(o.serie)));   /* (LUMEN: le SCINTILLA 3.5x sotto noctis) */
   return fw ? { fw, ver: v.join(".") } : null;
 }
 function nameOf(identity) {
@@ -109,7 +110,7 @@ function nameOf(identity) {
   return `un altro firmware (${identity})`;
 }
 const fwOf = (identity) => LIST.firmware.find((f) => f.product === identity) || null;
-const pbOf = (fam) => makePB({ name: fam.nome, id: fam.id, magic: fam.magic, version: fam.version, ext: fam.ext });
+const pbOf = (fam) => makePB({ name: fam.nome, id: fam.ids || fam.id, magic: fam.magic, version: fam.version, ext: fam.ext });
 
 // che cosa gira ora sull'FM-1 -> l'identità ("FM-1_48035100"), o null
 async function chi(up) {
@@ -136,7 +137,7 @@ async function backupNow(acc, fam) {
   const dev = await pb.find(acc, (i, o) => new Link(i, o));
   try {
     const { image, flags } = await pb.backup(dev.link, (n) => { $("dettaglio").textContent = `${n.toLocaleString("it-IT")} byte ricevuti`; });
-    await sceneSave(fam.key, { image, when: Date.now(), from: dev.id, playing: !!(flags & 1) });
+    await sceneSave(fam.scene || fam.key, { image, when: Date.now(), from: dev.id, playing: !!(flags & 1) });
     log(`scene di ${fam.nome}: ${image.length} byte (${pb.summary(pb.parse(image).objs)})`);
     return image;
   } finally { dev.link.close(); bar(null); $("dettaglio").textContent = ""; }
@@ -238,7 +239,7 @@ async function cambia(target) {
     } else if (famNow && famNow.key === famNew.key) {
       say(`Fatto: l'FM-1 ora ha <b>${esc(target.nome)} ${esc(target.versione)}</b>. Le scene sono rimaste dove erano (stessa famiglia).`, "ok");
     } else {
-      const rec = await sceneGet(famNew.key);
+      const rec = await sceneGet(famNew.scene || famNew.key);
       if (rec) {
         await new Promise((ok) => setTimeout(ok, 3000));
         const done = await restoreNow(acc, famNew, rec);
@@ -291,11 +292,12 @@ async function restoreFile(file) {
 async function listScene() {
   const box = $("scene"); box.innerHTML = "";
   for (const [k, f] of Object.entries(LIST.famiglie)) {
+    if (f.scene && f.scene !== k) continue;   /* (LUMEN tiene le sue scene con quelle di noctis) */
     let rec = null;
     try { rec = await sceneGet(k); } catch (_) {}
     const row = document.createElement("div"); row.className = "riga";
     const t = document.createElement("div");
-    t.innerHTML = `<b>${esc(f.nome)}</b><span>${rec ? `salvate il ${esc(dateText(rec.when))}, ${rec.image.length.toLocaleString("it-IT")} byte` : "nessuna copia ancora"}</span>`;
+    t.innerHTML = `<b>${esc(f.nome_scene || f.nome)}</b><span>${rec ? `salvate il ${esc(dateText(rec.when))}, ${rec.image.length.toLocaleString("it-IT")} byte` : "nessuna copia ancora"}</span>`;
     row.append(t);
     if (rec) {
       const dl = document.createElement("button"); dl.className = "piccolo"; dl.textContent = "Scarica la copia";
