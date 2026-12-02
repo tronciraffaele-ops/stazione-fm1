@@ -127,12 +127,12 @@
     },
     {
       "nome": "OTTOCIFRE",
-      "versione": "1.0.0",
-      "file": "ottocifre-1.0.0.fwsc",
+      "versione": "1.0.1",
+      "file": "ottocifre-1.0.1.fwsc",
       "famiglia": "ottocifre",
       "cosa": "L'orchestrina giocattolo da calcolatrice: synth a distorsione di fase (FASE e BASSO), il campionatore a 8 bit con 4 slot tuoi e l'organetto (CAMPIONE), la calcolatrice che suona (CALCOLO) e una batteria lo-fi (RITMO). Con tutto LUMEN: scale, accordi, luci dell'armonia, EVOLVE e CHAOS. Il display da calcolatrice in quattro colori: LCD, DARK, PANEL, VFD.",
       "logo": "logo-ottocifre.png",
-      "risorse": "ottocifre-1.0.0-res.bin",
+      "risorse": "ottocifre-1.0.1-res.bin",
       "risorse_cosa": "i campioni a 8 bit",
       "serie": [
         "1.0.0",
