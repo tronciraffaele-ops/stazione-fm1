@@ -57,6 +57,14 @@
       "version": 1,
       "ext": "zavod",
       "nota": "ZAVOD ha scene sue: quelle degli altri firmware restano nel telefono e tornano quando rimetti uno di loro."
+    },
+    "babaoriley": {
+      "nome": "BABA O'RILEY",
+      "id": "FM-1_65",
+      "magic": "FRBK",
+      "version": 1,
+      "ext": "baba",
+      "nota": "BABA O'RILEY ha scene sue: quelle degli altri firmware restano nel telefono e tornano quando rimetti uno di loro."
     }
   },
   "firmware": [
@@ -162,6 +170,20 @@
       ],
       "ordine": 5,
       "simulatore": "simulatori/zavod/"
+    },
+    {
+      "nome": "BABA O'RILEY",
+      "versione": "0.1.0",
+      "file": "baba-oriley-0.1.0.fwsc",
+      "famiglia": "babaoriley",
+      "cosa": "Omaggio a Terry Riley (A Rainbow in Curved Air e In C): Time Lag Accumulator a nastro continuo da 1,5 s con 5 geometrie di testine poliritmiche e FREEZE, 24 pattern ritmici ad hoc (In C Pulse, Rainbow Air, Dumbek, Tabla Tintal/Rupak/Jhaptal, cicli dispari), 7 scene psichedeliche originali e grafica dedicata con ritratto di Terry Riley, oscilloscopio reattivo ad ampiezza/frequenza e 3 stili (FLUO, 1969, RAGA). Con Bluetooth MIDI, scale, accordi e LED armonia.",
+      "logo": "logo-baba-oriley.png",
+      "serie": [
+        "0.1.0",
+        "99.99.99"
+      ],
+      "ordine": 6,
+      "simulatore": "simulatori/babaoriley/"
     }
   ]
 }
