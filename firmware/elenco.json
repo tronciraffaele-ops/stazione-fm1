@@ -73,12 +73,12 @@
     },
     {
       "nome": "POLLAIO",
-      "versione": "1.1.0",
-      "file": "pollaio-1.1.0.fwsc",
+      "versione": "1.2.0",
+      "file": "pollaio-1.2.0.fwsc",
       "famiglia": "pollaio",
-      "cosa": "LUMEN coi versi dei polli veri: DRUMSTICK (batteria di coccodè), BROODY (versi allungati e FLOCK PARTY, il pollaio che parla da solo, col gallo e la volpe), EGGPEGGIO, CROONSTER, BASSKET. Dalla 1.1: 21 versi, più puliti.",
+      "cosa": "LUMEN coi versi dei polli veri: DRUMSTICK (batteria di coccodè), BROODY (versi allungati e FLOCK PARTY, il pollaio che parla da solo, col gallo e la volpe), EGGPEGGIO, CROONSTER, BASSKET. Dalla 1.2: lo schermo del pollaio (l'uovo che si schiude, i nidi, tre stili, le galline che dormono).",
       "logo": "logo-pollaio.png",
-      "risorse": "pollaio-1.1.0-res.bin",
+      "risorse": "pollaio-1.2.0-res.bin",
       "risorse_cosa": "i versi dei polli",
       "serie": [
         "1.0.0",
