@@ -104,10 +104,10 @@
     },
     {
       "nome": "FARFY-SON",
-      "versione": "1.4.1",
-      "file": "farfy-son-1.4.1.fwsc",
+      "versione": "1.5.0",
+      "file": "farfy-son-1.5.0.fwsc",
       "famiglia": "farfyson",
-      "cosa": "Le tastiere italiane degli anni '60 e '70 in sintesi: organi combo a linguette (Farfisa, Welson, Eko, Elka), string machine, synth italiani, piani elettrici italiani (Davoli C77, Crumar, Farfisa, GEM, Elka), organetti e fisarmoniche, l'unità ritmica con l'accompagnamento a un dito e una drum machine. Con le funzioni di LUMEN: armonia, sequencer a 32 passi, EVOLVE e CHAOS, LFO. Sei temi colore.",
+      "cosa": "Le tastiere italiane degli anni '60 e '70 in sintesi: organi combo a linguette (Farfisa, Welson, Eko, Elka), string machine, synth italiani, piani elettrici italiani (Davoli C77, Crumar, Farfisa, GEM, Elka), organetti e fisarmoniche, l'unità ritmica con l'accompagnamento a un dito e una drum machine. Con le funzioni di LUMEN: armonia, sequencer a 32 passi, EVOLVE e CHAOS, LFO. Sei stili in tre impaginazioni: PANNELLO, NOTTE, LINGUETTE.",
       "logo": "logo-farfy-son.png",
       "serie": [
         "1.0.0",
