@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LUMEN Scenes</title>
+<meta name="theme-color" content="#121417">
+<link rel="icon" href="../../noctis/icona-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* LUMEN's sixteen scene slots as the FM-1 keeps them: read them over USB, keep copies, put a set back */
+:root { --bg: #121417; --panel: #1a1d22; --panel2: #20242a; --line: #2c3038; --fg: #e9e6df; --mute: #9a958b;
+  --teal: #6cc4a8; --flame: #f0a35e; --flame2: #ffd28a; --err: #ff8a7a;
+  --pix: "Press Start 2P", ui-monospace, monospace; --body: "Atkinson Hyperlegible", -apple-system, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace; color-scheme: dark }
+* { box-sizing: border-box }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.55 var(--body) }
+.in { max-width: 920px; margin: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+header { padding-top: calc(env(safe-area-inset-top, 0px) + 28px) }
+.top { display: flex; align-items: center; gap: 14px; flex-wrap: wrap }
+.top img { width: 48px; height: 48px; image-rendering: pixelated; border-radius: 10px; border: 1px solid var(--line) }
+h1 { font: 17px/1.5 var(--pix); margin: 0; letter-spacing: 3px }
+.sotto { font: 500 12px var(--mono); color: var(--mute); margin-top: 4px }
+.intro { color: #d6d2ca; max-width: 64ch; margin: 18px 0 0 }
+button, .file { font: 700 14px var(--mono); color: var(--fg); background: var(--panel2); border: 1px solid var(--line);
+  border-radius: 10px; padding: 11px 14px; cursor: pointer }
+button:hover:not(:disabled), .file:hover { border-color: var(--teal) }
+button:disabled { opacity: .45; cursor: default }
+button.uno { background: var(--flame); color: #1a0f06; border-color: var(--flame) }
+button.uno:hover:not(:disabled) { background: var(--flame2) }
+.azioni { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px }
+.file input { display: none }
+.stato { margin-top: 16px; padding: 12px 14px; border-radius: 10px; background: var(--panel); border: 1px solid var(--line); min-height: 1em }
+.stato[data-kind="err"] { border-color: var(--err); color: var(--err) }
+.stato[data-kind="ok"] { border-color: var(--teal) }
+progress { width: 100%; margin-top: 10px; accent-color: var(--flame) }
+h2 { font: 10px var(--pix); letter-spacing: 1px; color: var(--mute); margin: 34px 0 12px }
+.da { font: 500 13px var(--mono); color: var(--teal); margin: -4px 0 12px }
+.slot { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px }
+.s { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px; min-height: 78px; min-width: 0 }
+.s .n { font: 9px var(--pix); color: var(--mute) }
+.s .t { font: 700 15px var(--mono); margin-top: 10px; overflow-wrap: anywhere; color: var(--flame2) }
+.s.vuoto .t { color: var(--mute); font-weight: 500 }
+.s:not(.vuoto) { border-color: color-mix(in srgb, var(--flame) 45%, var(--line)) }
+.copie { display: grid; gap: 8px }
+.copia { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; background: var(--panel); border: 1px solid var(--line);
+  border-radius: 12px; padding: 10px 12px }
+.copia .q { flex: 1 1 220px; min-width: 0 }
+.copia small { display: block; color: var(--mute); font-size: 13.5px }
+.copia button { padding: 8px 11px; font-size: 12.5px }
+.mute { color: var(--mute) }
+footer { color: var(--mute); font-size: 14px; border-top: 1px solid var(--line); margin-top: 40px;
+  padding-block: 18px calc(env(safe-area-inset-bottom, 0px) + 28px) }
+footer a { color: var(--mute) }
+:focus-visible { outline: 2px solid var(--flame); outline-offset: 2px }
+@media (max-width: 620px) { .slot { grid-template-columns: repeat(2, minmax(0, 1fr)) } h1 { font-size: 14px } }
+</style></head>
+<body>
+<header class="in">
+  <div class="top"><img src="../../noctis/icona-192.png" alt="">
+    <div><h1>LUMEN</h1><div class="sotto" data-t="sotto"></div></div></div>
+  <p class="intro" data-t="intro"></p>
+  <div class="azioni">
+    <button class="uno" id="leggi" data-t="leggi"></button>
+    <label class="file"><span data-t="apri"></span><input id="apri" type="file" accept=".noctis,.bin,application/octet-stream"></label>
+    <button id="salva" disabled data-t="salva"></button>
+    <button id="metti" disabled data-t="metti"></button>
+  </div>
+  <div class="stato" id="stato" aria-live="polite"></div>
+  <progress id="barra" max="100" hidden></progress>
+</header>
+<main class="in">
+  <h2 data-t="scene"></h2>
+  <p class="da" id="da"></p>
+  <div class="slot" id="slot"></div>
+  <h2 data-t="copie"></h2>
+  <div class="copie" id="copie"></div>
+</main>
+<footer class="in" data-t="piede"></footer>
+
+<script type="module">
+// SPDX-License-Identifier: MPL-2.0 — backup and restore with fm1-base's fm1backup.js (Charles Vestal and others)
+import { makePB } from "../../fm1backup.js";
+
+const T = {
+  en: { sotto: "SCENES · FM-1", leggi: "Read from the FM-1", apri: "Open a file", salva: "Save the file", metti: "Put back on the FM-1",
+    intro: "LUMEN's 16 scenes (and noctis'): read them from the FM-1 over USB, keep copies in this browser or in a file, and put back the set you want. Needs Chrome or Edge (on Android: Chrome). Putting a copy back replaces all the FM-1's scenes: you confirm with SEL on the FM-1.",
+    scene: "THE SCENES", copie: "COPIES IN THIS BROWSER", vuoto: "empty", nessuna: "No copies yet: read the scenes from the FM-1 or open a file.",
+    pronto: "Connect the FM-1 to your phone or computer and press “Read from the FM-1”.", noMidi: "This browser has no MIDI for web pages. Open the page in Chrome (on Android) or Chrome or Edge on a computer.",
+    noSysex: "MIDI with SysEx was not allowed. Allow it in the site settings and try again.",
+    cerco: "Looking for the FM-1…", ricevo: (n) => `${n.toLocaleString("en")} bytes received…`, letto: (n) => `Read from the FM-1: ${n} saved scene${n === 1 ? "" : "s"}. A copy is kept in this browser.`,
+    premi: "<b>Press SEL on the FM-1</b> to put the scenes back (FX to leave them as they are).", rimesse: "Scenes put back on the FM-1.", lasciate: "Scenes left as they were.",
+    suona: "The FM-1 is playing: stop it and try again.", aperto: (f, n) => `Opened “${f}”: ${n} saved scene${n === 1 ? "" : "s"}.`, da: (w) => `Showing: ${w}`,
+    dalfm1: "from the FM-1", apriQ: "Open", via: "Remove", scene_n: (n) => `${n} scene${n === 1 ? "" : "s"}`, notFound: "No FM-1 with LUMEN or noctis found. Use a data USB cable, switch it on and close other apps using its MIDI.",
+    piede: 'You work on a copy: nothing changes on the FM-1 until you press “Put back” and confirm with SEL. The files are the same as the <a href="../../">FM-1 Station</a>\'s. <a href="../../noctis/">NOCTIS app</a> · <a href="../../simulatori/lumen/">Simulator</a>' }
+};
+const L = "en";
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const pb = makePB({ name: "LUMEN", id: ["FM-1_55", "FM-1_48"], magic: "FRBK", version: 1, ext: "noctis" });
+
+class Link {
+  constructor(input, output) {
+    this.input = input; this.output = output; this.q = []; this.waiter = null;
+    input.onmidimessage = (ev) => { if (ev.data[0] !== 0xF0) return; this.q.push(Array.from(ev.data)); if (this.waiter) { const w = this.waiter; this.waiter = null; w(); } };
+  }
+  get lost() { return this.input.state === "disconnected" || this.output.state === "disconnected"; }
+  send(b) { try { this.output.send(b); return true; } catch (_) { return false; } }
+  drain() { this.q.length = 0; }
+  async read(ms) {
+    if (!this.q.length) { let tm; await Promise.race([new Promise((r) => { this.waiter = r; }), new Promise((r) => { tm = setTimeout(r, Math.max(ms, 0)); })]); clearTimeout(tm); this.waiter = null; }
+    return this.q.shift() || null;
+  }
+  close() { this.input.onmidimessage = null; }
+}
+let access = null;
+async function midi() {
+  if (!navigator.requestMIDIAccess) throw new Error(T[L].noMidi);
+  if (!access) { try { access = await navigator.requestMIDIAccess({ sysex: true }); } catch (_) { throw new Error(T[L].noSysex); } }
+  return access;
+}
+async function device() {
+  const acc = await midi();
+  try { return await pb.find(acc, (i, o) => new Link(i, o)); } catch (e) { throw new Error(T[L].notFound); }
+}
+
+// the scenes record (OBJ_SCENES, magic FRSs): magic, used (bit s: slot s saved), rsv, then 16 records, each its name first
+function scenes(image) {
+  const { objs } = pb.parse(image);
+  const o = objs.find((x) => x.obj === 2 && x.data.length > 8);
+  const out = Array.from({ length: 16 }, () => null);
+  if (!o) return out;
+  const d = o.data, used = d[4] | d[5] << 8, rec = Math.floor((d.length - 8) / 16);
+  for (let s = 0; s < 16; s++) {
+    if (!(used >> s & 1)) continue;
+    let nm = "";
+    for (let i = 0; i < 16 && rec >= 16; i++) { const c = d[8 + s * rec + i]; if (!c) break; nm += String.fromCharCode(c); }
+    out[s] = nm.trim() || "SCENE " + (s + 1);
+  }
+  return out;
+}
+
+// copies in this browser (IndexedDB)
+function db() { return new Promise((ok, ko) => { const r = indexedDB.open("lumen-scene", 1); r.onupgradeneeded = () => r.result.createObjectStore("copie", { keyPath: "id" }); r.onsuccess = () => ok(r.result); r.onerror = () => ko(r.error); }); }
+async function tutte() { const d = await db(); return new Promise((ok) => { const r = d.transaction("copie").objectStore("copie").getAll(); r.onsuccess = () => ok(r.result || []); r.onerror = () => ok([]); }); }
+async function tieni(rec) { const d = await db(); return new Promise((ok) => { const t = d.transaction("copie", "readwrite"); t.objectStore("copie").put(rec); t.oncomplete = ok; t.onerror = ok; }); }
+async function togli(id) { const d = await db(); return new Promise((ok) => { const t = d.transaction("copie", "readwrite"); t.objectStore("copie").delete(id); t.oncomplete = ok; t.onerror = ok; }); }
+
+let cur = null;   // {image, label, when}
+let busy = false;
+function say(h, k = "") { $("stato").innerHTML = h; $("stato").dataset.kind = k; }
+function bar(v) { $("barra").hidden = v == null; if (v != null) $("barra").value = v; }
+function setBusy(b) { busy = b; for (const id of ["leggi", "salva", "metti"]) $(id).disabled = b || ((id === "salva" || id === "metti") && !cur); }
+const when = (t) => new Date(t).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" });
+
+function showSlots() {
+  const sc = cur ? scenes(cur.image) : Array(16).fill(null);
+  $("da").textContent = cur ? T[L].da(cur.label + " · " + when(cur.when)) : "";
+  $("slot").innerHTML = sc.map((n, s) => `<div class="s${n ? "" : " vuoto"}"><div class="n">${String(s + 1).padStart(2, "0")}</div><div class="t">${n ? esc(n) : T[L].vuoto}</div></div>`).join("");
+}
+async function showCopies() {
+  let list = [];
+  try { list = (await tutte()).sort((a, b) => b.when - a.when); } catch (_) {}
+  if (!list.length) { $("copie").innerHTML = `<p class="mute">${T[L].nessuna}</p>`; return; }
+  $("copie").innerHTML = list.map((c) => {
+    let n = 0; try { n = scenes(c.image).filter(Boolean).length; } catch (_) {}
+    return `<div class="copia"><div class="q">${esc(c.label)}<small>${when(c.when)} · ${T[L].scene_n(n)}</small></div>` +
+      `<button data-apri="${c.id}">${T[L].apriQ}</button><button data-via="${c.id}">${T[L].via}</button></div>`;
+  }).join("");
+}
+function lingua() {
+  document.documentElement.lang = L;
+  document.querySelectorAll("[data-t]").forEach((e) => { const v = T[L][e.dataset.t]; if (typeof v === "string") e.innerHTML = v; });
+  showSlots(); showCopies();
+}
+function use(image, label, keep) {
+  pb.parse(image);
+  cur = { id: String(Date.now()), image, label, when: Date.now() };
+  if (keep) tieni(cur).then(showCopies);
+  setBusy(false); showSlots();
+}
+
+$("leggi").onclick = async () => {
+  if (busy) return; setBusy(true); say(T[L].cerco); bar(0); $("barra").removeAttribute("value");
+  let dev = null;
+  try {
+    dev = await device();
+    const { image } = await pb.backup(dev.link, (n) => say(T[L].ricevo(n)));
+    use(new Uint8Array(image), T[L].dalfm1 + " (" + dev.id + ")", true);
+    say(T[L].letto(scenes(cur.image).filter(Boolean).length), "ok");
+  } catch (e) { say(esc(e.message), "err"); } finally { if (dev) dev.link.close(); bar(null); setBusy(false); }
+};
+$("apri").onchange = async (ev) => {
+  const f = ev.target.files[0]; ev.target.value = ""; if (!f) return;
+  try {
+    const raw = new Uint8Array(await f.arrayBuffer());
+    const image = pb.split(raw).image;
+    use(new Uint8Array(image), f.name, true);
+    say(T[L].aperto(f.name, scenes(cur.image).filter(Boolean).length), "ok");
+  } catch (e) { say(esc(e.message), "err"); }
+};
+$("salva").onclick = () => {
+  if (!cur) return;
+  const d = new Date(cur.when), p = (v) => String(v).padStart(2, "0");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([cur.image], { type: "application/octet-stream" }));
+  a.download = `scene-lumen-${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}.noctis`;
+  document.body.append(a); a.click(); a.remove();
+};
+$("metti").onclick = async () => {
+  if (busy || !cur) return; setBusy(true); say(T[L].cerco);
+  let dev = null;
+  try {
+    dev = await device();
+    const rc = await pb.restore(dev.link, cur.image, (k, pct) => { if (k === "progress") bar(pct); if (k === "ask") say(T[L].premi); });
+    if (rc === 0) say(T[L].rimesse, "ok");
+    else if (rc === pb.DECLINED) say(T[L].lasciate);
+    else if (rc === pb.PLAYING) say(T[L].suona, "err");
+    else say(esc(pb.ERRORS[rc] || "error " + rc), "err");
+  } catch (e) { say(esc(e.message), "err"); } finally { if (dev) dev.link.close(); bar(null); setBusy(false); }
+};
+$("copie").onclick = async (ev) => {
+  const b = ev.target.closest("button"); if (!b) return;
+  const list = await tutte();
+  if (b.dataset.apri) { const c = list.find((x) => x.id === b.dataset.apri); if (c) { cur = c; setBusy(false); showSlots(); window.scrollTo({ top: 0, behavior: "smooth" }); } }
+  if (b.dataset.via) { await togli(b.dataset.via); showCopies(); }
+};
+lingua(); say(T[L].pronto); setBusy(false);
+</script>
+</body></html>

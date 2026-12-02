@@ -68,7 +68,8 @@
       ],
       "simulatore": "simulatori/lumen/",
       "guida_en": "guide/lumen-en.pdf",
-      "guida_web": "noctis/guida-lumen/"
+      "guida_web": "noctis/guida-lumen/",
+      "editor": "editor/lumen/"
     },
     {
       "nome": "POLLAIO",

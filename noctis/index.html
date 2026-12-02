@@ -71,6 +71,7 @@ fetch("../firmware/elenco.json", { cache: "no-cache" }).then((r) => r.json()).th
   document.getElementById("lista").innerHTML = fw.map((f) => {
     const a = [];
     if (f.simulatore) a.push(`<a class="sim" href="${esc(url(f.simulatore))}">▶ Simulatore</a>`);
+    if (f.editor) a.push(`<a href="${esc(url(f.editor))}">Scene</a>`);
     if (f.guida_web) a.push(`<a href="${esc(url(f.guida_web))}">Guida</a>`);
     if (f.guida) a.push(`<a href="${esc(url(f.guida))}" target="_blank" rel="noopener">Guida PDF</a>`);
     if (f.guida_en) a.push(`<a href="${esc(url(f.guida_en))}" target="_blank" rel="noopener">Guide EN</a>`);
