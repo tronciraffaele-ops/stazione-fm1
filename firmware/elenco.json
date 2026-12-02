@@ -173,10 +173,10 @@
     },
     {
       "nome": "BABA O'RILEY",
-      "versione": "0.1.0",
-      "file": "baba-oriley-0.1.0.fwsc",
+      "versione": "0.2.0",
+      "file": "baba-oriley-0.2.0.fwsc",
       "famiglia": "babaoriley",
-      "cosa": "Omaggio a Terry Riley (A Rainbow in Curved Air e In C): Time Lag Accumulator a nastro continuo da 1,5 s con 5 geometrie di testine poliritmiche e FREEZE, 24 pattern ritmici ad hoc (In C Pulse, Rainbow Air, Dumbek, Tabla Tintal/Rupak/Jhaptal, cicli dispari), 7 scene psichedeliche originali e grafica dedicata con ritratto di Terry Riley, oscilloscopio reattivo ad ampiezza/frequenza e 3 stili (FLUO, 1969, RAGA). Con Bluetooth MIDI, scale, accordi e LED armonia.",
+      "cosa": "Omaggio a Terry Riley (A Rainbow in Curved Air e In C) con motori sonori scritti da zero: ORGAN a 6 drawbar (Vox Continental, Farfisa, Hammond, Harmonium) con key-click e Leslie, ROCKSI (Rocksichord, Electric Sitar jawari, Marimba In C, Temple Bell), PERC con 4 kit dedicati (IN C col vero Pulse Do6, RAINBOW dumbek/tamburello, TABLA bayan/dayan/manjira, FILLMORE 69), Time Lag Accumulator a nastro da 1,5 s, 24 pattern e 7 scene psichedeliche originali.",
       "logo": "logo-baba-oriley.png",
       "serie": [
         "0.1.0",
