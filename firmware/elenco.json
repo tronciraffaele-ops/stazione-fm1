@@ -49,6 +49,14 @@
       "version": 1,
       "ext": "ottocifre",
       "nota": "OTTOCIFRE ha scene sue: quelle degli altri firmware restano nel telefono e tornano quando rimetti uno di loro."
+    },
+    "zavod": {
+      "nome": "ZAVOD",
+      "id": "FM-1_64",
+      "magic": "ZVBK",
+      "version": 1,
+      "ext": "zavod",
+      "nota": "ZAVOD ha scene sue: quelle degli altri firmware restano nel telefono e tornano quando rimetti uno di loro."
     }
   },
   "firmware": [
@@ -140,6 +148,20 @@
       ],
       "ordine": 4,
       "simulatore": "simulatori/ottocifre/"
+    },
+    {
+      "nome": "ZAVOD",
+      "versione": "0.1.0",
+      "file": "zavod-0.1.0.fwsc",
+      "famiglia": "zavod",
+      "cosa": "La fabbrica dei synth sovietici: DUO, il duofonico col filtro che fischia e lotta col segnale (12 preset, 17 esemplari ognuno un po' diverso, i guasti che non suonano mai in REC); RITMO, la batteria a pad con 6 kit; BASSO, tre generatori grassi; NASTRO e MOLLA, l'eco a nastro e il riverbero a molla. Lo schermo da pannello coi manopoloni neri e i titoli in cirillico. LASTRA e ARCHI arrivano nella prossima versione.",
+      "logo": "logo-zavod.png",
+      "serie": [
+        "0.1.0",
+        "99.99.99"
+      ],
+      "ordine": 5,
+      "simulatore": "simulatori/zavod/"
     }
   ]
 }
