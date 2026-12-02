@@ -41,6 +41,14 @@
       "version": 2,
       "ext": "farfyson",
       "nota": "FARFY-SON ha scene sue: quelle di LUMEN, noctis e POLLAIO restano nel telefono e tornano quando rimetti uno di loro."
+    },
+    "ottocifre": {
+      "nome": "OTTOCIFRE",
+      "id": "FM-1_63",
+      "magic": "OTBK",
+      "version": 1,
+      "ext": "ottocifre",
+      "nota": "OTTOCIFRE ha scene sue: quelle degli altri firmware restano nel telefono e tornano quando rimetti uno di loro."
     }
   },
   "firmware": [
@@ -116,6 +124,22 @@
       "ordine": 3,
       "guida": "guide/farfy-son.pdf",
       "simulatore": "simulatori/farfyson/"
+    },
+    {
+      "nome": "OTTOCIFRE",
+      "versione": "1.0.0",
+      "file": "ottocifre-1.0.0.fwsc",
+      "famiglia": "ottocifre",
+      "cosa": "L'orchestrina giocattolo da calcolatrice: synth a distorsione di fase (FASE e BASSO), il campionatore a 8 bit con 4 slot tuoi e l'organetto (CAMPIONE), la calcolatrice che suona (CALCOLO) e una batteria lo-fi (RITMO). Con tutto LUMEN: scale, accordi, luci dell'armonia, EVOLVE e CHAOS. Il display da calcolatrice in quattro colori: LCD, DARK, PANEL, VFD.",
+      "logo": "logo-ottocifre.png",
+      "risorse": "ottocifre-1.0.0-res.bin",
+      "risorse_cosa": "i campioni a 8 bit",
+      "serie": [
+        "1.0.0",
+        "99.99.99"
+      ],
+      "ordine": 4,
+      "simulatore": "simulatori/ottocifre/"
     }
   ]
 }

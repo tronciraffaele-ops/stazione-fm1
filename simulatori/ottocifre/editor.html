@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OTTOCIFRE · editor dei campioni</title>
+<style>
+  :root { --bg:#1d1916; --panel:#2a2420; --ink:#f3e6d6; --dim:#a8998a; --acc:#e8784a; --ok:#9fd38b; --bad:#ff7a6b; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.4 system-ui, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 18px 14px 40px; }
+  h1 { font-size: 26px; letter-spacing: .04em; margin: 0 0 2px; }
+  .sub { color: var(--dim); margin: 0 0 18px; }
+  section { background: var(--panel); border-radius: 14px; padding: 14px; margin-bottom: 14px; }
+  h2 { font-size: 15px; text-transform: uppercase; letter-spacing: .08em; color: var(--acc); margin: 0 0 10px; }
+  button, select, label.file { font: inherit; color: var(--ink); background: #3b322c; border: 1px solid #54473e;
+    border-radius: 10px; padding: 10px 14px; cursor: pointer; min-height: 44px; }
+  button:hover, label.file:hover { border-color: var(--acc); }
+  button.big { background: var(--acc); color: #1d1916; border-color: var(--acc); font-weight: 600; }
+  button:disabled { opacity: .4; cursor: default; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .row + .row { margin-top: 10px; }
+  input[type=file] { display: none; }
+  canvas { width: 100%; height: 140px; display: block; background: #15120f; border-radius: 10px; touch-action: none; }
+  .range { display: grid; grid-template-columns: 80px 1fr 64px; gap: 8px; align-items: center; margin-top: 8px; }
+  .range input { width: 100%; }
+  .slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .slots button { padding: 12px 4px; }
+  .slots button.on { border-color: var(--acc); background: #4a3328; }
+  #stato { min-height: 1.4em; color: var(--dim); }
+  #stato.ok { color: var(--ok); } #stato.bad { color: var(--bad); }
+  .note { color: var(--dim); font-size: 14px; }
+  .bar { height: 8px; background: #15120f; border-radius: 4px; overflow: hidden; margin-top: 8px; }
+  .bar div { height: 100%; width: 0; background: var(--acc); }
+</style>
+</head>
+<body>
+<main>
+  <h1>OTTOCIFRE</h1>
+  <p class="sub">Editor dei campioni: un suono nei 4 SLOT di CAMPIONE (0,7 secondi, 8 bit, come i campionatori giocattolo).</p>
+
+  <section>
+    <h2>1 · Collega l'FM-1</h2>
+    <div class="row">
+      <button id="collega" class="big">Collega</button>
+      <span id="midi" class="note">Cavo USB-C dal computer o dal telefono (Chrome). Il browser chiede il permesso MIDI: rispondi sì.</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>2 · Il suono</h2>
+    <div class="row">
+      <label class="file">Apri un file audio<input type="file" id="file" accept="audio/*,.wav,.mp3,.m4a,.aif,.aiff,.ogg"></label>
+      <button id="mic">Registra dal microfono</button>
+      <button id="leggi" disabled>Leggi lo slot dall'FM-1</button>
+    </div>
+    <div class="row"><canvas id="onda" width="1440" height="280"></canvas></div>
+    <div class="range"><span>Inizio</span><input type="range" id="ini" min="0" max="1000" value="0"><span id="iniv">0,00 s</span></div>
+    <div class="range"><span>Volume</span><input type="range" id="vol" min="0" max="800" value="100"><span id="volv">100 %</span></div>
+    <div class="row">
+      <button id="norm">Al massimo</button>
+      <button id="rev">Al contrario</button>
+      <select id="bit"><option value="8">8 bit</option><option value="6">6 bit</option><option value="4">4 bit</option></select>
+      <button id="ascolta" class="big" disabled>Ascolta</button>
+    </div>
+    <p class="note">Dell'audio si tengono 0,7 secondi dal punto «Inizio» (trascina sull'onda per spostarlo). Quello che ascolti è quello che arriva all'FM-1.</p>
+  </section>
+
+  <section>
+    <h2>3 · Manda allo slot</h2>
+    <div class="slots">
+      <button data-s="0" class="on">SLOT 1</button><button data-s="1">SLOT 2</button>
+      <button data-s="2">SLOT 3</button><button data-s="3">SLOT 4</button>
+    </div>
+    <div class="row"><button id="manda" class="big" disabled>Manda all'FM-1</button><button id="wav" disabled>Salva come WAV</button></div>
+    <div class="bar"><div id="prog"></div></div>
+    <p id="stato"></p>
+    <p class="note">Sull'FM-1: CAMPIONE, SOURCE su SLOT 1-4. Gli slot stanno nella memoria di lavoro: a FM-1 spento si svuotano.</p>
+  </section>
+</main>
+<script>
+"use strict";
+const SR = 9400, N = 6580;                         // come il firmware (engine/dsp/camp.h)
+const W_MAX = 448, R_MAX = 98;
+const $ = id => document.getElementById(id);
+let ac = null, src = null, ini = 0, gain = 1, rev = false, slot = 0, out = null, midiIn = null, midiOut = null;
+
+function ctx() { if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)(); return ac; }
+function stato(t, c) { const e = $("stato"); e.textContent = t; e.className = c || ""; }
+
+// ---------------------------------------------------------------- il suono a 9400 Hz, mono
+async function a9400(buf) {
+  const len = Math.ceil(buf.duration * SR) + 1;
+  const off = new OfflineAudioContext(1, len, SR);   // (il ricampionamento del browser filtra già sopra 4700 Hz)
+  const s = off.createBufferSource(); s.buffer = buf;
+  s.connect(off.destination); s.start();
+  const r = await off.startRendering();
+  return r.getChannelData(0).slice();
+}
+async function carica(buf) {
+  src = await a9400(buf);
+  ini = 0; rev = false; gain = 1;
+  $("ini").max = Math.max(0, src.length - 1); $("ini").value = 0; $("vol").value = 100;
+  aggiorna();
+}
+
+function campioni() {                               // gli int8 che arrivano all'FM-1
+  const bits = +$("bit").value, sh = 8 - bits, d = new Int8Array(Math.min(N, src.length - ini));
+  for (let i = 0; i < d.length; i++) {
+    let x = src[ini + i] * gain * 127;
+    x = Math.max(-127, Math.min(127, Math.round(x)));
+    if (sh) x = (x >> sh) << sh;
+    d[i] = x;
+  }
+  if (rev) d.reverse();
+  return d;
+}
+
+function aggiorna() {
+  $("iniv").textContent = (ini / SR).toFixed(2).replace(".", ",") + " s";
+  $("volv").textContent = Math.round(gain * 100) + " %";
+  for (const id of ["ascolta", "wav"]) $(id).disabled = !src;
+  $("manda").disabled = !src || !midiOut;
+  out = src ? campioni() : null;
+  disegna();
+}
+
+function disegna() {
+  const c = $("onda"), g = c.getContext("2d"), w = c.width, h = c.height;
+  g.fillStyle = "#15120f"; g.fillRect(0, 0, w, h);
+  if (!src) { g.fillStyle = "#6d5f53"; g.font = "28px system-ui"; g.fillText("Apri un file o registra", 30, h / 2 + 10); return; }
+  const per = src.length / w;
+  g.fillStyle = "rgba(232,120,74,.18)";
+  g.fillRect(ini / per, 0, N / per, h);
+  g.strokeStyle = "#a8998a"; g.beginPath();
+  for (let x = 0; x < w; x++) {
+    let lo = 1, hi = -1;
+    for (let i = Math.floor(x * per); i < Math.min(src.length, Math.floor((x + 1) * per) + 1); i++) { const v = src[i] * gain; if (v < lo) lo = v; if (v > hi) hi = v; }
+    g.moveTo(x + .5, h / 2 - hi * h / 2); g.lineTo(x + .5, h / 2 - lo * h / 2);
+  }
+  g.stroke();
+  g.fillStyle = "#e8784a"; g.fillRect(ini / per, 0, 3, h);
+}
+
+// ---------------------------------------------------------------- comandi
+$("file").onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try { await carica(await ctx().decodeAudioData(await f.arrayBuffer())); stato("Caricato: " + f.name, "ok"); }
+  catch (err) { stato("Questo file non si apre: prova un WAV o un MP3.", "bad"); }
+};
+let rec = null;
+$("mic").onclick = async () => {
+  if (rec) { rec.stop(); return; }
+  try {
+    const st = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+    const parti = []; rec = new MediaRecorder(st);
+    rec.ondataavailable = e => parti.push(e.data);
+    rec.onstop = async () => {
+      st.getTracks().forEach(t => t.stop()); rec = null; $("mic").textContent = "Registra dal microfono";
+      try { await carica(await ctx().decodeAudioData(await new Blob(parti).arrayBuffer())); stato("Registrato.", "ok"); }
+      catch (err) { stato("La registrazione non si legge.", "bad"); }
+    };
+    rec.start(); $("mic").textContent = "Ferma la registrazione";
+    stato("Sto registrando… (premi di nuovo per fermare)");
+  } catch (err) { stato("Il microfono non è disponibile o il permesso è stato negato.", "bad"); }
+};
+$("ini").oninput = e => { ini = +e.target.value; aggiorna(); };
+$("vol").oninput = e => { gain = e.target.value / 100; aggiorna(); };
+$("bit").onchange = aggiorna;
+$("rev").onclick = () => { rev = !rev; $("rev").classList.toggle("on", rev); $("rev").style.borderColor = rev ? "var(--acc)" : ""; aggiorna(); };
+$("norm").onclick = () => {
+  if (!src) return;
+  let pk = 1e-6; for (let i = ini; i < Math.min(src.length, ini + N); i++) pk = Math.max(pk, Math.abs(src[i]));
+  gain = Math.min(8, 0.99 / pk); $("vol").value = Math.round(gain * 100); aggiorna();
+};
+const tela = $("onda");
+function tocca(e) {
+  if (!src) return;
+  const r = tela.getBoundingClientRect();
+  ini = Math.max(0, Math.min(src.length - 1, Math.round((e.clientX - r.left) / r.width * src.length)));
+  $("ini").value = ini; aggiorna();
+}
+tela.onpointerdown = e => { tela.setPointerCapture(e.pointerId); tocca(e); };
+tela.onpointermove = e => { if (e.buttons) tocca(e); };
+$("ascolta").onclick = () => {
+  if (!out) return;
+  const b = ctx().createBuffer(1, out.length, SR), ch = b.getChannelData(0);
+  for (let i = 0; i < out.length; i++) ch[i] = out[i] / 127;   // (il browser lo riporta alla sua frequenza)
+  const s = ac.createBufferSource(); s.buffer = b; s.connect(ac.destination); s.start();
+};
+document.querySelectorAll(".slots button").forEach(b => b.onclick = () => {
+  slot = +b.dataset.s;
+  document.querySelectorAll(".slots button").forEach(x => x.classList.toggle("on", x === b));
+});
+$("wav").onclick = () => {
+  if (!out) return;
+  const n = out.length, v = new DataView(new ArrayBuffer(44 + n));
+  const t = (o, s) => [...s].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+  t(0, "RIFF"); v.setUint32(4, 36 + n, true); t(8, "WAVEfmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true);
+  v.setUint16(22, 1, true); v.setUint32(24, SR, true); v.setUint32(28, SR, true); v.setUint16(32, 1, true);
+  v.setUint16(34, 8, true); t(36, "data"); v.setUint32(40, n, true);
+  for (let i = 0; i < n; i++) v.setUint8(44 + i, out[i] + 128);
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([v], { type: "audio/wav" }));
+  a.download = "ottocifre-slot-" + (slot + 1) + ".wav"; a.click();
+};
+
+// ---------------------------------------------------------------- l'FM-1 (Web MIDI, SysEx F0 7D 46 50 ...)
+function trova(lista) { for (const p of lista.values()) if (/OTTOCIFRE|FM-1/i.test(p.name)) return p; return null; }
+$("collega").onclick = async () => {
+  if (!navigator.requestMIDIAccess) { $("midi").textContent = "Questo browser non ha il MIDI: usa Chrome (computer o Android)."; return; }
+  try {
+    const m = await navigator.requestMIDIAccess({ sysex: true });
+    const prova = () => {
+      midiOut = trova(m.outputs); midiIn = trova(m.inputs);
+      if (midiIn) midiIn.onmidimessage = ricevi;
+      $("midi").textContent = midiOut ? "Collegato: " + midiOut.name : "Non vedo l'FM-1: è acceso e collegato col cavo?";
+      $("leggi").disabled = !midiOut; aggiorna();
+    };
+    m.onstatechange = prova; prova();
+  } catch (err) { $("midi").textContent = "Permesso MIDI negato: ricarica la pagina e rispondi sì."; }
+}
+const s3 = v => [v >> 14 & 127, v >> 7 & 127, v & 127];
+const g3 = (a, i) => a[i] << 14 | a[i + 1] << 7 | a[i + 2];
+function pack(d) {
+  const o = [];
+  for (let i = 0; i < d.length; i += 7) {
+    let h = 0; const g = [];
+    for (let k = 0; k < 7 && i + k < d.length; k++) { const b = d[i + k] & 255; h |= (b >> 7) << k; g.push(b & 127); }
+    o.push(h, ...g);
+  }
+  return o;
+}
+function unpack(s, n) {
+  const o = new Int8Array(n); let i = 0, j = 0;
+  while (i < s.length && j < n) { const h = s[i++]; for (let k = 0; k < 7 && i < s.length && j < n; k++) o[j++] = (s[i++] | (h >> k & 1) << 7) << 24 >> 24; }
+  return o;
+}
+let attesa = null;
+function ricevi(e) {
+  const d = e.data;
+  if (d[0] !== 0xF0 || d[1] !== 0x7D || d[2] !== 0x46 || d[3] !== 0x50) return;
+  if (attesa && attesa.cmd === d[4]) { const a = attesa; attesa = null; clearTimeout(a.t); a.ok(d.slice(5, d.length - 1)); }
+}
+function chiedi(cmd, corpo) {
+  return new Promise((ok, ko) => {
+    attesa = { cmd, ok, t: setTimeout(() => { attesa = null; ko(new Error("nessuna risposta")); }, 1500) };
+    midiOut.send([0xF0, 0x7D, 0x46, 0x50, cmd, ...corpo, 0xF7]);
+  });
+}
+async function conRiprova(cmd, corpo) {
+  for (let k = 0; ; k++) { try { return await chiedi(cmd, corpo); } catch (e) { if (k >= 3) throw e; } }
+}
+$("manda").onclick = async () => {
+  if (!out || !midiOut) return;
+  $("manda").disabled = true;
+  try {
+    for (let at = 0; at < out.length; at += W_MAX) {
+      const pezzo = out.subarray(at, Math.min(out.length, at + W_MAX));
+      const r = await conRiprova(32, [slot, ...s3(at), pezzo.length >> 7, pezzo.length & 127, ...pack(pezzo)]);
+      if (r[4] !== 0) throw new Error("rifiutato");
+      $("prog").style.width = Math.round((at + pezzo.length) / out.length * 100) + "%";
+    }
+    stato("Fatto: il suono è nello SLOT " + (slot + 1) + ". Sull'FM-1 metti SOURCE su SLOT " + (slot + 1) + ".", "ok");
+  } catch (e) {
+    stato("Non è arrivato: l'FM-1 ha OTTOCIFRE caricato? Riprova (" + e.message + ").", "bad");
+  }
+  $("manda").disabled = false;
+};
+$("leggi").onclick = async () => {
+  try {
+    let len = N, at = 0; const tutto = [];
+    while (at < len) {
+      const r = await conRiprova(33, [slot, ...s3(at)]);
+      len = g3(r, 4); const n = r[7]; if (!n) break;
+      tutto.push(...unpack(r.slice(8), n)); at += n;
+      $("prog").style.width = Math.round(at / Math.max(1, len) * 100) + "%";
+    }
+    if (!tutto.length) { stato("Lo SLOT " + (slot + 1) + " è vuoto.", "bad"); return; }
+    src = Float32Array.from(tutto, x => x / 127); ini = 0; gain = 1; rev = false;
+    $("ini").max = src.length - 1; $("ini").value = 0; $("vol").value = 100; aggiorna();
+    stato("Letto lo SLOT " + (slot + 1) + " (" + (tutto.length / SR).toFixed(2).replace(".", ",") + " s).", "ok");
+  } catch (e) { stato("Non risponde: l'FM-1 ha OTTOCIFRE caricato?", "bad"); }
+};
+disegna();
+</script>
+</body>
+</html>
