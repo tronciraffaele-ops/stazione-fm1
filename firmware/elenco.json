@@ -173,10 +173,10 @@
     },
     {
       "nome": "BABA O'RILEY",
-      "versione": "0.5.3",
-      "file": "baba-oriley-0.5.3.fwsc",
+      "versione": "0.6.0",
+      "file": "baba-oriley-0.6.0.fwsc",
       "famiglia": "babaoriley",
-      "cosa": "Omaggio a Terry Riley (A Rainbow in Curved Air & In C): interfaccia unificata ad alta leggibilità (3 temi FLUO/1969/RAGA coerenti, badge pagina 1/4), 30 moduli dallo spartito reale di In C + 6 motivi Curved Air/Baba caricabili indipendentemente su ogni strumento, 4 pagine FX chiarissime (Time Lag 1,49 s con FREEZE, Molla 1969, Invia a Nastro, Invia a Molla), organi combo, Moog/ARP, Rocksichord/Sitar, Harmonium/Tambura, 16 ritmi, Just Intonation, Bluetooth MIDI e Mirror live esatto dello schermo/pannello FM-1 su telefono.",
+      "cosa": "Omaggio a Terry Riley (A Rainbow in Curved Air & In C): Scena 1 LIBERA per partire da zero + 15 scene pronte, TUTTI i 53 moduli reali di In C (#1-#53) + 10 motivi Curved Air/Organo/Raga/Arabo caricabili indipendentemente su ogni strumento, 3 viste sequencer (GRIGLIA, MATTONI Piano Roll, SPARTITO pentagramma), 20 arpeggiatori inclusi 6 modi modulari (TURING, EUCLIDEO, CONVERGE, BUCHLA, RAGA WALK, SPECCHIO), 23 scale (Raga Bhairav/Marwa/Purvi/Todi, Hijaz Arabo, Persiana), 20 accordi (Bordone 158, Raga Drone, Lidio #11), UI a tutto schermo con titoli grandi, Time Lag 1,49 s con FREEZE, e app telefono doppia modalità (Segue FM-1 / Indipendente).",
       "logo": "logo-baba-oriley.png",
       "serie": [
         "0.1.0",

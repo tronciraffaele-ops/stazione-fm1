@@ -81,26 +81,62 @@ a { color: var(--accent-ink); }
 .err { color: var(--accent-ink); font-weight: 600; }
 @media (prefers-reduced-motion: reduce) { .ring.pulse, .delta.show { animation-duration: .01s; } }
 
-/* BABA O RILEY theme override */
+/* BABA O RILEY v0.6.0 — Dual Mode: SEGUE FM-1 (Mirror Live) + INDIPENDENTE (Console Extra) */
 :root, :root[data-theme="dark"] {
   --ground: #0e061a !important; --ink: #fff4d6 !important; --muted: #bba6d9 !important;
   --rule: #3f246b !important; --accent: #ff2eb0 !important; --teal: #00e5ff !important;
   --card: #1f1136 !important; --accent-ink: #ffb800 !important; color-scheme: dark !important;
 }
-.inc-panel { margin-top: 1.4rem; background: #1f1136; border: 1px solid #3f246b; border-radius: 14px; padding: 14px; }
-.inc-panel h2 { margin: 0 0 8px; font: 700 1.05rem "Barlow Semi Condensed", sans-serif; color: #ffb800; letter-spacing: 1px; text-transform: uppercase; }
-.inc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
-.inc-card { background: #140924; border: 1px solid #3f246b; border-radius: 10px; padding: 10px; }
-.inc-card label { display: block; font-weight: 700; font-size: 13px; color: #00e5ff; margin-bottom: 6px; }
-.inc-card select { width: 100%; background: #261442; color: #fff4d6; border: 1px solid #52308a; border-radius: 8px; padding: 8px; font: 600 14px inherit; }
+body { padding-block: 14px 40px !important; }
+.mode-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 12px; }
+.mode-tabs button {
+  padding: 13px 10px; border-radius: 12px; border: 2px solid #3f246b;
+  background: #170b2b; color: #bba6d9; font: 700 15px/1.1 "Barlow Semi Condensed", sans-serif;
+  letter-spacing: .8px; cursor: pointer; text-transform: uppercase;
+}
+.mode-tabs button.on { background: #ff2eb0; color: #fff; border-color: #ffb800; box-shadow: 0 0 18px rgba(255,46,176,.35); }
+.mode-sub { display: block; font-size: 11px; font-weight: 400; opacity: .85; margin-top: 3px; text-transform: none; letter-spacing: 0; }
+.hide-panel .device { display: none !important; }
+.mirror-opts { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 10px; }
+.mirror-opts button {
+  padding: 7px 12px; border-radius: 9px; border: 1px solid #52308a; background: #1f1136;
+  color: #fff4d6; font: 600 13px inherit; cursor: pointer;
+}
+.mirror-opts button.on { background: #00e5ff; color: #0b0614; border-color: #00e5ff; }
+#indepPane { display: none; }
+body.mode-indep .stage, body.mode-indep .mirror-opts, body.mode-indep .help { display: none !important; }
+body.mode-indep #indepPane { display: block !important; }
+.ind-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 760px) { .ind-grid { grid-template-columns: 1fr 1fr; } }
+.ind-card { background: #1f1136; border: 1px solid #3f246b; border-radius: 14px; padding: 14px; }
+.ind-card h2 { margin: 0 0 10px; font: 700 1rem "Barlow Semi Condensed", sans-serif; color: #ffb800; letter-spacing: 1px; text-transform: uppercase; }
+.ind-row { display: grid; grid-template-columns: 82px 1fr 48px; align-items: center; gap: 8px; margin-bottom: 10px; }
+.ind-row label { font-size: 12px; font-weight: 700; color: #bba6d9; text-transform: uppercase; }
+.ind-row output { font-size: 13px; font-weight: 700; text-align: right; color: #fff4d6; }
+.ind-row input[type=range] { width: 100%; accent-color: #ffb800; height: 24px; }
+.ind-heads { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
+.ind-heads button, .ind-btn {
+  padding: 10px 6px; border-radius: 10px; border: 1px solid #52308a; background: #140924;
+  color: #fff4d6; font: 700 13px inherit; cursor: pointer;
+}
+.ind-heads button.on { background: #00e5ff; color: #08121a; border-color: #00e5ff; }
+.ind-freeze { width: 100%; padding: 14px; border-radius: 12px; border: 2px solid #ff2eb0; background: #2b1448; color: #fff4d6; font: 700 15px inherit; letter-spacing: 1px; cursor: pointer; margin-bottom: 10px; }
+.ind-freeze.on { background: #e62c48; border-color: #ffd04d; color: #fff; }
+.ind-tbar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.ind-btn.on { background: #ff2eb0; border-color: #ffb800; color: #fff; }
+.ind-btn.play-on { background: #4dff91; color: #062110; border-color: #4dff91; }
+.inc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 9px; margin-top: 8px; }
+.inc-card { background: #140924; border: 1px solid #3f246b; border-radius: 10px; padding: 9px; }
+.inc-card label { display: block; font-weight: 700; font-size: 13px; color: #00e5ff; margin-bottom: 5px; }
+.inc-card select { width: 100%; background: #261442; color: #fff4d6; border: 1px solid #52308a; border-radius: 8px; padding: 8px; font: 600 13px inherit; }
 
 </style>
 </head>
 <body>
 <main>
 <header>
-  <h1>BABA O&#39;RILEY — Schermo Live FM-1</h1>
-  <p>Copia esatta dal vivo dello schermo, dei tasti, delle manopole e dei LED dell'FM-1 su telefono o computer.</p>
+  <h1>BABA O&#39;RILEY — Schermo Telefono v0.6</h1>
+  <p>Scegli: <b>Segue FM-1</b> (copia live esatta) oppure <b>Indipendente</b> (console fissa Time Lag + 53 moduli In C).</p>
 </header>
 <p class="needs">You need Chrome or Edge, and the FM-1 running BABA-ORILEY plugged in with a USB cable. When you press Connect, the browser
   asks for permission to use MIDI devices: allow it.</p>
@@ -121,6 +157,16 @@ a { color: var(--accent-ink); }
           title="Play the panel from here. Click buttons and keys, and they stay pressed while you hold the mouse. Scroll over a knob to turn it."
           aria-describedby="controlHow">Control</button>
   <span class="nums" id="nums"></span>
+</div>
+
+
+<div class="mode-tabs" role="tablist" aria-label="Modalita telefono">
+  <button id="tabFollow" class="on" role="tab" aria-selected="true">Segue FM-1<span class="mode-sub">Copia live esatta dello schermo</span></button>
+  <button id="tabIndep" role="tab" aria-selected="false">Indipendente<span class="mode-sub">Console staccata (Time Lag + 53 In C)</span></button>
+</div>
+<div class="mirror-opts">
+  <button id="btnOnlyScreen">Solo Schermo Grande</button>
+  <button id="btnWithPanel" class="on">Schermo + Pannello FM-1</button>
 </div>
 
 <div class="stage">
@@ -166,64 +212,130 @@ a { color: var(--accent-ink); }
   </div>
 </section>
 
-<section class="inc-panel" aria-label="Pattern In C per strumento">
-  <h2>In C &amp; Curved Air — Carica un pattern diverso su ogni strumento</h2>
-  <p style="margin:0 0 10px;font-size:13px;color:#bba6d9">Scegli un modulo dello spartito reale di <b>In C</b> (#1-#30) o un motivo Curved Air su ciascuno dei 5 strumenti: il sequencer della parte si accende subito! (Richiede FM-1 connesso qui sopra.)</p>
-  <div class="inc-grid" id="incGrid"></div>
+<section id="indepPane" aria-label="Console Indipendente BABA O RILEY">
+  <div class="ind-grid">
+    <div class="ind-card">
+      <h2>Time Lag Accumulator &amp; Molla</h2>
+      <button class="ind-freeze" id="indFreeze">TIENI / FREEZE NASTRO</button>
+      <div class="ind-heads">
+        <button class="on" data-h="1">T1</button>
+        <button data-h="2">T2</button>
+        <button class="on" data-h="4">T3</button>
+        <button data-h="8">T4</button>
+      </div>
+      <div class="ind-row"><label>Tempo</label><input id="iTempo" type="range" min="0" max="127" value="72"><output id="oTempo">220 ms</output></div>
+      <div class="ind-row"><label>Accumulo</label><input id="iAcc" type="range" min="0" max="127" value="88"><output id="oAcc">69%</output></div>
+      <div class="ind-row"><label>Mix Lag</label><input id="iMix" type="range" min="0" max="127" value="64"><output id="oMix">50%</output></div>
+      <div class="ind-row"><label>Molla 69</label><input id="iMolla" type="range" min="0" max="127" value="38"><output id="oMolla">30%</output></div>
+    </div>
+    <div class="ind-card">
+      <h2>Trasporto &amp; Controllo Rapido</h2>
+      <div class="ind-tbar">
+        <button class="ind-btn" id="iPlay">▶ PLAY / STOP</button>
+        <button class="ind-btn" id="iSeq">SEQ: OFF</button>
+        <button class="ind-btn" id="iArp">ARP: OFF</button>
+      </div>
+      <div class="ind-row"><label>BPM</label><input id="iBpm" type="range" min="60" max="200" value="124"><output id="oBpm">124</output></div>
+      <div class="ind-row"><label>Ritmo</label><select id="iRitmo" style="grid-column:2/4;background:#261442;color:#fff4d6;border:1px solid #52308a;border-radius:8px;padding:8px;font:600 13px inherit"></select></div>
+      <p style="margin:8px 0 0;font-size:12px;color:#bba6d9">In modalità <b>Indipendente</b> puoi cambiare pagine e modificare suoni fisicamente sull'FM-1 senza cambiare quello che vedi qui sul telefono.</p>
+    </div>
+  </div>
+  <div class="ind-card" style="margin-top:12px">
+    <h2>In C (53 Moduli Reali) &amp; Motivi — Carica su ogni strumento indipendentemente</h2>
+    <div class="inc-grid" id="incGrid"></div>
+  </div>
 </section>
 <script>
 (() => {
-  const PARTS = [
-    { cc: 28, name: "ORGANO" },
-    { cc: 29, name: "ARCHI" },
-    { cc: 30, name: "SYNTH" },
-    { cc: 31, name: "ROCKSI" },
-    { cc: 32, name: "HARM" }
-  ];
-  const MOTIVI = [
-    "IN C #1 (Do-Mi)", "IN C #2 (Do-Mi-Fa-Mi)", "IN C #3 (r-Mi-Fa-Mi)", "IN C #4 (r-Mi-Fa-Sol)",
-    "IN C #5 (Mi-Fa-Sol-r)", "IN C #6 (Do5 lungo)", "RAINBOW RUN", "CURVED 7/8",
-    "BABA ORGAN", "POPPY LOOP", "RAGA 5/4", "FILLMORE 69",
-    "IN C #7 (Do-Do-Do)", "IN C #8 (Sol-Fa lunghi)", "IN C #9 (Si-Sol)", "IN C #10 (Si-Sol rib.)",
-    "IN C #11 (Fa-Sol-Si-Sol)", "IN C #12 (Fa-Sol-Si-Do)", "IN C #13 (Si-Sol-Fa-Sol)", "IN C #14 (Do-Si-Sol-Fa#)",
-    "IN C #15 (Sol breve)", "IN C #16 (Sol-Si-Do-Si)", "IN C #17 (Si-Do-Si)", "IN C #18 (Mi-Fa#-Mi)",
-    "IN C #19 (Sol5 acuto)", "IN C #20 (salto Sol3)", "IN C #21 (Fa# lungo)", "IN C #22 (Mi x5 scala)",
-    "IN C #23 (Fa# x5 scala)", "IN C #24 (Sol x5 scala)", "IN C #25 (La x5 scala)", "IN C #26 (Si x5 scala)",
-    "IN C #27 (Mi-Fa#-Sol)", "IN C #28 (Mi-Fa#-Mi)", "IN C #29 (Mi-Sol-Do5)", "IN C #30 (Do5 pedale)"
-  ];
-  const g = document.getElementById("incGrid");
-  if (!g) return;
+  const tabF = document.getElementById("tabFollow"), tabI = document.getElementById("tabIndep");
+  const btnOnly = document.getElementById("btnOnlyScreen"), btnPanel = document.getElementById("btnWithPanel");
+  tabF.addEventListener("click", () => {
+    document.body.classList.remove("mode-indep");
+    tabF.classList.add("on"); tabI.classList.remove("on");
+  });
+  tabI.addEventListener("click", () => {
+    document.body.classList.add("mode-indep");
+    tabI.classList.add("on"); tabF.classList.remove("on");
+  });
+  btnOnly.addEventListener("click", () => {
+    document.body.classList.add("hide-panel");
+    btnOnly.classList.add("on"); btnPanel.classList.remove("on");
+  });
+  btnPanel.addEventListener("click", () => {
+    document.body.classList.remove("hide-panel");
+    btnPanel.classList.add("on"); btnOnly.classList.remove("on");
+  });
+
   let ccOut = null;
-  async function sendPartCC(cc, val) {
+  async function sendCC(cc, val) {
     try {
       if (!ccOut && navigator.requestMIDIAccess) {
         const a = await navigator.requestMIDIAccess({ sysex: false });
         const outs = Array.from(a.outputs.values());
         ccOut = outs.find(o => /BABA|FM-1|FM1|NOCTIS|FARFY|Felucca/i.test(o.name || "")) || outs[0] || null;
       }
-      if (ccOut) ccOut.send([0xB0, cc, val & 0x7F]);
+      if (ccOut) ccOut.send([0xB0, cc & 0x7F, Math.max(0, Math.min(127, Math.round(val))) & 0x7F]);
     } catch (_) {}
   }
+
+  let freeze = false, heads = 5, playing = false, seqOn = false, arpOn = false;
+  document.getElementById("indFreeze").addEventListener("click", (e) => {
+    freeze = !freeze; e.currentTarget.classList.toggle("on", freeze);
+    sendCC(17, freeze ? 127 : 0);
+  });
+  document.querySelectorAll("[data-h]").forEach(b => b.addEventListener("click", () => {
+    const bit = Number(b.dataset.h); heads ^= bit; if (!heads) heads = bit;
+    document.querySelectorAll("[data-h]").forEach(x => x.classList.toggle("on", Boolean(heads & Number(x.dataset.h))));
+    sendCC(26, heads);
+  }));
+  const bindSl = (id, oid, cc, fmt) => {
+    const el = document.getElementById(id), out = document.getElementById(oid);
+    el.addEventListener("input", () => { const v = Number(el.value); out.textContent = fmt(v); sendCC(cc, id === "iBpm" ? (v - 60) * 127 / 140 : v); });
+  };
+  bindSl("iTempo", "oTempo", 14, v => Math.round((20 + v * 160 / 127) * 2) + " ms");
+  bindSl("iAcc", "oAcc", 15, v => Math.round(v * 100 / 127) + "%");
+  bindSl("iMix", "oMix", 16, v => Math.round(v * 100 / 127) + "%");
+  bindSl("iMolla", "oMolla", 18, v => Math.round(v * 100 / 127) + "%");
+  bindSl("iBpm", "oBpm", 19, v => String(v));
+
+  document.getElementById("iPlay").addEventListener("click", (e) => {
+    playing = !playing; e.currentTarget.classList.toggle("play-on", playing);
+    e.currentTarget.textContent = playing ? "■ STOP" : "▶ PLAY";
+    sendCC(27, playing ? 127 : 0);
+  });
+  document.getElementById("iSeq").addEventListener("click", (e) => {
+    seqOn = !seqOn; e.currentTarget.classList.toggle("on", seqOn);
+    e.currentTarget.textContent = "SEQ: " + (seqOn ? "ON" : "OFF");
+    sendCC(23, seqOn ? 127 : 0);
+  });
+  document.getElementById("iArp").addEventListener("click", (e) => {
+    arpOn = !arpOn; e.currentTarget.classList.toggle("on", arpOn);
+    e.currentTarget.textContent = "ARP: " + (arpOn ? "ON" : "OFF");
+    sendCC(24, arpOn ? 127 : 0);
+  });
+
+  const RITMI = ["SPENTO","IN C PULSE","RAINBOW AIR","DUMBEK TRANCE","TABLA TINTAL","TABLA RUPAK","CURVED 7/8","RAGA 5/4","PHASE 3 VS 4","BABA ORGAN","FILLMORE 69","POPPY NOGOOD","SHRI CAMEL","PERSIAN 12/8","CLAVES DRIFT","TAPE GHOST","SILENT PULSE"];
+  const rsel = document.getElementById("iRitmo");
+  RITMI.forEach((r, i) => { const o = document.createElement("option"); o.value = i; o.textContent = r; rsel.appendChild(o); });
+  rsel.addEventListener("change", () => sendCC(25, Number(rsel.value)));
+
+  const MOTIVI = [];
+  for (let i = 1; i <= 53; i++) MOTIVI.push("IN C #" + i);
+  MOTIVI.push(
+    "— CURVED AIR: RAINBOW RUN", "— CURVED AIR: CURVED 7/8", "— CURVED AIR: CURVED ARCS", "— CURVED AIR: POPPY LOOP",
+    "— ORGANO: BABA ORGAN", "— ORGANO: FILLMORE 69", "— ORGANO: SHRI CAMEL",
+    "— INDIA/ARABO: RAGA BHAIRAV", "— INDIA/ARABO: RAGA 5/4", "— INDIA/ARABO: HIJAZ DERB."
+  );
+  const PARTS = [{cc:28,name:"ORGANO"},{cc:29,name:"ARCHI"},{cc:30,name:"SYNTH"},{cc:31,name:"ROCKSI"},{cc:32,name:"HARM"}];
+  const g = document.getElementById("incGrid");
   PARTS.forEach(p => {
-    const card = document.createElement("div");
-    card.className = "inc-card";
-    const lab = document.createElement("label");
-    lab.textContent = p.name;
+    const card = document.createElement("div"); card.className = "inc-card";
+    const lab = document.createElement("label"); lab.textContent = p.name;
     const sel = document.createElement("select");
-    const opt0 = document.createElement("option");
-    opt0.value = ""; opt0.textContent = "— scegli modulo —";
-    sel.appendChild(opt0);
-    MOTIVI.forEach((m, i) => {
-      const o = document.createElement("option");
-      o.value = String(i); o.textContent = m;
-      sel.appendChild(o);
-    });
-    sel.addEventListener("change", () => {
-      if (sel.value !== "") sendPartCC(p.cc, Number(sel.value));
-    });
-    card.appendChild(lab);
-    card.appendChild(sel);
-    g.appendChild(card);
+    const o0 = document.createElement("option"); o0.value = ""; o0.textContent = "— scegli pattern —"; sel.appendChild(o0);
+    MOTIVI.forEach((m, i) => { const o = document.createElement("option"); o.value = i; o.textContent = m; sel.appendChild(o); });
+    sel.addEventListener("change", () => { if (sel.value !== "") sendCC(p.cc, Number(sel.value)); });
+    card.appendChild(lab); card.appendChild(sel); g.appendChild(card);
   });
 })();
 </script>
