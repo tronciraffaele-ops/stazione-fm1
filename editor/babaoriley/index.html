@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="it" data-theme="fluo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>BABA O'RILEY — Schermo Extra FM-1</title>
+<meta name="theme-color" content="#0e061a">
+<link rel="icon" href="../../noctis/icona-192.png">
+<style>
+:root, [data-theme="fluo"] {
+  --bg: #0e061a; --bg2: #170c29; --card: #1f1136; --card2: #2b184a; --line: #3f246b;
+  --fg: #fff4d6; --mute: #bba6d9; --accent: #ff2eb0; --accent2: #ffb800; --teal: #00e5ff;
+  --danger: #ff3b5c; --ok: #4dff91; --shadow: 0 8px 28px rgba(0,0,0,.45);
+  color-scheme: dark;
+}
+[data-theme="1969"] {
+  --bg: #f6eedc; --bg2: #ebe0c8; --card: #fffaf0; --card2: #f0e4ca; --line: #d4bfa0;
+  --fg: #2c1410; --mute: #7a5846; --accent: #c83226; --accent2: #d98218; --teal: #1d7a6e;
+  --danger: #b81d24; --ok: #2d7a47; --shadow: 0 6px 22px rgba(60,30,10,.12);
+  color-scheme: light;
+}
+[data-theme="raga"] {
+  --bg: #120c24; --bg2: #1c1338; --card: #241948; --card2: #312360; --line: #4b3688;
+  --fg: #fff2cc; --mute: #c5b4e8; --accent: #ff9900; --accent2: #ffd04d; --teal: #28d8c8;
+  --danger: #e83e48; --ok: #5be095; --shadow: 0 8px 28px rgba(0,0,0,.45);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 500 15px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+}
+.wrap { max-width: 960px; margin: 0 auto; padding: 14px 14px 36px }
+
+/* Header con arco arcobaleno */
+.hero {
+  position: relative; overflow: hidden; border-radius: 18px;
+  background: linear-gradient(135deg, var(--card) 0%, var(--bg2) 100%);
+  border: 1px solid var(--line); padding: 16px 18px; box-shadow: var(--shadow);
+}
+.rainbow-arc {
+  position: absolute; right: -26px; top: -26px; width: 170px; height: 170px; opacity: .28; pointer-events: none;
+}
+.hero-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap }
+.brand h1 {
+  margin: 0; font-size: 22px; font-weight: 900; letter-spacing: 2.2px;
+  color: var(--fg); text-shadow: 0 2px 12px rgba(255,184,0,.22);
+}
+.brand .sub { font-size: 12px; color: var(--mute); letter-spacing: 1px; text-transform: uppercase; margin-top: 2px }
+.themes { display: flex; gap: 6px }
+.themes button {
+  border: 1px solid var(--line); background: var(--card2); color: var(--mute);
+  border-radius: 999px; padding: 5px 11px; font: 700 11px/1 inherit; letter-spacing: .8px; cursor: pointer;
+}
+.themes button.on { background: var(--accent); color: #fff; border-color: var(--accent) }
+
+.conn-bar {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 14px;
+  padding-top: 12px; border-top: 1px solid var(--line);
+}
+.btn {
+  border: 1px solid var(--line); background: var(--card2); color: var(--fg);
+  border-radius: 12px; padding: 11px 16px; font: 700 14px/1 inherit; cursor: pointer;
+  transition: transform .08s ease, background .15s ease, border-color .15s ease;
+}
+.btn:active { transform: scale(.97) }
+.btn.primary { background: var(--accent); color: #fff; border-color: var(--accent) }
+.btn.play-on { background: var(--ok); color: #072112; border-color: var(--ok) }
+.pill {
+  font-size: 12px; font-weight: 700; padding: 6px 11px; border-radius: 999px;
+  background: var(--bg2); border: 1px solid var(--line); color: var(--mute);
+}
+.pill.ok { border-color: var(--ok); color: var(--ok) }
+.pill.err { border-color: var(--danger); color: var(--danger) }
+
+.bpm-box {
+  display: flex; align-items: center; gap: 10px; margin-left: auto;
+  background: var(--bg2); border: 1px solid var(--line); border-radius: 12px; padding: 6px 12px;
+}
+.bpm-val { font-size: 18px; font-weight: 900; min-width: 68px; text-align: right; font-variant-numeric: tabular-nums; color: var(--accent2) }
+.bpm-box input[type=range] { width: 110px }
+
+/* Cards */
+.grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 14px }
+@media (min-width: 780px) { .grid { grid-template-columns: 1.05fr 1fr } }
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+  padding: 16px; box-shadow: var(--shadow);
+}
+.card-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px;
+}
+.card h2 {
+  margin: 0; font-size: 13px; font-weight: 900; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent2);
+}
+.card .hint { font-size: 11px; color: var(--mute) }
+
+/* Time Lag Accumulator */
+.tape-row { display: flex; align-items: center; gap: 14px; margin-bottom: 14px }
+.reel { width: 58px; height: 58px; flex: 0 0 58px }
+.reel.spin { animation: spin 4s linear infinite }
+@keyframes spin { from { transform: rotate(0deg) } to { transform: rotate(360deg) } }
+.freeze-btn {
+  flex: 1; padding: 15px 14px; border-radius: 14px; border: 2px solid var(--accent);
+  background: var(--card2); color: var(--fg); font: 900 15px/1.1 inherit; letter-spacing: 1.2px; cursor: pointer;
+}
+.freeze-btn.on {
+  background: var(--danger); border-color: #ffd166; color: #fff;
+  box-shadow: 0 0 22px rgba(255,59,92,.45);
+}
+.heads { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px }
+.head-btn {
+  padding: 11px 6px; border-radius: 11px; border: 1px solid var(--line);
+  background: var(--bg2); color: var(--mute); font: 800 13px/1 inherit; cursor: pointer;
+}
+.head-btn.on { background: var(--teal); color: #05161a; border-color: var(--teal) }
+
+.sliders { display: grid; gap: 11px }
+.srow { display: grid; grid-template-columns: 92px 1fr 48px; align-items: center; gap: 10px }
+.srow label { font-size: 12px; font-weight: 800; letter-spacing: .8px; color: var(--mute); text-transform: uppercase }
+.srow output { font-size: 13px; font-weight: 800; text-align: right; font-variant-numeric: tabular-nums; color: var(--fg) }
+input[type=range] {
+  -webkit-appearance: none; appearance: none; width: 100%; height: 8px;
+  border-radius: 999px; background: var(--bg2); border: 1px solid var(--line); outline: none;
+}
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; width: 24px; height: 24px; border-radius: 50%;
+  background: var(--accent2); border: 2px solid var(--bg); cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.35);
+}
+
+/* Parti & Preset */
+.parts { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin-bottom: 12px }
+@media (max-width: 560px) { .parts { grid-template-columns: repeat(4, minmax(0, 1fr)) } }
+.part-btn {
+  padding: 10px 4px 8px; border-radius: 11px; border: 1px solid var(--line);
+  background: var(--bg2); color: var(--mute); font: 800 11px/1.1 inherit; cursor: pointer;
+  border-top: 4px solid var(--pcol, var(--accent));
+}
+.part-btn.on { background: var(--card2); color: var(--fg); border-color: var(--pcol, var(--accent)); box-shadow: inset 0 0 0 1px var(--pcol, var(--accent)) }
+
+.toggles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px }
+.tog {
+  padding: 12px; border-radius: 12px; border: 1px solid var(--line);
+  background: var(--bg2); color: var(--mute); font: 800 13px/1 inherit; cursor: pointer;
+}
+.tog.on { background: var(--accent); color: #fff; border-color: var(--accent) }
+
+.presets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px }
+@media (min-width: 480px) { .presets { grid-template-columns: repeat(3, minmax(0, 1fr)) } }
+.chip {
+  padding: 11px 8px; border-radius: 11px; border: 1px solid var(--line);
+  background: var(--bg2); color: var(--fg); font: 700 12px/1.2 inherit; cursor: pointer; text-align: center;
+}
+.chip.on { background: var(--accent2); color: #1b0e00; border-color: var(--accent2) }
+
+/* Motivi In C & Rainbow */
+.motivi-card { margin-top: 14px }
+.motivi { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px }
+@media (min-width: 520px) { .motivi { grid-template-columns: repeat(4, minmax(0, 1fr)) } }
+@media (min-width: 820px) { .motivi { grid-template-columns: repeat(6, minmax(0, 1fr)) } }
+.pad {
+  padding: 13px 8px; border-radius: 13px; border: 1px solid var(--line);
+  background: linear-gradient(180deg, var(--card2) 0%, var(--bg2) 100%);
+  color: var(--fg); font: 800 12px/1.2 inherit; cursor: pointer; text-align: center;
+}
+.pad small { display: block; font-size: 10px; font-weight: 600; color: var(--mute); margin-top: 3px }
+.pad.on { background: var(--accent); color: #fff; border-color: var(--accent2) }
+.pad.on small { color: rgba(255,255,255,.85) }
+
+footer {
+  margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--line);
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  font-size: 12px; color: var(--mute);
+}
+footer a { color: var(--accent2); text-decoration: none; font-weight: 700 }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <svg class="rainbow-arc" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+      <path d="M18 162 A144 144 0 0 1 162 18" stroke="#ff2eb0" stroke-width="10"/>
+      <path d="M32 162 A130 130 0 0 1 162 32" stroke="#ff7a00" stroke-width="10"/>
+      <path d="M46 162 A116 116 0 0 1 162 46" stroke="#ffd000" stroke-width="10"/>
+      <path d="M60 162 A102 102 0 0 1 162 60" stroke="#3be86e" stroke-width="10"/>
+      <path d="M74 162 A88 88 0 0 1 162 74" stroke="#00d4ff" stroke-width="10"/>
+    </svg>
+    <div class="hero-top">
+      <div class="brand">
+        <h1>BABA O'RILEY</h1>
+        <div class="sub">Schermo Extra FM-1 · Curved Air &amp; In C · v0.4.0</div>
+      </div>
+      <div class="themes" role="group" aria-label="Tema grafico">
+        <button class="on" data-set-theme="fluo">FLUO</button>
+        <button data-set-theme="1969">1969</button>
+        <button data-set-theme="raga">RAGA</button>
+      </div>
+    </div>
+    <div class="conn-bar">
+      <button class="btn primary" id="btnConn">Connetti FM-1</button>
+      <button class="btn" id="btnPlay">▶ PLAY</button>
+      <span class="pill" id="pillStato">Non connesso · USB o BT MIDI</span>
+      <div class="bpm-box">
+        <input id="slBpm" type="range" min="60" max="200" value="124" aria-label="BPM">
+        <span class="bpm-val" id="outBpm">124 BPM</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="grid">
+    <!-- TIME LAG ACCUMULATOR -->
+    <section class="card">
+      <div class="card-head">
+        <h2>Time Lag Accumulator</h2>
+        <span class="hint">Nastro 1.49 s · 4 testine</span>
+      </div>
+      <div class="tape-row">
+        <svg class="reel spin" id="tapeReel" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <circle cx="32" cy="32" r="29" stroke="var(--accent2)" stroke-width="3" fill="var(--bg2)"/>
+          <circle cx="32" cy="32" r="9" stroke="var(--accent)" stroke-width="3"/>
+          <path d="M32 7 V20 M53.6 44.5 L42.4 38 M10.4 44.5 L21.6 38" stroke="var(--fg)" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <button class="freeze-btn" id="btnFreeze">TIENI / FREEZE<br><small style="font-weight:600;opacity:.8">Congela il nastro infinito</small></button>
+      </div>
+      <div class="heads" role="group" aria-label="Testine del nastro">
+        <button class="head-btn on" data-head="1">TESTINA 1</button>
+        <button class="head-btn" data-head="2">TESTINA 2</button>
+        <button class="head-btn on" data-head="4">TESTINA 3</button>
+        <button class="head-btn" data-head="8">TESTINA 4</button>
+      </div>
+      <div class="sliders">
+        <div class="srow">
+          <label for="slTempo">Tempo</label>
+          <input id="slTempo" type="range" min="0" max="127" value="72">
+          <output id="outTempo">220 ms</output>
+        </div>
+        <div class="srow">
+          <label for="slAcc">Accumulo</label>
+          <input id="slAcc" type="range" min="0" max="127" value="88">
+          <output id="outAcc">69%</output>
+        </div>
+        <div class="srow">
+          <label for="slMix">Mix Nastro</label>
+          <input id="slMix" type="range" min="0" max="127" value="64">
+          <output id="outMix">50%</output>
+        </div>
+        <div class="srow">
+          <label for="slMolla">Molla '69</label>
+          <input id="slMolla" type="range" min="0" max="127" value="38">
+          <output id="outMolla">30%</output>
+        </div>
+      </div>
+    </section>
+
+    <!-- STRUMENTI & PRESET -->
+    <section class="card">
+      <div class="card-head">
+        <h2>Strumenti &amp; Timbri</h2>
+        <span class="hint" id="partHint">ORGANO · 8 timbri</span>
+      </div>
+      <div class="parts" id="partsGrid"></div>
+      <div class="toggles">
+        <button class="tog" id="btnSeq">SEQUENCER: OFF</button>
+        <button class="tog" id="btnArp">ARPEGGIO: OFF</button>
+      </div>
+      <div class="presets" id="presetsGrid"></div>
+    </section>
+  </div>
+
+  <!-- MOTIVI IN C & RAINBOW -->
+  <section class="card motivi-card">
+    <div class="card-head">
+      <h2>Motivi Melodici In C &amp; Curved Air</h2>
+      <span class="hint">Tocca un pad: carica il motivo nel Sequencer della parte attiva e lo accende subito</span>
+    </div>
+    <div class="motivi" id="motiviGrid"></div>
+  </section>
+
+  <footer>
+    <span>Collega l'FM-1 via USB-C (Chrome su Android/Desktop) oppure Bluetooth MIDI.</span>
+    <span>
+      <a href="../../">Stazione FM-1</a> ·
+      <a href="../../simulatori/babaoriley/">Simulatore</a> ·
+      <a href="../../guide/baba-oriley.pdf" target="_blank">Guida PDF</a>
+    </span>
+  </footer>
+</div>
+
+<script>
+(() => {
+  const PARTS = [
+    { id: 0, name: "ORGANO", col: "#ff2eb0", presets: ["VOX CONTINENTAL","CURVED AIR","HAMMOND B3","FARFISA 69","BABA O'RILEY","YAMAHA YC-45","POPPY REED","CATHEDRAL"] },
+    { id: 1, name: "ARCHI",  col: "#00d4ff", presets: ["MELLOTRON STR","CURVED VIOLINS","ASHRAM CELLOS","RAINBOW ENS.","COSMIC SLOW"] },
+    { id: 2, name: "SYNTH",  col: "#ffb800", presets: ["MINIMOOG LEAD","MOOG BASS","ARP 2600","CURVED SAW","BABA PULSE","RAGA GLIDE","SOLAR PAD","COSMIC FIFTH"] },
+    { id: 3, name: "ROCKSI", col: "#ff6b35", presets: ["ROCKSICHORD","CURVED HARP","ELEC SITAR","IN C MARIMBA","NEW ALBION","TEMPLE BELL","CELESTA 69","RHODES 69"] },
+    { id: 4, name: "HARM",   col: "#5be095", presets: ["HARMONIUM","SHRUTI BOX","TAMBURA 5","TAMBURA 8","ORGANO BORDONE","ASHRAM REED"] },
+    { id: 5, name: "RITMO",  col: "#b66dff", presets: ["SPENTO","IN C PULSE","RAINBOW AIR","DUMBEK TRANCE","TABLA TINTAL","TABLA RUPAK","CURVED 7/8","RAGA 5/4","PHASE 3 VS 4","BABA ORGAN","FILLMORE 69","POPPY NOGOOD","SHRI CAMEL","PERSIAN 12/8","CLAVES DRIFT","TAPE GHOST","SILENT PULSE"] },
+    { id: 6, name: "PERC",   col: "#ff4d6d", presets: ["DUMBEK RAINBOW","IN C PULSE","TABLA","FILLMORE 69"] }
+  ];
+
+  const MOTIVI = [
+    { id: 0,  name: "IN C #1",     sub: "Mod. 1 · Do-Mi" },
+    { id: 1,  name: "IN C #2",     sub: "Mod. 2 · Mi-Fa" },
+    { id: 2,  name: "IN C #3",     sub: "Mod. 4 · Salti" },
+    { id: 3,  name: "IN C #4",     sub: "Mod. 7 · Ostinato" },
+    { id: 4,  name: "IN C #5",     sub: "Mod. 14 · Triade" },
+    { id: 5,  name: "IN C #6",     sub: "Mod. 35 · Sol-Si" },
+    { id: 6,  name: "RAINBOW RUN", sub: "Scala veloce '69" },
+    { id: 7,  name: "CURVED 7/8",  sub: "Dispari ipnotico" },
+    { id: 8,  name: "BABA ORGAN",  sub: "Ostinato 16esimi" },
+    { id: 9,  name: "POPPY LOOP",  sub: "Sfasamento" },
+    { id: 10, name: "RAGA 5/4",    sub: "Raga modale" },
+    { id: 11, name: "FILLMORE 69", sub: "Arpeggio live" }
+  ];
+
+  let midiOut = null;
+  let state = {
+    part: 0, preset: 0, ritmo: 1, motivo: -1,
+    playing: false, freeze: false, seq: false, arp: false,
+    heads: 5
+  };
+
+  const $ = (id) => document.getElementById(id);
+
+  function setStatus(txt, kind = "") {
+    const p = $("pillStato");
+    p.textContent = txt;
+    p.className = "pill" + (kind ? " " + kind : "");
+  }
+
+  function sendCC(cc, val) {
+    if (!midiOut) return;
+    midiOut.send([0xB0, cc & 0x7F, Math.max(0, Math.min(127, Math.round(val))) & 0x7F]);
+  }
+
+  async function connectMIDI() {
+    if (!navigator.requestMIDIAccess) {
+      setStatus("Browser senza Web MIDI (usa Chrome)", "err");
+      return;
+    }
+    try {
+      const access = await navigator.requestMIDIAccess({ sysex: false });
+      const pick = () => {
+        const outs = Array.from(access.outputs.values());
+        midiOut = outs.find(o => /BABA|FM-1|FM1|NOCTIS|FARFY/i.test(o.name || "")) || outs[0] || null;
+        if (midiOut) {
+          setStatus("Connesso: " + midiOut.name, "ok");
+          $("btnConn").textContent = "Connesso";
+        } else {
+          setStatus("Nessun FM-1 trovato · collega USB o BT", "err");
+          $("btnConn").textContent = "Riconnetti FM-1";
+        }
+      };
+      pick();
+      access.onstatechange = pick;
+    } catch (e) {
+      setStatus("Permesso MIDI negato", "err");
+    }
+  }
+
+  // Temi
+  document.querySelectorAll("[data-set-theme]").forEach(b => {
+    b.addEventListener("click", () => {
+      document.documentElement.dataset.theme = b.dataset.setTheme;
+      document.querySelectorAll("[data-set-theme]").forEach(x => x.classList.toggle("on", x === b));
+    });
+  });
+
+  // Connessione & Play
+  $("btnConn").addEventListener("click", connectMIDI);
+  $("btnPlay").addEventListener("click", () => {
+    state.playing = !state.playing;
+    $("btnPlay").textContent = state.playing ? "■ STOP" : "▶ PLAY";
+    $("btnPlay").classList.toggle("play-on", state.playing);
+    sendCC(27, state.playing ? 127 : 0);
+  });
+
+  // BPM
+  $("slBpm").addEventListener("input", (e) => {
+    const bpm = Number(e.target.value);
+    $("outBpm").textContent = bpm + " BPM";
+    sendCC(19, Math.round((bpm - 60) * 127 / 140));
+  });
+
+  // Time Lag & Molla
+  $("slTempo").addEventListener("input", (e) => {
+    const v = Number(e.target.value);
+    const ms = Math.round((20 + v * 160 / 127) * 2);
+    $("outTempo").textContent = ms + " ms";
+    $("tapeReel").style.animationDuration = Math.max(0.8, ms / 90) + "s";
+    sendCC(14, v);
+  });
+  $("slAcc").addEventListener("input", (e) => {
+    const v = Number(e.target.value);
+    $("outAcc").textContent = Math.round(v * 100 / 127) + "%";
+    sendCC(15, v);
+  });
+  $("slMix").addEventListener("input", (e) => {
+    const v = Number(e.target.value);
+    $("outMix").textContent = Math.round(v * 100 / 127) + "%";
+    sendCC(16, v);
+  });
+  $("slMolla").addEventListener("input", (e) => {
+    const v = Number(e.target.value);
+    $("outMolla").textContent = Math.round(v * 100 / 127) + "%";
+    sendCC(18, v);
+  });
+
+  $("btnFreeze").addEventListener("click", () => {
+    state.freeze = !state.freeze;
+    $("btnFreeze").classList.toggle("on", state.freeze);
+    $("tapeReel").classList.toggle("spin", !state.freeze);
+    sendCC(17, state.freeze ? 127 : 0);
+  });
+
+  document.querySelectorAll("[data-head]").forEach(b => {
+    b.addEventListener("click", () => {
+      const bit = Number(b.dataset.head);
+      let next = state.heads ^ bit;
+      if (!next) next = bit;
+      state.heads = next;
+      document.querySelectorAll("[data-head]").forEach(x => {
+        x.classList.toggle("on", Boolean(state.heads & Number(x.dataset.head)));
+      });
+      sendCC(26, state.heads);
+    });
+  });
+
+  // Seq / Arp
+  function renderToggles() {
+    $("btnSeq").classList.toggle("on", state.seq);
+    $("btnSeq").textContent = "SEQUENCER: " + (state.seq ? "ON" : "OFF");
+    $("btnArp").classList.toggle("on", state.arp);
+    $("btnArp").textContent = "ARPEGGIO: " + (state.arp ? "ON" : "OFF");
+  }
+  $("btnSeq").addEventListener("click", () => {
+    state.seq = !state.seq; renderToggles(); sendCC(23, state.seq ? 127 : 0);
+  });
+  $("btnArp").addEventListener("click", () => {
+    state.arp = !state.arp; renderToggles(); sendCC(24, state.arp ? 127 : 0);
+  });
+
+  // Parti & Preset
+  function renderParts() {
+    const pg = $("partsGrid");
+    pg.innerHTML = "";
+    PARTS.forEach(p => {
+      const b = document.createElement("button");
+      b.className = "part-btn" + (state.part === p.id ? " on" : "");
+      b.style.setProperty("--pcol", p.col);
+      b.textContent = p.name;
+      b.addEventListener("click", () => {
+        state.part = p.id;
+        sendCC(20, p.id);
+        renderParts();
+        renderPresets();
+      });
+      pg.appendChild(b);
+    });
+  }
+
+  function renderPresets() {
+    const P = PARTS[state.part];
+    $("partHint").textContent = `${P.name} · ${P.presets.length} ${P.id === 5 ? "ritmi" : "timbri"}`;
+    const grid = $("presetsGrid");
+    grid.innerHTML = "";
+    P.presets.forEach((name, idx) => {
+      const b = document.createElement("button");
+      const active = (P.id === 5) ? (state.ritmo === idx) : (state.preset === idx);
+      b.className = "chip" + (active ? " on" : "");
+      b.textContent = name;
+      b.addEventListener("click", () => {
+        if (P.id === 5) {
+          state.ritmo = idx;
+          sendCC(25, idx);
+        } else {
+          state.preset = idx;
+          sendCC(21, idx);
+        }
+        renderPresets();
+      });
+      grid.appendChild(b);
+    });
+  }
+
+  // Motivi
+  function renderMotivi() {
+    const mg = $("motiviGrid");
+    mg.innerHTML = "";
+    MOTIVI.forEach(m => {
+      const b = document.createElement("button");
+      b.className = "pad" + (state.motivo === m.id ? " on" : "");
+      b.innerHTML = `${m.name}<small>${m.sub}</small>`;
+      b.addEventListener("click", () => {
+        state.motivo = m.id;
+        state.seq = true;
+        renderToggles();
+        renderMotivi();
+        sendCC(22, m.id);
+      });
+      mg.appendChild(b);
+    });
+  }
+
+  renderParts();
+  renderPresets();
+  renderToggles();
+  renderMotivi();
+})();
+</script>
+</body>
+</html>

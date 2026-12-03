@@ -61,7 +61,7 @@
     "babaoriley": {
       "nome": "BABA O'RILEY",
       "id": "FM-1_65",
-      "magic": "FRBK",
+      "magic": "BRBK",
       "version": 1,
       "ext": "baba",
       "nota": "BABA O'RILEY ha scene sue: quelle degli altri firmware restano nel telefono e tornano quando rimetti uno di loro."
@@ -173,17 +173,19 @@
     },
     {
       "nome": "BABA O'RILEY",
-      "versione": "0.3.0",
-      "file": "baba-oriley-0.3.0.fwsc",
+      "versione": "0.4.0",
+      "file": "baba-oriley-0.4.0.fwsc",
       "famiglia": "babaoriley",
-      "cosa": "Omaggio 100% puro a Terry Riley (zero vecchi preset): HARM (Harmonium indiano, Shruti Box, Tambura, Organo Bordone), ORGN a 6 drawbar (Vox Continental, Farfisa 69, Hammond B3, Harmonium, Baba Organ), ROCK (Rocksichord, Electric Sitar jawari, In C Marimba, New Albion Harp, Temple Bell), BASS modale/pedale, PERC (IN C col Pulse Do6, RAINBOW dumbek/tamburello, TABLA, FILLMORE 69), Time Lag Accumulator da 1,5 s, 24 pattern e 7 scene originali.",
+      "cosa": "Firmware autonomo dedicato a Terry Riley (A Rainbow in Curved Air & In C): 8 organi combo personalizzabili (Vox Continental, Curved Air, Hammond B3, Farfisa 69, Yamaha YC-45), 8 synth Moog/ARP, 8 Rocksichord/Sitar/Marimba/Harp, 6 Harmonium/Shruti/Tambura per bordoni, 5 Mellotron Strings, 4 kit e 16 ritmi (Dumbek, In C Pulse, Tabla, Fillmore 69), 12 Motivi melodici In C/Rainbow caricabili nel sequencer, 14 arpeggiatori minimalisti, Time Lag Accumulator a nastro 1,49 s con FREEZE, Intonazione Naturale, Bluetooth MIDI, 16 scene, 3 temi ad alta leggibilità (FLUO/1969/RAGA) e Schermo Extra per telefono.",
       "logo": "logo-baba-oriley.png",
       "serie": [
         "0.1.0",
         "99.99.99"
       ],
       "ordine": 6,
-      "simulatore": "simulatori/babaoriley/"
+      "guida": "guide/baba-oriley.pdf",
+      "simulatore": "simulatori/babaoriley/",
+      "editor": "editor/babaoriley/"
     }
   ]
 }

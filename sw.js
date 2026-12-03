@@ -1,6 +1,6 @@
 // Stazione FM-1: tiene la pagina e i firmware nel telefono, così funziona anche senza internet.
 // Prima la rete (firmware sempre aggiornati), poi la copia salvata.
-const CACHE = "stazione-fm1-v36";
+const CACHE = "stazione-fm1-v37";
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(["./", "index.html", "stazione.js", "fm1ota.js", "fm1pkg.js", "fm1ports.js", "fm1backup.js", "firmware/elenco.json"]))); self.skipWaiting(); });
 self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
 self.addEventListener("fetch", (e) => {
