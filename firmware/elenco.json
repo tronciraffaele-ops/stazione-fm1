@@ -173,10 +173,10 @@
     },
     {
       "nome": "BABA O'RILEY",
-      "versione": "0.6.0",
-      "file": "baba-oriley-0.6.0.fwsc",
+      "versione": "0.7.0",
+      "file": "baba-oriley-0.7.0.fwsc",
       "famiglia": "babaoriley",
-      "cosa": "Omaggio a Terry Riley (A Rainbow in Curved Air & In C): Scena 1 LIBERA per partire da zero + 15 scene pronte, TUTTI i 53 moduli reali di In C (#1-#53) + 10 motivi Curved Air/Organo/Raga/Arabo caricabili indipendentemente su ogni strumento, 3 viste sequencer (GRIGLIA, MATTONI Piano Roll, SPARTITO pentagramma), 20 arpeggiatori inclusi 6 modi modulari (TURING, EUCLIDEO, CONVERGE, BUCHLA, RAGA WALK, SPECCHIO), 23 scale (Raga Bhairav/Marwa/Purvi/Todi, Hijaz Arabo, Persiana), 20 accordi (Bordone 158, Raga Drone, Lidio #11), UI a tutto schermo con titoli grandi, Time Lag 1,49 s con FREEZE, e app telefono doppia modalità (Segue FM-1 / Indipendente).",
+      "cosa": "Omaggio a Terry Riley (A Rainbow in Curved Air & In C): motore sonoro potenziato (Time Lag stereo panoramico 'The Shadow' 1,49 s con FREEZE, filtro Moog Ladder CP3 con compensazione bassi + Prophet-5 drift analogico e 12 synth, 10 organi inclusi YC-45D Shadow & Lowrey Baba, 10 corde/percussioni inclusi RMI Rock-Si-Chord formantico & Lute 69), Scena 1 LIBERA, tutti i 53 moduli reali di In C + 10 motivi raggruppati, menu SEQ a 4 pagine con VISTA selezionabile (Griglia / Mattoni Piano Roll / Spartito da incisione su carta avorio con travature), 20 arpeggiatori inclusi 6 modulari, 23 scale Raga/Arabe/Persiana, 20 accordi e app telefono doppia modalità.",
       "logo": "logo-baba-oriley.png",
       "serie": [
         "0.1.0",
