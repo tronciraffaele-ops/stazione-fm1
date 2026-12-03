@@ -195,8 +195,15 @@ async function cambia(target) {
     // 1. le scene di quello che c'è
     if (famNow) {
       const vNow = verOf(identity, famNow);
-      if (famNow.key === "babaoriley" && vNow && vnum(vNow) < 400) log("BABA O'RILEY < 0.4.0 (formato precedente): salto il backup e aggiorno");
-      else await backupNow(acc, famNow);
+      if (famNow.key === "babaoriley" && (!vNow || vnum(vNow) < 400)) {
+        log("BABA O'RILEY precedente (< 0.4.0): salto il backup incompatibile e aggiorno");
+      } else {
+        try { await backupNow(acc, famNow); }
+        catch (e) {
+          if (famNow.key === "babaoriley" && e && e.code === "stopped") log("backup BABA O'RILEY non risposto: procedo comunque con il caricamento");
+          else throw e;
+        }
+      }
     }
     else if (identity) log(`firmware attuale ${identity}: non è in elenco, le sue scene non vengono copiate`);
 
