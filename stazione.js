@@ -193,7 +193,11 @@ async function cambia(target) {
     await showNow(identity);
 
     // 1. le scene di quello che c'è
-    if (famNow) await backupNow(acc, famNow);
+    if (famNow) {
+      const vNow = verOf(identity, famNow);
+      if (famNow.key === "babaoriley" && vNow && vnum(vNow) < 400) log("BABA O'RILEY < 0.4.0 (formato precedente): salto il backup e aggiorno");
+      else await backupNow(acc, famNow);
+    }
     else if (identity) log(`firmware attuale ${identity}: non è in elenco, le sue scene non vengono copiate`);
 
     // 2. il firmware nuovo
