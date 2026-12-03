@@ -173,10 +173,10 @@
     },
     {
       "nome": "BABA O'RILEY",
-      "versione": "0.2.0",
-      "file": "baba-oriley-0.2.0.fwsc",
+      "versione": "0.3.0",
+      "file": "baba-oriley-0.3.0.fwsc",
       "famiglia": "babaoriley",
-      "cosa": "Omaggio a Terry Riley (A Rainbow in Curved Air e In C) con motori sonori scritti da zero: ORGAN a 6 drawbar (Vox Continental, Farfisa, Hammond, Harmonium) con key-click e Leslie, ROCKSI (Rocksichord, Electric Sitar jawari, Marimba In C, Temple Bell), PERC con 4 kit dedicati (IN C col vero Pulse Do6, RAINBOW dumbek/tamburello, TABLA bayan/dayan/manjira, FILLMORE 69), Time Lag Accumulator a nastro da 1,5 s, 24 pattern e 7 scene psichedeliche originali.",
+      "cosa": "Omaggio 100% puro a Terry Riley (zero vecchi preset): HARM (Harmonium indiano, Shruti Box, Tambura, Organo Bordone), ORGN a 6 drawbar (Vox Continental, Farfisa 69, Hammond B3, Harmonium, Baba Organ), ROCK (Rocksichord, Electric Sitar jawari, In C Marimba, New Albion Harp, Temple Bell), BASS modale/pedale, PERC (IN C col Pulse Do6, RAINBOW dumbek/tamburello, TABLA, FILLMORE 69), Time Lag Accumulator da 1,5 s, 24 pattern e 7 scene originali.",
       "logo": "logo-baba-oriley.png",
       "serie": [
         "0.1.0",
