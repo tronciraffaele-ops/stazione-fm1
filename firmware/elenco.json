@@ -173,10 +173,10 @@
     },
     {
       "nome": "BABA O'RILEY",
-      "versione": "0.7.0",
-      "file": "baba-oriley-0.7.0.fwsc",
+      "versione": "0.7.1",
+      "file": "baba-oriley-0.7.1.fwsc",
       "famiglia": "babaoriley",
-      "cosa": "Omaggio a Terry Riley (A Rainbow in Curved Air & In C): motore sonoro potenziato (Time Lag stereo panoramico 'The Shadow' 1,49 s con FREEZE, filtro Moog Ladder CP3 con compensazione bassi + Prophet-5 drift analogico e 12 synth, 10 organi inclusi YC-45D Shadow & Lowrey Baba, 10 corde/percussioni inclusi RMI Rock-Si-Chord formantico & Lute 69), Scena 1 LIBERA, tutti i 53 moduli reali di In C + 10 motivi raggruppati, menu SEQ a 4 pagine con VISTA selezionabile (Griglia / Mattoni Piano Roll / Spartito da incisione su carta avorio con travature), 20 arpeggiatori inclusi 6 modulari, 23 scale Raga/Arabe/Persiana, 20 accordi e app telefono doppia modalità.",
+      "cosa": "Omaggio a Terry Riley (A Rainbow in Curved Air & In C): Time Lag Accumulator stereo a 4 testine (1,49 s) con FREEZE che tiene il nastro all'infinito senza perdere nulla, intonazione naturale che segue la tonica scelta, 10 organi combo (inglese, italiano, giapponese, a ruote foniche, spinetta), 12 synth analogici mono e polifonici con filtro a scala, Rock Cembalo, liuto, sitar elettrico e lamelle, harmonium e tambura, archi a nastro, Scena 1 LIBERA, i 53 moduli di In C + 10 motivi, SEQ con VISTA Griglia/Mattoni/Spartito, 20 arpeggiatori, 23 scale Raga/Arabe/Persiana, 20 accordi e app telefono.",
       "logo": "logo-baba-oriley.png",
       "serie": [
         "0.1.0",
