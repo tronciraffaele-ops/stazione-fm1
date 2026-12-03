@@ -1,513 +1,929 @@
 <!doctype html>
-<html lang="it" data-theme="fluo">
+<!-- SPDX-License-Identifier: MPL-2.0
+     Copyright (C) 2026 Charles Vestal
+     The screen mirror (device/mirror.c, fm1.toml mirror = true): the FM-1's screen and panel live in the browser, and
+     the panel played from it (Control). From Polly's. tools/make_site.py fills in the firmware's name and the panel's
+     drawing, web/fm1panel.js ({{...}}). The
+     part between the "decoder" markers is what tests/mirror_test.mjs runs in Node. -->
+<html lang="it" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<title>BABA O'RILEY — Schermo Extra FM-1</title>
-<meta name="theme-color" content="#0e061a">
-<link rel="icon" href="../../noctis/icona-192.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mirror · BABA-ORILEY</title>
+<meta name="description" content="See the screen and panel of an FM-1 running BABA-ORILEY live on your computer. You can also play the panel from here.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Semi+Condensed:wght@600;700&display=swap">
 <style>
-:root, [data-theme="fluo"] {
-  --bg: #0e061a; --bg2: #170c29; --card: #1f1136; --card2: #2b184a; --line: #3f246b;
-  --fg: #fff4d6; --mute: #bba6d9; --accent: #ff2eb0; --accent2: #ffb800; --teal: #00e5ff;
-  --danger: #ff3b5c; --ok: #4dff91; --shadow: 0 8px 28px rgba(0,0,0,.45);
-  color-scheme: dark;
+:root { --ground: #faf4e8; --ink: #48392f; --muted: #725f4c; --rule: #e6dccb; --accent: #e0683a; --teal: #1f8a80; --card: #fffaf1;
+        --accent-ink: #b4481c; color-scheme: light; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --ground: #1c1814; --ink: #f2e8d8; --muted: #b3a28e; --rule: #3a322a; --accent: #f28a5a; --teal: #4cc3b6; --card: #26201b;
+                                    --accent-ink: #f28a5a; color-scheme: dark; }
 }
-[data-theme="1969"] {
-  --bg: #f6eedc; --bg2: #ebe0c8; --card: #fffaf0; --card2: #f0e4ca; --line: #d4bfa0;
-  --fg: #2c1410; --mute: #7a5846; --accent: #c83226; --accent2: #d98218; --teal: #1d7a6e;
-  --danger: #b81d24; --ok: #2d7a47; --shadow: 0 6px 22px rgba(60,30,10,.12);
-  color-scheme: light;
-}
-[data-theme="raga"] {
-  --bg: #120c24; --bg2: #1c1338; --card: #241948; --card2: #312360; --line: #4b3688;
-  --fg: #fff2cc; --mute: #c5b4e8; --accent: #ff9900; --accent2: #ffd04d; --teal: #28d8c8;
-  --danger: #e83e48; --ok: #5be095; --shadow: 0 8px 28px rgba(0,0,0,.45);
-  color-scheme: dark;
-}
-* { box-sizing: border-box; -webkit-tap-highlight-color: transparent }
-body {
-  margin: 0; background: var(--bg); color: var(--fg);
-  font: 500 15px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
-}
-.wrap { max-width: 960px; margin: 0 auto; padding: 14px 14px 36px }
+:root[data-theme="dark"] { --ground: #1c1814; --ink: #f2e8d8; --muted: #b3a28e; --rule: #3a322a; --accent: #f28a5a; --teal: #4cc3b6; --card: #26201b;
+                           --accent-ink: #f28a5a; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--ground); color: var(--ink); margin: 0; padding-inline: 16px; padding-block: 24px 48px;
+       font: 400 16px/1.55 "Barlow", "Helvetica Neue", Arial, sans-serif; }
+main { max-width: 1040px; margin: 0 auto; }
+header { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1.2rem; margin: 0 0 .8rem; }
+h1 { font: 700 2rem/1.1 "Barlow Semi Condensed", "Barlow", sans-serif; margin: 0; }
+header p { margin: 0; color: var(--muted); }
+a { color: var(--accent-ink); }
+:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.device svg g[tabindex]:focus-visible { outline: none; }
+.device svg g[tabindex]:focus-visible .btnface, .device svg g[tabindex]:focus-visible .keyface,
+.device svg g[tabindex]:focus-visible .knobface { stroke: #f6b48e; stroke-width: 5; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+.bar { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; margin: 0 0 1rem; padding: .6rem .8rem;
+       background: var(--card); border: 1px solid var(--rule); border-radius: 12px; font-size: .95rem; }
+.bar label { color: var(--muted); display: inline-flex; gap: .4rem; align-items: center; }
+.bar select, .bar button { font: inherit; color: var(--ink); background: var(--ground); border: 1px solid var(--rule);
+                           border-radius: 8px; padding: .25em .6em; max-width: 14rem; }
+.bar button { cursor: pointer; }
+.bar button.primary { background: var(--accent); border-color: var(--accent); color: #2a140a; font-weight: 600; }
+.bar button[aria-pressed="true"] { border-color: var(--teal); box-shadow: inset 0 0 0 1px var(--teal); }
+.bar .zoom { display: inline-flex; gap: .25rem; }
+.dot { width: .7rem; height: .7rem; border-radius: 50%; background: var(--rule); display: inline-block; flex: none; }
+.dot.on { background: var(--teal); }
+.dot.wait { background: #e2a63c; }
+#status { flex: 1 1 14rem; min-width: 0; }
+.nums { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; flex: none; min-width: 19ch; text-align: right; }
+.stage { display: flex; flex-wrap: wrap; gap: 1.2rem; align-items: flex-start; justify-content: center; }
+.big { flex: none; max-width: 100%; }
+.big canvas { display: block; width: 480px; max-width: calc(100vw - 54px); aspect-ratio: 1; image-rendering: pixelated; image-rendering: crisp-edges;
+              background: #000; border-radius: 6px; box-shadow: 0 0 0 10px #111214, 0 0 0 11px var(--rule); margin: 11px; }
+.device { position: relative; flex: 1 1 420px; max-width: 760px; aspect-ratio: 1000 / 640; }
+.device svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.controlling .device svg g { cursor: pointer; }
+.controlling .device svg { touch-action: none; }
+.device canvas { position: absolute; left: 31.8%; top: 9.6875%; width: 20%; height: 31.25%; background: #000; border-radius: 2px; }
+.btnface, .keyface { transition: fill .06s, stroke .06s; }
+.lit.green .btnface { fill: #4cc36a; }                 /* (the lit and dim colours: fm1panel.js's --panel-*) */
+.dim.green .btnface { fill: #2f5a3a; }
+.held .btnface, .held .keyface { stroke: #4cc3b6; stroke-width: 4; }
+.held .btnface { fill: #3c5f5b; }
+.held.lit .btnface { fill: var(--panel-lit, #f28a5a); }
+.held .keyface.white { fill: #b9ddd8; }
+.held .keyface.black { fill: #8fd6ce; }
+.ring { fill: none; stroke: #f28a5a; stroke-width: 5; opacity: 0; }
+.ring.pulse { animation: pulse .5s ease-out; }
+@keyframes pulse { from { opacity: 1; } to { opacity: 0; } }
+.delta { opacity: 0; font: 700 22px "Barlow Semi Condensed", "Arial Narrow", Arial, sans-serif; fill: #f6b48e; }
+.delta.show { animation: rise .9s ease-out; }
+@keyframes rise { 0% { opacity: 1; transform: translateY(0); } 70% { opacity: 1; } 100% { opacity: 0; transform: translateY(-14px); } }
+.needs { margin: 0 0 .8rem; color: var(--muted); max-width: 70ch; }
+.help { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem 2rem; margin: 1.6rem 0 0; }
+.help h2 { font: 600 1.1rem "Barlow Semi Condensed", "Barlow", sans-serif; margin: 0 0 .3rem; }
+.help p, .help ol { margin: 0; color: var(--muted); max-width: 60ch; }
+.help ol { padding-left: 1.1rem; }
+.err { color: var(--accent-ink); font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { .ring.pulse, .delta.show { animation-duration: .01s; } }
 
-/* Header con arco arcobaleno */
-.hero {
-  position: relative; overflow: hidden; border-radius: 18px;
-  background: linear-gradient(135deg, var(--card) 0%, var(--bg2) 100%);
-  border: 1px solid var(--line); padding: 16px 18px; box-shadow: var(--shadow);
+/* BABA O RILEY theme override */
+:root, :root[data-theme="dark"] {
+  --ground: #0e061a !important; --ink: #fff4d6 !important; --muted: #bba6d9 !important;
+  --rule: #3f246b !important; --accent: #ff2eb0 !important; --teal: #00e5ff !important;
+  --card: #1f1136 !important; --accent-ink: #ffb800 !important; color-scheme: dark !important;
 }
-.rainbow-arc {
-  position: absolute; right: -26px; top: -26px; width: 170px; height: 170px; opacity: .28; pointer-events: none;
-}
-.hero-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap }
-.brand h1 {
-  margin: 0; font-size: 22px; font-weight: 900; letter-spacing: 2.2px;
-  color: var(--fg); text-shadow: 0 2px 12px rgba(255,184,0,.22);
-}
-.brand .sub { font-size: 12px; color: var(--mute); letter-spacing: 1px; text-transform: uppercase; margin-top: 2px }
-.themes { display: flex; gap: 6px }
-.themes button {
-  border: 1px solid var(--line); background: var(--card2); color: var(--mute);
-  border-radius: 999px; padding: 5px 11px; font: 700 11px/1 inherit; letter-spacing: .8px; cursor: pointer;
-}
-.themes button.on { background: var(--accent); color: #fff; border-color: var(--accent) }
+.inc-panel { margin-top: 1.4rem; background: #1f1136; border: 1px solid #3f246b; border-radius: 14px; padding: 14px; }
+.inc-panel h2 { margin: 0 0 8px; font: 700 1.05rem "Barlow Semi Condensed", sans-serif; color: #ffb800; letter-spacing: 1px; text-transform: uppercase; }
+.inc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.inc-card { background: #140924; border: 1px solid #3f246b; border-radius: 10px; padding: 10px; }
+.inc-card label { display: block; font-weight: 700; font-size: 13px; color: #00e5ff; margin-bottom: 6px; }
+.inc-card select { width: 100%; background: #261442; color: #fff4d6; border: 1px solid #52308a; border-radius: 8px; padding: 8px; font: 600 14px inherit; }
 
-.conn-bar {
-  display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 14px;
-  padding-top: 12px; border-top: 1px solid var(--line);
-}
-.btn {
-  border: 1px solid var(--line); background: var(--card2); color: var(--fg);
-  border-radius: 12px; padding: 11px 16px; font: 700 14px/1 inherit; cursor: pointer;
-  transition: transform .08s ease, background .15s ease, border-color .15s ease;
-}
-.btn:active { transform: scale(.97) }
-.btn.primary { background: var(--accent); color: #fff; border-color: var(--accent) }
-.btn.play-on { background: var(--ok); color: #072112; border-color: var(--ok) }
-.pill {
-  font-size: 12px; font-weight: 700; padding: 6px 11px; border-radius: 999px;
-  background: var(--bg2); border: 1px solid var(--line); color: var(--mute);
-}
-.pill.ok { border-color: var(--ok); color: var(--ok) }
-.pill.err { border-color: var(--danger); color: var(--danger) }
-
-.bpm-box {
-  display: flex; align-items: center; gap: 10px; margin-left: auto;
-  background: var(--bg2); border: 1px solid var(--line); border-radius: 12px; padding: 6px 12px;
-}
-.bpm-val { font-size: 18px; font-weight: 900; min-width: 68px; text-align: right; font-variant-numeric: tabular-nums; color: var(--accent2) }
-.bpm-box input[type=range] { width: 110px }
-
-/* Cards */
-.grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 14px }
-@media (min-width: 780px) { .grid { grid-template-columns: 1.05fr 1fr } }
-.card {
-  background: var(--card); border: 1px solid var(--line); border-radius: 18px;
-  padding: 16px; box-shadow: var(--shadow);
-}
-.card-head {
-  display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px;
-}
-.card h2 {
-  margin: 0; font-size: 13px; font-weight: 900; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent2);
-}
-.card .hint { font-size: 11px; color: var(--mute) }
-
-/* Time Lag Accumulator */
-.tape-row { display: flex; align-items: center; gap: 14px; margin-bottom: 14px }
-.reel { width: 58px; height: 58px; flex: 0 0 58px }
-.reel.spin { animation: spin 4s linear infinite }
-@keyframes spin { from { transform: rotate(0deg) } to { transform: rotate(360deg) } }
-.freeze-btn {
-  flex: 1; padding: 15px 14px; border-radius: 14px; border: 2px solid var(--accent);
-  background: var(--card2); color: var(--fg); font: 900 15px/1.1 inherit; letter-spacing: 1.2px; cursor: pointer;
-}
-.freeze-btn.on {
-  background: var(--danger); border-color: #ffd166; color: #fff;
-  box-shadow: 0 0 22px rgba(255,59,92,.45);
-}
-.heads { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px }
-.head-btn {
-  padding: 11px 6px; border-radius: 11px; border: 1px solid var(--line);
-  background: var(--bg2); color: var(--mute); font: 800 13px/1 inherit; cursor: pointer;
-}
-.head-btn.on { background: var(--teal); color: #05161a; border-color: var(--teal) }
-
-.sliders { display: grid; gap: 11px }
-.srow { display: grid; grid-template-columns: 92px 1fr 48px; align-items: center; gap: 10px }
-.srow label { font-size: 12px; font-weight: 800; letter-spacing: .8px; color: var(--mute); text-transform: uppercase }
-.srow output { font-size: 13px; font-weight: 800; text-align: right; font-variant-numeric: tabular-nums; color: var(--fg) }
-input[type=range] {
-  -webkit-appearance: none; appearance: none; width: 100%; height: 8px;
-  border-radius: 999px; background: var(--bg2); border: 1px solid var(--line); outline: none;
-}
-input[type=range]::-webkit-slider-thumb {
-  -webkit-appearance: none; appearance: none; width: 24px; height: 24px; border-radius: 50%;
-  background: var(--accent2); border: 2px solid var(--bg); cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.35);
-}
-
-/* Parti & Preset */
-.parts { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin-bottom: 12px }
-@media (max-width: 560px) { .parts { grid-template-columns: repeat(4, minmax(0, 1fr)) } }
-.part-btn {
-  padding: 10px 4px 8px; border-radius: 11px; border: 1px solid var(--line);
-  background: var(--bg2); color: var(--mute); font: 800 11px/1.1 inherit; cursor: pointer;
-  border-top: 4px solid var(--pcol, var(--accent));
-}
-.part-btn.on { background: var(--card2); color: var(--fg); border-color: var(--pcol, var(--accent)); box-shadow: inset 0 0 0 1px var(--pcol, var(--accent)) }
-
-.toggles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px }
-.tog {
-  padding: 12px; border-radius: 12px; border: 1px solid var(--line);
-  background: var(--bg2); color: var(--mute); font: 800 13px/1 inherit; cursor: pointer;
-}
-.tog.on { background: var(--accent); color: #fff; border-color: var(--accent) }
-
-.presets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px }
-@media (min-width: 480px) { .presets { grid-template-columns: repeat(3, minmax(0, 1fr)) } }
-.chip {
-  padding: 11px 8px; border-radius: 11px; border: 1px solid var(--line);
-  background: var(--bg2); color: var(--fg); font: 700 12px/1.2 inherit; cursor: pointer; text-align: center;
-}
-.chip.on { background: var(--accent2); color: #1b0e00; border-color: var(--accent2) }
-
-/* Motivi In C & Rainbow */
-.motivi-card { margin-top: 14px }
-.motivi { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px }
-@media (min-width: 520px) { .motivi { grid-template-columns: repeat(4, minmax(0, 1fr)) } }
-@media (min-width: 820px) { .motivi { grid-template-columns: repeat(6, minmax(0, 1fr)) } }
-.pad {
-  padding: 13px 8px; border-radius: 13px; border: 1px solid var(--line);
-  background: linear-gradient(180deg, var(--card2) 0%, var(--bg2) 100%);
-  color: var(--fg); font: 800 12px/1.2 inherit; cursor: pointer; text-align: center;
-}
-.pad small { display: block; font-size: 10px; font-weight: 600; color: var(--mute); margin-top: 3px }
-.pad.on { background: var(--accent); color: #fff; border-color: var(--accent2) }
-.pad.on small { color: rgba(255,255,255,.85) }
-
-footer {
-  margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--line);
-  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
-  font-size: 12px; color: var(--mute);
-}
-footer a { color: var(--accent2); text-decoration: none; font-weight: 700 }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="hero">
-    <svg class="rainbow-arc" viewBox="0 0 180 180" fill="none" aria-hidden="true">
-      <path d="M18 162 A144 144 0 0 1 162 18" stroke="#ff2eb0" stroke-width="10"/>
-      <path d="M32 162 A130 130 0 0 1 162 32" stroke="#ff7a00" stroke-width="10"/>
-      <path d="M46 162 A116 116 0 0 1 162 46" stroke="#ffd000" stroke-width="10"/>
-      <path d="M60 162 A102 102 0 0 1 162 60" stroke="#3be86e" stroke-width="10"/>
-      <path d="M74 162 A88 88 0 0 1 162 74" stroke="#00d4ff" stroke-width="10"/>
-    </svg>
-    <div class="hero-top">
-      <div class="brand">
-        <h1>BABA O'RILEY</h1>
-        <div class="sub">Schermo Extra FM-1 · Curved Air &amp; In C · v0.4.0</div>
-      </div>
-      <div class="themes" role="group" aria-label="Tema grafico">
-        <button class="on" data-set-theme="fluo">FLUO</button>
-        <button data-set-theme="1969">1969</button>
-        <button data-set-theme="raga">RAGA</button>
-      </div>
-    </div>
-    <div class="conn-bar">
-      <button class="btn primary" id="btnConn">Connetti FM-1</button>
-      <button class="btn" id="btnPlay">▶ PLAY</button>
-      <span class="pill" id="pillStato">Non connesso · USB o BT MIDI</span>
-      <div class="bpm-box">
-        <input id="slBpm" type="range" min="60" max="200" value="124" aria-label="BPM">
-        <span class="bpm-val" id="outBpm">124 BPM</span>
-      </div>
-    </div>
-  </header>
+<main>
+<header>
+  <h1>BABA O&#39;RILEY — Schermo Live FM-1</h1>
+  <p>Copia esatta dal vivo dello schermo, dei tasti, delle manopole e dei LED dell'FM-1 su telefono o computer.</p>
+</header>
+<p class="needs">You need Chrome or Edge, and the FM-1 running BABA-ORILEY plugged in with a USB cable. When you press Connect, the browser
+  asks for permission to use MIDI devices: allow it.</p>
 
-  <div class="grid">
-    <!-- TIME LAG ACCUMULATOR -->
-    <section class="card">
-      <div class="card-head">
-        <h2>Time Lag Accumulator</h2>
-        <span class="hint">Nastro 1.49 s · 4 testine</span>
-      </div>
-      <div class="tape-row">
-        <svg class="reel spin" id="tapeReel" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-          <circle cx="32" cy="32" r="29" stroke="var(--accent2)" stroke-width="3" fill="var(--bg2)"/>
-          <circle cx="32" cy="32" r="9" stroke="var(--accent)" stroke-width="3"/>
-          <path d="M32 7 V20 M53.6 44.5 L42.4 38 M10.4 44.5 L21.6 38" stroke="var(--fg)" stroke-width="3" stroke-linecap="round"/>
-        </svg>
-        <button class="freeze-btn" id="btnFreeze">TIENI / FREEZE<br><small style="font-weight:600;opacity:.8">Congela il nastro infinito</small></button>
-      </div>
-      <div class="heads" role="group" aria-label="Testine del nastro">
-        <button class="head-btn on" data-head="1">TESTINA 1</button>
-        <button class="head-btn" data-head="2">TESTINA 2</button>
-        <button class="head-btn on" data-head="4">TESTINA 3</button>
-        <button class="head-btn" data-head="8">TESTINA 4</button>
-      </div>
-      <div class="sliders">
-        <div class="srow">
-          <label for="slTempo">Tempo</label>
-          <input id="slTempo" type="range" min="0" max="127" value="72">
-          <output id="outTempo">220 ms</output>
-        </div>
-        <div class="srow">
-          <label for="slAcc">Accumulo</label>
-          <input id="slAcc" type="range" min="0" max="127" value="88">
-          <output id="outAcc">69%</output>
-        </div>
-        <div class="srow">
-          <label for="slMix">Mix Nastro</label>
-          <input id="slMix" type="range" min="0" max="127" value="64">
-          <output id="outMix">50%</output>
-        </div>
-        <div class="srow">
-          <label for="slMolla">Molla '69</label>
-          <input id="slMolla" type="range" min="0" max="127" value="38">
-          <output id="outMolla">30%</output>
-        </div>
-      </div>
-    </section>
-
-    <!-- STRUMENTI & PRESET -->
-    <section class="card">
-      <div class="card-head">
-        <h2>Strumenti &amp; Timbri</h2>
-        <span class="hint" id="partHint">ORGANO · 8 timbri</span>
-      </div>
-      <div class="parts" id="partsGrid"></div>
-      <div class="toggles">
-        <button class="tog" id="btnSeq">SEQUENCER: OFF</button>
-        <button class="tog" id="btnArp">ARPEGGIO: OFF</button>
-      </div>
-      <div class="presets" id="presetsGrid"></div>
-    </section>
-  </div>
-
-  <!-- MOTIVI IN C & RAINBOW -->
-  <section class="card motivi-card">
-    <div class="card-head">
-      <h2>Motivi Melodici In C &amp; Curved Air</h2>
-      <span class="hint">Tocca un pad: carica il motivo nel Sequencer della parte attiva e lo accende subito</span>
-    </div>
-    <div class="motivi" id="motiviGrid"></div>
-  </section>
-
-  <footer>
-    <span>Collega l'FM-1 via USB-C (Chrome su Android/Desktop) oppure Bluetooth MIDI.</span>
-    <span>
-      <a href="../../">Stazione FM-1</a> ·
-      <a href="../../simulatori/babaoriley/">Simulatore</a> ·
-      <a href="../../guide/baba-oriley.pdf" target="_blank">Guida PDF</a>
-    </span>
-  </footer>
+<div class="bar" role="group" aria-label="Connection">
+  <span class="dot" id="dot" aria-hidden="true"></span>
+  <span id="status" role="status" aria-live="polite">Not connected.</span>
+  <button id="connect" class="primary" type="button">Connect</button>
+  <label>In <select id="inSel" aria-label="MIDI input (from the FM-1)"></select></label>
+  <label>Out <select id="outSel" aria-label="MIDI output (to the FM-1)"></select></label>
+  <span class="zoom" role="group" aria-label="Screen size">
+    <button type="button" data-zoom="2" aria-pressed="true"><span aria-hidden="true">&times;2</span><span class="sr">2 times</span></button>
+    <button type="button" data-zoom="3" aria-pressed="false"><span aria-hidden="true">&times;3</span><span class="sr">3 times</span></button>
+  </span>
+  <button id="refresh" type="button" title="Ask for the whole screen again">Refresh</button>
+  <button id="png" type="button" title="Save the screen as a PNG">Save PNG</button>
+  <button id="control" type="button" aria-pressed="false" disabled
+          title="Play the panel from here. Click buttons and keys, and they stay pressed while you hold the mouse. Scroll over a knob to turn it."
+          aria-describedby="controlHow">Control</button>
+  <span class="nums" id="nums"></span>
 </div>
 
+<div class="stage">
+  <div class="big"><canvas id="screen" width="240" height="240" role="img"
+       aria-label="The FM-1's screen, as BABA-ORILEY draws it. The picture is visual only: to hear the screen, use the FM-1 Screen Reader page (see Screen reader, below)."></canvas></div>
+  <div class="device">
+    <svg id="panel" viewBox="0 0 1000 640" role="group" aria-label="The FM-1's panel: lit buttons and keys, held ones outlined, knobs as turned"></svg>
+    <canvas id="small" width="240" height="240" aria-hidden="true"></canvas>
+  </div>
+</div>
+
+<section class="help">
+  <div>
+    <h2>How</h2>
+    <ol>
+      <li>Plug the FM-1 running BABA-ORILEY into this computer.</li>
+      <li>Open this page in Chrome or Edge. Press <b>Connect</b> and allow MIDI with SysEx.</li>
+      <li>The page finds BABA-ORILEY by itself. If it doesn't, choose its ports (named after BABA-ORILEY or the FM-1) in both lists above.</li>
+    </ol>
+  </div>
+  <div>
+    <h2>What you see</h2>
+    <p>The screen updates as BABA-ORILEY draws it. Buttons and keys light up as their LEDs do, bright or glowing. Held ones are outlined in teal.
+      A knob you turn flashes and shows its steps. If you unplug the FM-1 or it sleeps, the page waits and reconnects.</p>
+  </div>
+  <div>
+    <h2>Control (for testing)</h2>
+    <p id="controlHow">Turn on <b>Control</b> to play the FM-1 from this page. Click a button or key, and it stays pressed while you hold
+      the mouse. Scroll over a knob to turn it. With the keyboard, Tab to a button or key on the panel and hold Space or Enter
+      to hold it; on a knob, the arrow keys turn it. When you turn Control off, close the page or unplug the cable, BABA-ORILEY lets
+      go of everything. Scripts can play the panel too, with fm1-base's tools/fm1_remote.py.</p>
+  </div>
+  <div>
+    <h2>Screen reader</h2>
+    <p>This page shows the screen as a picture. To hear what it says, open the
+      <a href="https://charlesvestal.github.io/fm1-reader/">FM-1 Screen Reader</a> in another tab: it reads BABA-ORILEY's screen
+      with your own screen reader or its own voice, and it can run beside this page.</p>
+  </div>
+  <div>
+    <h2>Speed</h2>
+    <p>BABA-ORILEY sends the screen after the notes and the clock, so the music always comes first. When the computer is busy,
+      the page skips frames, but the picture always catches up.</p>
+  </div>
+</section>
+
+<section class="inc-panel" aria-label="Pattern In C per strumento">
+  <h2>In C &amp; Curved Air — Carica un pattern diverso su ogni strumento</h2>
+  <p style="margin:0 0 10px;font-size:13px;color:#bba6d9">Scegli un modulo dello spartito reale di <b>In C</b> (#1-#30) o un motivo Curved Air su ciascuno dei 5 strumenti: il sequencer della parte si accende subito! (Richiede FM-1 connesso qui sopra.)</p>
+  <div class="inc-grid" id="incGrid"></div>
+</section>
 <script>
 (() => {
   const PARTS = [
-    { id: 0, name: "ORGANO", col: "#ff2eb0", presets: ["VOX CONTINENTAL","CURVED AIR","HAMMOND B3","FARFISA 69","BABA O'RILEY","YAMAHA YC-45","POPPY REED","CATHEDRAL"] },
-    { id: 1, name: "ARCHI",  col: "#00d4ff", presets: ["MELLOTRON STR","CURVED VIOLINS","ASHRAM CELLOS","RAINBOW ENS.","COSMIC SLOW"] },
-    { id: 2, name: "SYNTH",  col: "#ffb800", presets: ["MINIMOOG LEAD","MOOG BASS","ARP 2600","CURVED SAW","BABA PULSE","RAGA GLIDE","SOLAR PAD","COSMIC FIFTH"] },
-    { id: 3, name: "ROCKSI", col: "#ff6b35", presets: ["ROCKSICHORD","CURVED HARP","ELEC SITAR","IN C MARIMBA","NEW ALBION","TEMPLE BELL","CELESTA 69","RHODES 69"] },
-    { id: 4, name: "HARM",   col: "#5be095", presets: ["HARMONIUM","SHRUTI BOX","TAMBURA 5","TAMBURA 8","ORGANO BORDONE","ASHRAM REED"] },
-    { id: 5, name: "RITMO",  col: "#b66dff", presets: ["SPENTO","IN C PULSE","RAINBOW AIR","DUMBEK TRANCE","TABLA TINTAL","TABLA RUPAK","CURVED 7/8","RAGA 5/4","PHASE 3 VS 4","BABA ORGAN","FILLMORE 69","POPPY NOGOOD","SHRI CAMEL","PERSIAN 12/8","CLAVES DRIFT","TAPE GHOST","SILENT PULSE"] },
-    { id: 6, name: "PERC",   col: "#ff4d6d", presets: ["DUMBEK RAINBOW","IN C PULSE","TABLA","FILLMORE 69"] }
+    { cc: 28, name: "ORGANO" },
+    { cc: 29, name: "ARCHI" },
+    { cc: 30, name: "SYNTH" },
+    { cc: 31, name: "ROCKSI" },
+    { cc: 32, name: "HARM" }
   ];
-
   const MOTIVI = [
-    { id: 0,  name: "IN C #1",     sub: "Mod. 1 · Do-Mi" },
-    { id: 1,  name: "IN C #2",     sub: "Mod. 2 · Mi-Fa" },
-    { id: 2,  name: "IN C #3",     sub: "Mod. 4 · Salti" },
-    { id: 3,  name: "IN C #4",     sub: "Mod. 7 · Ostinato" },
-    { id: 4,  name: "IN C #5",     sub: "Mod. 14 · Triade" },
-    { id: 5,  name: "IN C #6",     sub: "Mod. 35 · Sol-Si" },
-    { id: 6,  name: "RAINBOW RUN", sub: "Scala veloce '69" },
-    { id: 7,  name: "CURVED 7/8",  sub: "Dispari ipnotico" },
-    { id: 8,  name: "BABA ORGAN",  sub: "Ostinato 16esimi" },
-    { id: 9,  name: "POPPY LOOP",  sub: "Sfasamento" },
-    { id: 10, name: "RAGA 5/4",    sub: "Raga modale" },
-    { id: 11, name: "FILLMORE 69", sub: "Arpeggio live" }
+    "IN C #1 (Do-Mi)", "IN C #2 (Do-Mi-Fa-Mi)", "IN C #3 (r-Mi-Fa-Mi)", "IN C #4 (r-Mi-Fa-Sol)",
+    "IN C #5 (Mi-Fa-Sol-r)", "IN C #6 (Do5 lungo)", "RAINBOW RUN", "CURVED 7/8",
+    "BABA ORGAN", "POPPY LOOP", "RAGA 5/4", "FILLMORE 69",
+    "IN C #7 (Do-Do-Do)", "IN C #8 (Sol-Fa lunghi)", "IN C #9 (Si-Sol)", "IN C #10 (Si-Sol rib.)",
+    "IN C #11 (Fa-Sol-Si-Sol)", "IN C #12 (Fa-Sol-Si-Do)", "IN C #13 (Si-Sol-Fa-Sol)", "IN C #14 (Do-Si-Sol-Fa#)",
+    "IN C #15 (Sol breve)", "IN C #16 (Sol-Si-Do-Si)", "IN C #17 (Si-Do-Si)", "IN C #18 (Mi-Fa#-Mi)",
+    "IN C #19 (Sol5 acuto)", "IN C #20 (salto Sol3)", "IN C #21 (Fa# lungo)", "IN C #22 (Mi x5 scala)",
+    "IN C #23 (Fa# x5 scala)", "IN C #24 (Sol x5 scala)", "IN C #25 (La x5 scala)", "IN C #26 (Si x5 scala)",
+    "IN C #27 (Mi-Fa#-Sol)", "IN C #28 (Mi-Fa#-Mi)", "IN C #29 (Mi-Sol-Do5)", "IN C #30 (Do5 pedale)"
   ];
-
-  let midiOut = null;
-  let state = {
-    part: 0, preset: 0, ritmo: 1, motivo: -1,
-    playing: false, freeze: false, seq: false, arp: false,
-    heads: 5
-  };
-
-  const $ = (id) => document.getElementById(id);
-
-  function setStatus(txt, kind = "") {
-    const p = $("pillStato");
-    p.textContent = txt;
-    p.className = "pill" + (kind ? " " + kind : "");
-  }
-
-  function sendCC(cc, val) {
-    if (!midiOut) return;
-    midiOut.send([0xB0, cc & 0x7F, Math.max(0, Math.min(127, Math.round(val))) & 0x7F]);
-  }
-
-  async function connectMIDI() {
-    if (!navigator.requestMIDIAccess) {
-      setStatus("Browser senza Web MIDI (usa Chrome)", "err");
-      return;
-    }
+  const g = document.getElementById("incGrid");
+  if (!g) return;
+  let ccOut = null;
+  async function sendPartCC(cc, val) {
     try {
-      const access = await navigator.requestMIDIAccess({ sysex: false });
-      const pick = () => {
-        const outs = Array.from(access.outputs.values());
-        midiOut = outs.find(o => /BABA|FM-1|FM1|NOCTIS|FARFY/i.test(o.name || "")) || outs[0] || null;
-        if (midiOut) {
-          setStatus("Connesso: " + midiOut.name, "ok");
-          $("btnConn").textContent = "Connesso";
-        } else {
-          setStatus("Nessun FM-1 trovato · collega USB o BT", "err");
-          $("btnConn").textContent = "Riconnetti FM-1";
-        }
-      };
-      pick();
-      access.onstatechange = pick;
-    } catch (e) {
-      setStatus("Permesso MIDI negato", "err");
+      if (!ccOut && navigator.requestMIDIAccess) {
+        const a = await navigator.requestMIDIAccess({ sysex: false });
+        const outs = Array.from(a.outputs.values());
+        ccOut = outs.find(o => /BABA|FM-1|FM1|NOCTIS|FARFY|Felucca/i.test(o.name || "")) || outs[0] || null;
+      }
+      if (ccOut) ccOut.send([0xB0, cc, val & 0x7F]);
+    } catch (_) {}
+  }
+  PARTS.forEach(p => {
+    const card = document.createElement("div");
+    card.className = "inc-card";
+    const lab = document.createElement("label");
+    lab.textContent = p.name;
+    const sel = document.createElement("select");
+    const opt0 = document.createElement("option");
+    opt0.value = ""; opt0.textContent = "— scegli modulo —";
+    sel.appendChild(opt0);
+    MOTIVI.forEach((m, i) => {
+      const o = document.createElement("option");
+      o.value = String(i); o.textContent = m;
+      sel.appendChild(o);
+    });
+    sel.addEventListener("change", () => {
+      if (sel.value !== "") sendPartCC(p.cc, Number(sel.value));
+    });
+    card.appendChild(lab);
+    card.appendChild(sel);
+    g.appendChild(card);
+  });
+})();
+</script>
+
+</main>
+
+<script>
+"use strict";
+// --- decoder: begin (tests/host/mirror_test.mjs runs this part in Node) ---
+// the mirror's frames (fm1-base device/mirror.c): F0 pack7(00 59 cmd len24 body ~sum8(body)) F7.
+const MR_REQ = 0x50, MR_RECT = 0x51, MR_FILL = 0x52, MR_INPUT = 0x53, MR_REMOTE = 0x54;
+function mrPack7(bytes) {
+  const out = [];
+  let acc = 0, nb = 0;
+  for (const b of bytes) {
+    acc |= b << nb; nb += 8;
+    while (nb >= 7) { out.push(acc & 0x7F); acc >>= 7; nb -= 7; }
+  }
+  if (nb) out.push(acc & 0x7F);
+  return out;
+}
+function mrUnpack7(src) {
+  const out = [];
+  let acc = 0, nb = 0;
+  for (const b of src) {
+    acc |= (b & 0x7F) << nb; nb += 7;
+    if (nb >= 8) { out.push(acc & 0xFF); acc >>= 8; nb -= 8; }
+  }
+  return out;
+}
+// a request to the FM-1: 0 off, 1 on (also the keep-alive), 2 refresh
+function mrRequest(op) {
+  return Uint8Array.from([0xF0, ...mrPack7([0x00, 0x59, MR_REQ, 1, 0, 0, op, ~op & 0xFF]), 0xF7]);
+}
+// the remote (mirror version 2): seq, op (1 button, 2 key, 3 turn, 4 MASTER, 0 let go), a, b; answered with seq, op, done
+function mrRemote(seq, op, a = 0, b = 0) {
+  const body = [seq & 255, op & 255, a & 255, b & 255, 0], sum = body.reduce((x, v) => x + v, 0);
+  return Uint8Array.from([0xF0, ...mrPack7([0x00, 0x59, MR_REMOTE, 5, 0, 0, ...body, ~sum & 0xFF]), 0xF7]);
+}
+const mrHash = (c) => (Math.imul(c, 40503) >>> 10) & 63;
+// on: { rect(x, y, w, h), input(state), hello(info), gap() }; screen: 240 x 240 RGB565
+function createMirror(on = {}) {
+  const screen = new Uint16Array(240 * 240);
+  const stats = { bytes: 0, frames: 0, rects: 0, fills: 0, inputs: 0, bad: 0, gaps: 0 };
+  let buf = [], inSx = false, seq = -1;
+  function rect(b) {
+    const x = b[0], y = b[1], w = b[2], h = b[3], total = w * h, cache = new Uint16Array(64);
+    let i = 5, p = 0, cur = 0;
+    if (!w || !h || x + w > 240 || y + h > 240) return false;
+    const put = (c, n) => {
+      if (p + n > total) return false;
+      for (let k = 0; k < n; k++, p++) screen[(y + (p / w | 0)) * 240 + x + p % w] = c;
+      return true;
+    };
+    while (i < b.length) {
+      const op = b[i++];
+      if (op < 0x80) { if (!put(cur, op + 1)) return false; }
+      else if (op < 0xC0) { cur = cache[op & 63]; if (!put(cur, 1)) return false; }
+      else {
+        if (i + 2 > b.length) return false;
+        cur = b[i] << 8 | b[i + 1]; i += 2;
+        cache[mrHash(cur)] = cur;
+        if (!put(cur, (op & 63) + 1)) return false;
+      }
+    }
+    return p === total;
+  }
+  function frame(raw) {
+    const m = mrUnpack7(raw);
+    if (m.length < 7 || m[0] !== 0 || m[1] !== 0x59) return;          // not the mirror's
+    const n = m[3] | m[4] << 8 | m[5] << 16;
+    let sum = 0;
+    for (let i = 6; i < 6 + n; i++) sum += m[i];
+    if (n + 7 !== m.length || (~sum & 0xFF) !== m[6 + n]) { stats.bad++; return; }
+    const cmd = m[2], b = m.slice(6, 6 + n);
+    stats.frames++;
+    if (cmd === MR_RECT || cmd === MR_FILL) {
+      if (seq >= 0 && b[4] !== seq) { stats.gaps++; on.gap?.(); }
+      seq = (b[4] + 1) & 255;
+    }
+    if (cmd === MR_RECT) {
+      if (!rect(b)) { stats.bad++; on.gap?.(); }
+      stats.rects++;
+      on.rect?.(b[0], b[1], b[2], b[3]);
+    } else if (cmd === MR_FILL && n >= 7) {
+      const c = b[5] << 8 | b[6], x = b[0], y = b[1], w = b[2], h = b[3];
+      for (let j = y; j < Math.min(240, y + h); j++) screen.fill(c, j * 240 + x, j * 240 + Math.min(240, x + w));
+      stats.fills++;
+      on.rect?.(x, y, w, h);
+    } else if (cmd === MR_INPUT && n >= 21) {
+      const u32 = (o) => (b[o] | b[o + 1] << 8 | b[o + 2] << 16 | b[o + 3] << 24) >>> 0;
+      const lit = b[15] | b[16] << 8;
+      stats.inputs++;
+      on.input?.({ buttons: b[0] | b[1] << 8, keys: u32(2), enc: Array.from(b.slice(6, 13), (v) => (v << 24) >> 24),
+                   master: b[13] | b[14] << 8, litButtons: lit & 0x7FFF, playRed: !!(lit & 0x8000), litKeys: u32(17),
+                   dimButtons: n >= 27 ? b[21] | b[22] << 8 : 0, dimKeys: n >= 27 ? u32(23) : 0 });   // (version 4)
+    } else if (cmd === MR_REQ && n >= 4) {
+      on.hello?.({ version: b[0], on: !!b[1], w: b[2] + 1, h: b[3] + 1 });
+    } else if (cmd === MR_REMOTE && n >= 3) {
+      on.remote?.({ seq: b[0], op: b[1], ok: !!b[2] });
     }
   }
-
-  // Temi
-  document.querySelectorAll("[data-set-theme]").forEach(b => {
-    b.addEventListener("click", () => {
-      document.documentElement.dataset.theme = b.dataset.setTheme;
-      document.querySelectorAll("[data-set-theme]").forEach(x => x.classList.toggle("on", x === b));
-    });
-  });
-
-  // Connessione & Play
-  $("btnConn").addEventListener("click", connectMIDI);
-  $("btnPlay").addEventListener("click", () => {
-    state.playing = !state.playing;
-    $("btnPlay").textContent = state.playing ? "■ STOP" : "▶ PLAY";
-    $("btnPlay").classList.toggle("play-on", state.playing);
-    sendCC(27, state.playing ? 127 : 0);
-  });
-
-  // BPM
-  $("slBpm").addEventListener("input", (e) => {
-    const bpm = Number(e.target.value);
-    $("outBpm").textContent = bpm + " BPM";
-    sendCC(19, Math.round((bpm - 60) * 127 / 140));
-  });
-
-  // Time Lag & Molla
-  $("slTempo").addEventListener("input", (e) => {
-    const v = Number(e.target.value);
-    const ms = Math.round((20 + v * 160 / 127) * 2);
-    $("outTempo").textContent = ms + " ms";
-    $("tapeReel").style.animationDuration = Math.max(0.8, ms / 90) + "s";
-    sendCC(14, v);
-  });
-  $("slAcc").addEventListener("input", (e) => {
-    const v = Number(e.target.value);
-    $("outAcc").textContent = Math.round(v * 100 / 127) + "%";
-    sendCC(15, v);
-  });
-  $("slMix").addEventListener("input", (e) => {
-    const v = Number(e.target.value);
-    $("outMix").textContent = Math.round(v * 100 / 127) + "%";
-    sendCC(16, v);
-  });
-  $("slMolla").addEventListener("input", (e) => {
-    const v = Number(e.target.value);
-    $("outMolla").textContent = Math.round(v * 100 / 127) + "%";
-    sendCC(18, v);
-  });
-
-  $("btnFreeze").addEventListener("click", () => {
-    state.freeze = !state.freeze;
-    $("btnFreeze").classList.toggle("on", state.freeze);
-    $("tapeReel").classList.toggle("spin", !state.freeze);
-    sendCC(17, state.freeze ? 127 : 0);
-  });
-
-  document.querySelectorAll("[data-head]").forEach(b => {
-    b.addEventListener("click", () => {
-      const bit = Number(b.dataset.head);
-      let next = state.heads ^ bit;
-      if (!next) next = bit;
-      state.heads = next;
-      document.querySelectorAll("[data-head]").forEach(x => {
-        x.classList.toggle("on", Boolean(state.heads & Number(x.dataset.head)));
-      });
-      sendCC(26, state.heads);
-    });
-  });
-
-  // Seq / Arp
-  function renderToggles() {
-    $("btnSeq").classList.toggle("on", state.seq);
-    $("btnSeq").textContent = "SEQUENCER: " + (state.seq ? "ON" : "OFF");
-    $("btnArp").classList.toggle("on", state.arp);
-    $("btnArp").textContent = "ARPEGGIO: " + (state.arp ? "ON" : "OFF");
+  function feed(data) {
+    for (const v of data) {
+      stats.bytes++;
+      if (v === 0xF0) { inSx = true; buf = []; }
+      else if (!inSx || v >= 0xF8) continue;                          // (real-time bytes may come inside a SysEx)
+      else if (v === 0xF7) { inSx = false; frame(buf); }
+      else if (v & 0x80) inSx = false;                                // a status byte: that SysEx is cut
+      else buf.push(v);
+    }
   }
-  $("btnSeq").addEventListener("click", () => {
-    state.seq = !state.seq; renderToggles(); sendCC(23, state.seq ? 127 : 0);
+  return { feed, screen, stats, resync() { seq = -1; } };
+}
+// --- decoder: end ---
+
+// --- ports: begin (tests/mirror_ports_test.mjs runs this part in Node) ---
+// finding FM-1s on Web MIDI: web/fm1ports.js, inlined by tools/make_site.py
+// SPDX-License-Identifier: MPL-2.0
+// Copyright (C) 2026 Charles Vestal
+// Copyright (C) 2026 Chris Farrell (the FM-1's usual port names, and other ports asked only once allowed: from
+//   fm-static, github.com/seajaysec/fm-static, by his permission under MPL-2.0: seajaysec/fm-static#1)
+//
+// Finding FM-1s on Web MIDI, one copy for every page: fm1-base's installer (through fm1ota.js) and backup page, and
+// the FM-1 Screen Reader's page (fm1-reader web/reader.js). fm1-reader keeps a copy of this file, made and checked by
+// its tools/sync_announce.sh: change it here.
+//
+// A port is asked who it is in one of two ways:
+//  - The screen reader's HELLO (fm1-reader PROTOCOL.md): F0 7D 53 52 01 01 F7. 7D is the ID for non-commercial use,
+//    which other gear ignores, so a HELLO goes to every port, ASK_TRIES times while the port stays plugged in. Every
+//    firmware on fm1-base answers it (device/announce.c) with its name and the link to its words file, whatever its
+//    port is called. M-VAVE's firmware and the update loader don't.
+//  - The update protocol's identity query (fm1ota.js handshake): M-VAVE's own SysEx, which the stock firmware and the
+//    loader answer too. It goes only to an askable port: one with a usual name (PORT_NAMES), one the user picked, or
+//    one that answered a HELLO.
+// A HELLO answer is told from the HELLO itself by the name in it: a loopback (macOS's IAC bus, a DAW's MIDI through)
+// sends the HELLO back as it went out, with no name.
+
+// port names asked without being picked (any case, part of the name). "FM1": the Open firmware's "FM1 Community"
+// The FM-1 firmwares of the family name their own port after themselves (an FM-1 running one shows as that name alone):
+// "optimist", "sloop", "melodee", "loom-8" / "loom8", as tools/fm1ports.py asks them too.
+const PORT_NAMES = ["fm-1", "fm1", "felucca", "ota", "composite", "sinco", "usb-midi", "optimist", "sloop", "melodee", "loom-8", "loom8"];
+function usualName(name, names = PORT_NAMES) {
+  const n = (name || "").toLowerCase();
+  return names.some((p) => n.includes(p));
+}
+
+const livePorts = (map) => [...map.values()].filter((p) => p.state !== "disconnected");
+
+// an input's output: the one with its name; else the only one with its name but for a number at the end (Windows
+// numbers each port); else the only output there is. null: none
+function outputFor(access, input) {
+  const outs = livePorts(access.outputs);
+  const bare = (s) => (s || "").replace(/\s+\d+$/, "");
+  const same = outs.filter((o) => bare(o.name) === bare(input.name));
+  return outs.find((o) => o.name === input.name) || (same.length === 1 ? same[0] : null) ||
+    (outs.length === 1 ? outs[0] : null);
+}
+
+// every plugged-in input that has an output: [{ name, input, output }]
+function pairs(access) {
+  return livePorts(access.inputs).map((input) => ({ name: input.name || "", input, output: outputFor(access, input) }))
+    .filter((p) => p.output);
+}
+
+// ---------------------------------------------------------------- the screen reader's HELLO (fm1-reader PROTOCOL.md)
+const SR = [0x7D, 0x53, 0x52];
+const SR_HELLO = 1, SR_BYE = 2, SR_WHERE = 3, SR_SAY = 16, SR_VER = 1;
+const ASK_TRIES = 3;
+const srFrame = (cmd, ...args) => [0xF0, ...SR, cmd, ...args, 0xF7];
+const isSr = (d) => !!d && d[0] === 0xF0 && d[1] === SR[0] && d[2] === SR[1] && d[3] === SR[2];
+
+// a HELLO answer -> { name, words } (words: the https link to its words file, or ""), or null when it is none: a
+// HELLO sent back by a loopback has no name
+function srHello(d) {
+  if (!isSr(d) || d[4] !== SR_HELLO || d[d.length - 1] !== 0xF7) return null;
+  const [name = "", words = ""] = String.fromCharCode(...Array.from(d.slice(6, d.length - 1)).filter((b) => b < 128))
+    .split("\0");
+  if (!name) return null;
+  return { name, words: /^https:\/\/[^\s"']+\.json$/.test(words) ? words : "" };
+}
+
+// which outputs a HELLO goes to now: every output ASK_TRIES times after it appears, then only the ones that answered
+// (a reader keeps those listening). Other gear on the computer gets three short SysEx it ignores, not one every two
+// seconds. forget(id) when a port is unplugged or lost: it is asked again
+class Asking {
+  constructor(tries = ASK_TRIES) { this.tries = tries; this.n = new Map(); }
+  due(output, answered = false) {
+    const k = this.n.get(output.id) || 0;
+    if (!answered && k >= this.tries) return false;
+    this.n.set(output.id, k + 1);
+    return true;
+  }
+  forget(id) { this.n.delete(id); }
+  clear() { this.n.clear(); }
+}
+
+// one search: the port pairs that answer a HELLO -> [{ name, firmware, words, input, output }] (firmware: the name
+// and version it gives, e.g. "X0X 1.1"). Asks up to `tries` times, `ms` apart, stopping when every port has answered;
+// skip(name): ports not to ask. No BYE after it: a device stops by itself 5 s after the last HELLO, and a BYE would
+// also stop a reader page that is listening to it
+async function askAll(access, { ms = 500, tries = ASK_TRIES, skip = () => false } = {}) {
+  const ps = pairs(access).filter((p) => !skip(p.name));
+  const got = new Map();
+  const ears = ps.map((p) => [p, (e) => {
+    const h = srHello(e.data);
+    if (h && !got.has(p.input)) got.set(p.input, { name: p.name, firmware: h.name, words: h.words, input: p.input, output: p.output });
+  }]);
+  for (const [p, f] of ears) {
+    try { await p.input.open(); } catch (_) { /* taken: it answers nothing */ }
+    p.input.addEventListener("midimessage", f);
+  }
+  try {
+    for (let t = 0; t < tries && got.size < ps.length; t++) {
+      const sent = new Set();
+      for (const p of ps) {
+        if (got.has(p.input) || sent.has(p.output)) continue;
+        sent.add(p.output);
+        try { p.output.send(srFrame(SR_HELLO, SR_VER)); } catch (_) { /* unplugged */ }
+      }
+      await new Promise((r) => setTimeout(r, ms));
+    }
+  } finally {
+    for (const [p, f] of ears) p.input.removeEventListener("midimessage", f);
+  }
+  return [...got.values()];
+}
+
+// The ports the page takes by itself. The mirror's requests are fm1-base's own SysEx, so they never go to other gear:
+// only to a port named after the firmware or with an FM-1's usual name (fm1ports.js PORT_NAMES, but the update
+// loader's "ota": it mirrors nothing), the one the user picked (saved), or one that answered the screen reader's HELLO
+// (every fm1-base firmware does, whatever its port is called)
+function mirrorPorts(name) {
+  const nameRe = new RegExp(name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i");
+  const usual = PORT_NAMES.filter((n) => n !== "ota");
+  const askable = (n, heard) => nameRe.test(n || "") || usualName(n, usual) || heard.has(n);
+  // the pair to mirror: the saved one ({ in, out }: port names), else one named after the firmware, else one with a
+  // usual name, else one that answered a HELLO (heard: their names) -> { input, output }, or null
+  function choose(access, saved = {}, heard = new Set()) {
+    const ins = livePorts(access.inputs), outs = livePorts(access.outputs);
+    const input = ins.find((p) => saved.in && p.name === saved.in) || ins.find((p) => nameRe.test(p.name || "")) ||
+      ins.find((p) => usualName(p.name, usual)) || ins.find((p) => heard.has(p.name));
+    if (!input) return null;
+    const output = (input.name === saved.in && outs.find((o) => saved.out && o.name === saved.out)) || outputFor(access, input);
+    return output ? { input, output } : null;
+  }
+  // the other ports asked for a HELLO, each output at most asking.tries times while it stays plugged in (asking: an
+  // Asking) -> the pair that answered (one named after the firmware first), its name added to heard; or null
+  async function seek(access, asking, heard, ms = 500) {
+    for (let t = 0; t < asking.tries; t++) {
+      const outs = new Set();
+      const want = new Set(pairs(access).filter((p) => !askable(p.name, heard) &&
+        (outs.has(p.output) || (outs.add(p.output), asking.due(p.output)))).map((p) => p.name));
+      if (!want.size) return null;
+      const got = await askAll(access, { ms, tries: 1, skip: (n) => !want.has(n) });
+      const g = got.find((x) => nameRe.test(x.firmware)) || got[0];
+      if (g) { heard.add(g.name); return { input: g.input, output: g.output, firmware: g.firmware }; }
+    }
+    return null;
+  }
+  return { askable, choose, seek };
+}
+// --- ports: end ---
+
+if (typeof document !== "undefined") {
+const NAME = "BABA-ORILEY", SLUG = NAME.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+// ---------------------------------------------------------------- the panel: fm1-base's web/fm1panel.js (the emulator's too)
+// SPDX-License-Identifier: MPL-2.0
+// Copyright (C) 2026 Charles Vestal
+// The FM-1's panel drawn in SVG, and its lights: one drawing for every page that shows the panel (the emulator,
+// web/emu/index.html or an app's own; the mirror, web/mirror/index.html). A page inlines it (its PANEL_JS placeholder:
+// tools/build.py fills it in for the emulator, tools/make_site.py for the mirror) and adds its own controls, held states and names on top.
+//
+//   const P = fm1Panel(svg)      the body, the knobs, the buttons, the keys and the screen's bezel into svg
+//                                (viewBox 0 0 1000 640); the canvas over the bezel is the page's
+//   P.knobs[label]               { g, ind, ring, x, y, r, angle, role, label, name }: MASTER, SELECT, PRESETS,
+//                                ALGORITHM, KNOB1..KNOB4 (role: ENC, or "master"); ring for a page's feedback (class
+//                                "ring", hidden unless the page shows it)
+//   P.byRole[ENC.X]              the same knobs by encoder
+//   P.buttons[B_*]               { g, bit, label ("PLAY STOP"), name ("PLAY", "OCT minus") }; P.buttonsByLabel["OCT-"]
+//   P.keys[k]                    { g, name ("White key 1") }, k = 0 (F3) .. 26
+//   P.lights(b, k, db, dk)       lit (class "lit") and dim (class "dim": plat_lights' dim ones and plat_lights_mid's;
+//                                lit wins) buttons (bit B_*) and keys (bit k)
+//   P.el(tag, attrs, parent)     P.text(parent, x, y, s, size, fill, weight)   (for a page's own marks)
+//
+// The colours of the lights are CSS custom properties with these defaults (fm1-base's coral and teal); a page or an
+// app sets them on :root for its own: --panel-lit, --panel-lit-ink (a lit button's label), --panel-lit-white,
+// --panel-lit-black, --panel-dim, --panel-dim-white, --panel-dim-black. Its rules go first in <head>, so a page's own
+// (held, a green PLAY) win over them.
+const PANEL_BTN = { FX: 0, SEL: 1, ENV: 2, LFO: 3, EDIT: 4, GLO: 5, HOME: 6, SAVE: 7, ARP: 8, SEQ: 9, PLAY: 10, REC: 11,
+                           "OCT-": 12, "OCT+": 13 };
+const PANEL_ENC = { SELECT: 0, ALGORITHM: 1, PRESETS: 2, KNOB1: 3, KNOB2: 4, KNOB3: 5, KNOB4: 6 };
+const PANEL_WHITE_K = [0, 2, 4, 6, 7, 9, 11, 12, 14, 16, 18, 19, 21, 23, 24, 26];
+const PANEL_BLACK_K = [1, 3, 5, 8, 10, 13, 15, 17, 20, 22, 25];
+const PANEL_ROW1 = ["FX", "SEL", "ENV", "LFO", "EDIT", "GLO"], PANEL_ROW2 = ["HOME", "SAVE", "ARP", "SEQ", "PLAY", "REC"];
+const PANEL_CSS = `
+.btnface, .keyface { transition: fill .06s; }
+.lit .btnface { fill: var(--panel-lit, #f28a5a); }
+.lit text.btn { fill: var(--panel-lit-ink, #2a140a); }
+.lit .keyface.white { fill: var(--panel-lit-white, #f6b48e); }
+.lit .keyface.black { fill: var(--panel-lit-black, #4cc3b6); }
+.dim .btnface { fill: var(--panel-dim, #6e4636); }
+.dim .keyface.white { fill: var(--panel-dim-white, #e8c9b6); }
+.dim .keyface.black { fill: var(--panel-dim-black, #8ac6bf); }
+@media (prefers-reduced-motion: reduce) { .btnface, .keyface { transition: none; } }`;
+
+function fm1Panel(svg) {
+  const NS = "http://www.w3.org/2000/svg";
+  const BLACK_AFTER = [0, 1, 2, 4, 5, 7, 8, 9, 11, 12, 14];
+  const BODY = "#3a3d42", TRAY = "#26282c", KEY_W = "#d9dadc", KEY_B = "#c9cacd", KNOB = "#1f2124", BTNC = "#2e3135",
+        LABEL = "#e8e8ea";
+  if (!document.getElementById("fm1panel-css")) {
+    const st = document.createElement("style");
+    st.id = "fm1panel-css";
+    st.textContent = PANEL_CSS;
+    document.head.prepend(st);
+  }
+  function el(tag, attrs, parent = svg) {
+    const e = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+    parent.appendChild(e);
+    return e;
+  }
+  function text(parent, x, y, s, size, fill = LABEL, weight = 600) {
+    const t = el("text", { x, y, "text-anchor": "middle", "font-family": "'Barlow Semi Condensed', 'Arial Narrow', Arial, sans-serif",
+                           "font-size": size, "font-weight": weight, fill, "letter-spacing": ".05em", class: "btn",
+                           "pointer-events": "none" }, parent);
+    t.textContent = s;
+    return t;
+  }
+  el("rect", { x: 4, y: 4, width: 992, height: 632, rx: 44, fill: BODY });
+  const knobs = {}, byRole = [];
+  function knob(x, y, r, label, role, name) {
+    const g = el("g", { class: "ctl knob" });
+    el("circle", { cx: x, cy: y, r: r + 5, fill: TRAY }, g);
+    const ring = el("circle", { cx: x, cy: y, r: r + 9, class: "ring", fill: "none", opacity: 0 }, g);
+    el("circle", { cx: x, cy: y, r, fill: KNOB, stroke: "#44474c", "stroke-width": 2, class: "knobface" }, g);
+    const ind = el("line", { x1: x, y1: y - r + 5, x2: x, y2: y - r + 15, stroke: LABEL, "stroke-width": 3, "stroke-linecap": "round" }, g);
+    text(g, x, y - r - 12, label, 17);
+    el("circle", { cx: x, cy: y, r: r + 14, fill: "transparent" }, g);           // (the knob's target: a finger's size)
+    const k = { g, ind, ring, x, y, r, angle: 0, role, label, name: name || label };
+    knobs[label] = k;
+    if (typeof role === "number") byRole[role] = k;
+    return k;
+  }
+  knob(105, 100, 24, "MASTER", "master");
+  knob(215, 100, 24, "SELECT", PANEL_ENC.SELECT);
+  knob(105, 205, 24, "PRESETS", PANEL_ENC.PRESETS);
+  knob(215, 205, 24, "ALGORITHM", PANEL_ENC.ALGORITHM);
+  for (let i = 0; i < 4; i++) knob(610 + i * 104, 100, 22, `KNOB${i + 1}`, PANEL_ENC[`KNOB${i + 1}`], `KNOB ${i + 1}`);
+
+  const buttons = [], buttonsByLabel = {};
+  function button(x, y, w, h, label, two) {
+    const g = el("g", { class: "ctl" });
+    el("rect", { x, y, width: w, height: h, rx: 9, fill: BTNC, stroke: "#4a4d52", "stroke-width": 1.5, class: "btnface" }, g);
+    if (two) { text(g, x + w / 2, y + h / 2 - 1, label, 12); text(g, x + w / 2, y + h / 2 + 12, two, 12); }
+    else text(g, x + w / 2, y + h / 2 + 5, label, 15);
+    const b = { g, bit: PANEL_BTN[label], label: two ? `${label} ${two}` : label,
+                name: { "OCT-": "OCT minus", "OCT+": "OCT plus" }[label] || label };
+    buttons[b.bit] = buttonsByLabel[label] = b;
+  }
+  el("rect", { x: 58, y: 258, width: 210, height: 58, rx: 14, fill: TRAY });
+  button(72, 268, 82, 38, "OCT-"); button(170, 268, 82, 38, "OCT+");
+  el("rect", { x: 300, y: 44, width: 236, height: 236, rx: 26, fill: "#111214" });
+  el("rect", { x: 568, y: 160, width: 400, height: 140, rx: 18, fill: TRAY });
+  for (let i = 0; i < 6; i++) button(582 + i * 63, 174, 54, 48, PANEL_ROW1[i]);          // row by row: the reading order
+  for (let i = 0; i < 6; i++) button(582 + i * 63, 236, 54, 48, PANEL_ROW2[i], PANEL_ROW2[i] === "PLAY" ? "STOP" : undefined);
+
+  const keys = [];
+  (function keybed(x0, y0, w, h) {
+    el("rect", { x: x0, y: y0, width: w, height: h, rx: 18, fill: TRAY });
+    const pitch = (w - 24) / 16, kw = pitch * 0.78;
+    BLACK_AFTER.forEach((a, k) => {                                                   // the black keys: the upper row
+      const g = el("g", { class: "ctl" });
+      el("rect", { x: x0 + 12 + (a + 1) * pitch - kw / 2, y: y0 + h * 0.06, width: kw, height: h * 0.33, rx: kw / 2, fill: KEY_B,
+                   class: "keyface black" }, g);
+      keys[PANEL_BLACK_K[k]] = { g, name: `Black key ${k + 1}` };
+    });
+    for (let i = 0; i < 16; i++) {
+      const g = el("g", { class: "ctl" });
+      el("rect", { x: x0 + 12 + i * pitch + (pitch - kw) / 2, y: y0 + h * 0.43, width: kw, height: h * 0.52, rx: kw / 2, fill: KEY_W,
+                   class: "keyface white" }, g);
+      keys[PANEL_WHITE_K[i]] = { g, name: `White key ${i + 1}` };
+    }
+  })(36, 340, 928, 270);
+
+  function lights(b, k, db = 0, dk = 0) {
+    for (const x of buttons) {
+      if (!x) continue;
+      const lit = !!(b & (1 << x.bit));
+      x.g.classList.toggle("lit", lit);
+      x.g.classList.toggle("dim", !lit && !!(db & (1 << x.bit)));
+    }
+    keys.forEach((x, i) => {
+      const lit = !!(k & (1 << i));
+      x.g.classList.toggle("lit", lit);
+      x.g.classList.toggle("dim", !lit && !!(dk & (1 << i)));
+    });
+  }
+  return { knobs, byRole, buttons, buttonsByLabel, keys, lights, el, text };
+}
+
+const BTN = PANEL_BTN, ENC = PANEL_ENC;
+const svg = document.getElementById("panel"), panel = fm1Panel(svg);
+const knobs = panel.knobs, byRole = panel.byRole, buttons = panel.buttons, keys = panel.keys;
+for (const k of Object.values(knobs)) {                // a turn's feedback: the ring pulses, the steps rise beside it
+  k.delta = panel.el("text", { x: k.x + k.r + 14, y: k.y + 8, class: "delta", "text-anchor": "start" }, k.g);
+  k.sum = k.t = 0;
+}
+
+function restart(e, cls) { e.classList.remove(cls); void e.getBoundingClientRect(); e.classList.add(cls); }
+function turned(k, n) {
+  const now = performance.now();
+  k.sum = now - k.t < 700 ? k.sum + n : n;
+  k.t = now;
+  k.angle = (k.angle + n * 18) % 360;
+  k.ind.setAttribute("transform", `rotate(${k.angle} ${k.x} ${k.y})`);
+  k.delta.textContent = (k.sum > 0 ? "+" : "−") + Math.abs(k.sum);
+  restart(k.ring, "pulse");
+  restart(k.delta, "show");
+}
+let lastMaster = -1;
+function showInput(s) {
+  panel.lights(s.litButtons, s.litKeys, s.dimButtons, s.dimKeys);
+  buttons.forEach((b, i) => {
+    b.g.classList.toggle("held", !!(s.buttons & (1 << i)));
+    if (control) b.g.setAttribute("aria-pressed", s.buttons & (1 << i) ? "true" : "false");
+    if (i === BTN.PLAY) b.g.classList.toggle("green", !s.playRed);
   });
-  $("btnArp").addEventListener("click", () => {
-    state.arp = !state.arp; renderToggles(); sendCC(24, state.arp ? 127 : 0);
+  keys.forEach((k, i) => {
+    k.g.classList.toggle("held", !!(s.keys & (1 << i)));
+    if (control) k.g.setAttribute("aria-pressed", s.keys & (1 << i) ? "true" : "false");
   });
-
-  // Parti & Preset
-  function renderParts() {
-    const pg = $("partsGrid");
-    pg.innerHTML = "";
-    PARTS.forEach(p => {
-      const b = document.createElement("button");
-      b.className = "part-btn" + (state.part === p.id ? " on" : "");
-      b.style.setProperty("--pcol", p.col);
-      b.textContent = p.name;
-      b.addEventListener("click", () => {
-        state.part = p.id;
-        sendCC(20, p.id);
-        renderParts();
-        renderPresets();
-      });
-      pg.appendChild(b);
-    });
+  s.enc.forEach((n, r) => { if (n && byRole[r]) turned(byRole[r], n); });
+  if (s.master !== lastMaster) {                       // gain = position^2: the knob's position back
+    const m = knobs.MASTER, pos = Math.min(1, Math.sqrt(s.master * 256) / 1023);
+    if (lastMaster >= 0 && Math.abs(s.master - lastMaster) >= 32) restart(m.ring, "pulse");
+    lastMaster = s.master;
+    m.ind.setAttribute("transform", `rotate(${-135 + 270 * pos} ${m.x} ${m.y})`);
   }
+}
 
-  function renderPresets() {
-    const P = PARTS[state.part];
-    $("partHint").textContent = `${P.name} · ${P.presets.length} ${P.id === 5 ? "ritmi" : "timbri"}`;
-    const grid = $("presetsGrid");
-    grid.innerHTML = "";
-    P.presets.forEach((name, idx) => {
-      const b = document.createElement("button");
-      const active = (P.id === 5) ? (state.ritmo === idx) : (state.preset === idx);
-      b.className = "chip" + (active ? " on" : "");
-      b.textContent = name;
-      b.addEventListener("click", () => {
-        if (P.id === 5) {
-          state.ritmo = idx;
-          sendCC(25, idx);
-        } else {
-          state.preset = idx;
-          sendCC(21, idx);
-        }
-        renderPresets();
-      });
-      grid.appendChild(b);
-    });
+// ---------------------------------------------------------------- the screen
+const big = document.getElementById("screen"), bctx = big.getContext("2d");
+const sctx = document.getElementById("small").getContext("2d");
+const img = bctx.createImageData(240, 240);
+let pending = false, painted = 0;
+const R5 = Array.from({ length: 32 }, (_, i) => Math.round(i * 255 / 31)), G6 = Array.from({ length: 64 }, (_, i) => Math.round(i * 255 / 63));
+const mirror = createMirror({
+  rect(x, y, w, h) {
+    const d = img.data, s = mirror.screen;
+    for (let j = y; j < y + h; j++)
+      for (let i = x; i < x + w; i++) {
+        const p = j * 240 + i, v = s[p], o = p * 4;
+        d[o] = R5[v >> 11]; d[o + 1] = G6[(v >> 5) & 63]; d[o + 2] = R5[v & 31]; d[o + 3] = 255;
+      }
+    if (!pending) { pending = true; requestAnimationFrame(paint); }
+  },
+  input: showInput,
+  hello(h) {
+    heardHello = true;
+    if (!h.on) say(`${NAME} stopped mirroring.`, "wait");
+    controlBtn.disabled = h.version < 2;
+    controlBtn.title = h.version < 2 ? `This ${NAME} mirrors the screen but takes no input. Update it to use Control.` : controlTitle;
+  },
+  remote(r) { remoteAnswer(r); },
+  gap() { askRefresh(); },
+});
+function paint() {
+  pending = false;
+  painted++;
+  bctx.putImageData(img, 0, 0);
+  sctx.drawImage(big, 0, 0);
+}
+for (let i = 3; i < img.data.length; i += 4) img.data[i] = 255;
+paint();
+
+document.querySelectorAll("[data-zoom]").forEach((b) => b.addEventListener("click", () => {
+  const z = +b.dataset.zoom;
+  big.style.width = `${240 * z}px`;
+  document.querySelectorAll("[data-zoom]").forEach((o) => o.setAttribute("aria-pressed", String(o === b)));
+  try { localStorage.setItem(`${SLUG}-mirror-zoom`, String(z)); } catch {}
+}));
+try { const z = localStorage.getItem(`${SLUG}-mirror-zoom`); if (z) document.querySelector(`[data-zoom="${z}"]`)?.click(); } catch {}
+document.getElementById("png").addEventListener("click", () => {
+  big.toBlob((b) => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(b);
+    a.download = `${SLUG}-${new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19)}.png`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+});
+
+// ---------------------------------------------------------------- MIDI
+const statusEl = document.getElementById("status"), dot = document.getElementById("dot"), nums = document.getElementById("nums");
+const inSel = document.getElementById("inSel"), outSel = document.getElementById("outSel"), connectBtn = document.getElementById("connect");
+let access = null, inPort = null, outPort = null, lastHeard = 0, heardHello = false, lastAsk = 0;
+function say(t, state) {
+  if (statusEl.textContent !== t) statusEl.textContent = t;     // (the same words again would be read again)
+  statusEl.classList.toggle("err", state === "err");
+  dot.className = "dot" + (state === "on" ? " on" : state === "wait" ? " wait" : "");
+}
+function send(op) { try { outPort?.send(mrRequest(op)); } catch { /* the port went away: the state change says so */ } }
+function askRefresh() {
+  const t = performance.now();
+  if (t - lastAsk < 1000) return;
+  lastAsk = t;
+  mirror.resync();
+  send(2);
+}
+function fill(sel, ports, pick) {
+  sel.replaceChildren(new Option(ports.length ? "Choose its port" : "No ports", ""), ...ports.map((p) => new Option(p.name, p.id)));
+  sel.value = pick ? pick.id : "";
+  sel.disabled = !ports.length;
+}
+const MP = mirrorPorts(NAME), asking = new Asking(), answered = new Set();
+let seeking = 0;
+function pickPorts() {
+  const ins = livePorts(access.inputs), outs = livePorts(access.outputs);
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(`${SLUG}-mirror-ports`) || "{}"); } catch {}
+  const c = MP.choose(access, saved, answered);
+  fill(inSel, ins, c && c.input);
+  fill(outSel, outs, c && c.output);
+  attach();
+  if (!c) seekPorts();
+}
+// no port to take by itself: the others asked for the screen reader's HELLO, and the one that answers taken
+async function seekPorts() {
+  const gen = ++seeking;
+  const got = await MP.seek(access, asking, answered);
+  if (gen !== seeking || !got || (inPort && outPort)) return;     // (picked meanwhile, or the ports changed again)
+  inSel.value = got.input.id;
+  outSel.value = got.output.id;
+  attach();
+}
+function attach() {
+  const i = access.inputs.get(inSel.value) || null, o = access.outputs.get(outSel.value) || null;
+  if (i !== inPort) {
+    if (inPort) inPort.onmidimessage = null;
+    inPort = i;
+    if (inPort) inPort.onmidimessage = (e) => { lastHeard = performance.now(); mirror.feed(e.data); };
   }
-
-  // Motivi
-  function renderMotivi() {
-    const mg = $("motiviGrid");
-    mg.innerHTML = "";
-    MOTIVI.forEach(m => {
-      const b = document.createElement("button");
-      b.className = "pad" + (state.motivo === m.id ? " on" : "");
-      b.innerHTML = `${m.name}<small>${m.sub}</small>`;
-      b.addEventListener("click", () => {
-        state.motivo = m.id;
-        state.seq = true;
-        renderToggles();
-        renderMotivi();
-        sendCC(22, m.id);
-      });
-      mg.appendChild(b);
-    });
+  const fresh = o !== outPort;
+  outPort = o;
+  if (!inPort || !outPort) { say(`Waiting for ${NAME}. Plug the FM-1 in, or pick its ports.`, "wait"); return; }
+  try { localStorage.setItem(`${SLUG}-mirror-ports`, JSON.stringify({ in: inPort.name, out: outPort.name })); } catch {}
+  if (fresh) { heardHello = false; lastHeard = performance.now(); mirror.resync(); send(2); say(`Asking ${outPort.name}...`, "wait"); }
+}
+inSel.addEventListener("change", () => {           // an input picked: its output with it (fm1ports.js outputFor)
+  const i = access.inputs.get(inSel.value), o = i && outputFor(access, i);
+  if (o) outSel.value = o.id;
+  attach();
+});
+outSel.addEventListener("change", () => { outPort = null; attach(); });
+document.getElementById("refresh").addEventListener("click", () => { lastAsk = 0; askRefresh(); });
+async function connect() {
+  if (!navigator.requestMIDIAccess) { say("This browser has no Web MIDI. Use Chrome or Edge.", "err"); return; }
+  try {
+    access = await navigator.requestMIDIAccess({ sysex: true });
+  } catch (e) {
+    say("MIDI wasn't allowed. Press Connect again and allow MIDI with SysEx.", "err");
+    return;
   }
+  connectBtn.hidden = true;
+  const seen = new Map();                              // each port's last state: plugged, unplugged (not open / closed)
+  for (const p of [...access.inputs.values(), ...access.outputs.values()]) seen.set(p.id, p.state);
+  access.onstatechange = (e) => {
+    const p = e.port;
+    if (seen.get(p.id) === p.state) return;
+    seen.set(p.id, p.state);
+    if (p.state === "disconnected") asking.forget(p.id);   // (plugged in again: asked again)
+    if (inPort) inPort.onmidimessage = null;           // the FM-1 back (or gone): the ports picked afresh, a refresh
+    inPort = outPort = null;
+    pickPorts();
+  };
+  pickPorts();
+}
+connectBtn.addEventListener("click", connect);
+navigator.permissions?.query({ name: "midi", sysex: true }).then((p) => { if (p.state === "granted") connect(); }).catch(() => {});
 
-  renderParts();
-  renderPresets();
-  renderToggles();
-  renderMotivi();
-})();
+// ---------------------------------------------------------------- control (testing): one request at a time, answered
+const controlBtn = document.getElementById("control"), controlTitle = controlBtn.title;
+let control = false, rseq = 0, rq = [], rbusy = null;
+function rsend(op, a = 0, b = 0) {
+  if (!control || !outPort) return;
+  rq.push([op, a, b]);
+  rpump();
+}
+function rpump() {
+  if (rbusy || !rq.length) return;
+  rseq = (rseq + 1) & 255;
+  rbusy = { seq: rseq, msg: mrRemote(rseq, ...rq.shift()), tries: 0, t: 0 };
+  rtry();
+}
+function rtry() {
+  if (!rbusy) return;
+  if (rbusy.tries++ >= 5) { rbusy = null; rq = []; say(`${NAME} doesn't take input from the panel here.`, "err"); return; }
+  try { outPort?.send(rbusy.msg); } catch { /* the port went away */ }
+  rbusy.t = setTimeout(rtry, 300);                   // (the same seq again: the FM-1 does it once)
+}
+function remoteAnswer(r) {
+  if (!rbusy || r.seq !== rbusy.seq) return;
+  clearTimeout(rbusy.t);
+  rbusy = null;
+  if (!r.ok) { rq = []; say(`${NAME} refused the input. Is mirroring off?`, "wait"); return; }
+  rpump();
+}
+const SVG_A = (g, a) => { for (const [k, v] of Object.entries(a)) v == null ? g.removeAttribute(k) : g.setAttribute(k, v); };
+function panelKeys(on) {
+  const order = [...["SELECT", "PRESETS", "ALGORITHM", "KNOB1", "KNOB2", "KNOB3", "KNOB4"].map((n) => [knobs[n], "knob"]),
+                 ...[12, 13, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((i) => [buttons[i], "button"]),
+                 ...keys.map((k) => [k, "key"])];
+  for (const [c, kind] of order) {
+    SVG_A(c.g, on ? { tabindex: "0", role: "button", "aria-label": kind === "button" ? c.label : c.name,
+                      "aria-description": kind === "knob" ? "Turn with the arrow keys" : "Hold Space or Enter to hold it down" }
+                  : { tabindex: null, role: null, "aria-label": null, "aria-description": null, "aria-pressed": null });
+    if (on && kind !== "knob") c.g.setAttribute("aria-pressed", c.g.classList.contains("held") ? "true" : "false");
+  }
+  // (in tab order: the knobs, the buttons, the keys; SVG keeps document order, so they move to the end in it)
+  if (on) for (const [c] of order) svg.appendChild(c.g);
+}
+function keyHold(g, op, id) {
+  let down = false;
+  g.addEventListener("keydown", (e) => {
+    if (!control || (e.key !== " " && e.key !== "Enter")) return;
+    e.preventDefault();
+    if (!down && !e.repeat) { down = true; rsend(op, id, 1); }
+  });
+  const up = (e) => { if (down && (!e || e.key === " " || e.key === "Enter")) { down = false; rsend(op, id, 0); } };
+  g.addEventListener("keyup", up);
+  g.release = () => up();             // on leaving it (a focus listener on an SVG element would make Chrome focus it always)
+}
+document.addEventListener("focusout", (e) => e.target.release?.());
+buttons.forEach((b, i) => keyHold(b.g, 1, i));
+keys.forEach((k, i) => keyHold(k.g, 2, i));
+byRole.forEach((k, r) => k.g.addEventListener("keydown", (e) => {
+  if (!control) return;
+  const n = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1, PageUp: 5, PageDown: -5 }[e.key];
+  if (!n) return;
+  e.preventDefault();
+  for (let i = 0; i < Math.abs(n); i++) rsend(3, r, n > 0 ? 1 : 255);
+}));
+function setControl(on) {
+  rq = [];
+  if (rbusy) { clearTimeout(rbusy.t); rbusy = null; }
+  if (control && !on) {                                // off: everything let go
+    rseq = (rseq + 1) & 255;
+    try { outPort?.send(mrRemote(rseq, 0)); } catch { /* gone: the FM-1 lets go by itself */ }
+  }
+  control = on;
+  panelKeys(on);
+  controlBtn.setAttribute("aria-pressed", String(on));
+  document.body.classList.toggle("controlling", on);
+}
+controlBtn.addEventListener("click", () => setControl(!control));
+function hold(g, op, id) {                             // a button or key: held while the pointer is down
+  let down = false;
+  g.addEventListener("pointerdown", (e) => {
+    if (!control) return;
+    e.preventDefault();
+    g.setPointerCapture?.(e.pointerId);
+    down = true;
+    rsend(op, id, 1);
+  });
+  const up = () => { if (down) { down = false; rsend(op, id, 0); } };
+  g.addEventListener("pointerup", up);
+  g.addEventListener("pointercancel", up);
+  g.addEventListener("lostpointercapture", up);
+}
+buttons.forEach((b, i) => hold(b.g, 1, i));
+keys.forEach((k, i) => hold(k.g, 2, i));
+byRole.forEach((k, r) => {                             // a knob: one detent a wheel notch
+  let acc = 0;
+  k.g.addEventListener("wheel", (e) => {
+    if (!control) return;
+    e.preventDefault();
+    acc += e.deltaY;
+    while (Math.abs(acc) >= 40) { rsend(3, r, acc < 0 ? 1 : 255); acc -= Math.sign(acc) * 40; }
+  }, { passive: false });
+});
+
+// keep-alive (the FM-1 stops after 6 s without one), reconnection, the numbers
+let lastBytes = 0, lastPainted = 0;
+setInterval(() => {
+  if (!outPort) return;
+  const quiet = performance.now() - lastHeard;
+  if (quiet > 4000) { heardHello = false; mirror.resync(); send(2); say(`No answer. Is ${NAME} running? Asking again...`, "wait"); }
+  else { send(1); if (heardHello) say(`Mirroring ${inPort ? inPort.name : ""}.`, "on"); }
+}, 2000);
+setInterval(() => {
+  const b = mirror.stats.bytes - lastBytes, f = painted - lastPainted;
+  lastBytes = mirror.stats.bytes; lastPainted = painted;
+  /* fixed width: the bar never reflows as the numbers change */
+  nums.textContent = `${String(f).padStart(2, "\u2007")} fps · ${(b / 1024).toFixed(1).padStart(5, "\u2007")} kB/s`;
+  nums.title = mirror.stats.gaps ? `${mirror.stats.gaps} gaps (dropped and resent)` : "";
+}, 1000);
+addEventListener("pagehide", () => { if (control) setControl(false); send(0); });
+}
 </script>
 </body>
 </html>

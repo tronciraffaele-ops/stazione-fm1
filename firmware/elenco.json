@@ -173,10 +173,10 @@
     },
     {
       "nome": "BABA O'RILEY",
-      "versione": "0.4.0",
-      "file": "baba-oriley-0.4.0.fwsc",
+      "versione": "0.5.0",
+      "file": "baba-oriley-0.5.0.fwsc",
       "famiglia": "babaoriley",
-      "cosa": "Firmware autonomo dedicato a Terry Riley (A Rainbow in Curved Air & In C): 8 organi combo personalizzabili (Vox Continental, Curved Air, Hammond B3, Farfisa 69, Yamaha YC-45), 8 synth Moog/ARP, 8 Rocksichord/Sitar/Marimba/Harp, 6 Harmonium/Shruti/Tambura per bordoni, 5 Mellotron Strings, 4 kit e 16 ritmi (Dumbek, In C Pulse, Tabla, Fillmore 69), 12 Motivi melodici In C/Rainbow caricabili nel sequencer, 14 arpeggiatori minimalisti, Time Lag Accumulator a nastro 1,49 s con FREEZE, Intonazione Naturale, Bluetooth MIDI, 16 scene, 3 temi ad alta leggibilità (FLUO/1969/RAGA) e Schermo Extra per telefono.",
+      "cosa": "Omaggio a Terry Riley (A Rainbow in Curved Air & In C): interfaccia unificata ad alta leggibilità (3 temi FLUO/1969/RAGA coerenti, badge pagina 1/4), 30 moduli dallo spartito reale di In C + 6 motivi Curved Air/Baba caricabili indipendentemente su ogni strumento, 4 pagine FX chiarissime (Time Lag 1,49 s con FREEZE, Molla 1969, Invia a Nastro, Invia a Molla), organi combo, Moog/ARP, Rocksichord/Sitar, Harmonium/Tambura, 16 ritmi, Just Intonation, Bluetooth MIDI e Mirror live esatto dello schermo/pannello FM-1 su telefono.",
       "logo": "logo-baba-oriley.png",
       "serie": [
         "0.1.0",
