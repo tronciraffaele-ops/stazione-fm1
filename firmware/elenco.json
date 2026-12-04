@@ -69,48 +69,6 @@
   },
   "firmware": [
     {
-      "nome": "LUMEN",
-      "versione": "1.0.2",
-      "file": "lumen-1.0.2.fwsc",
-      "famiglia": "lumen",
-      "cosa": "Era SCINTILLA (3.50-3.59), ora riparte dalla 1.0. noctis più leggero: suoni acidi su ogni strumento, arpeggio anche sul LEAD, arpeggi e pattern minimalisti, kit LEGNI e TRIBALE, EVOLVE e CHAOS su AURA, BASS e LEAD.",
-      "logo": "logo-lumen.png",
-      "serie": [
-        "1.0.0",
-        "99.99.99"
-      ],
-      "ordine": 1,
-      "guida": "guide/lumen.pdf",
-      "vecchie": [
-        {
-          "famiglia": "noctis",
-          "serie": [
-            "3.50.0",
-            "3.99.99"
-          ]
-        }
-      ],
-      "simulatore": "simulatori/lumen/",
-      "guida_en": "guide/lumen-en.pdf",
-      "guida_web": "noctis/guida-lumen/",
-      "editor": "editor/lumen/"
-    },
-    {
-      "nome": "noctis-bt",
-      "versione": "3.9.1",
-      "file": "noctis-bt-3.9.1.fwsc",
-      "famiglia": "noctis",
-      "cosa": "Il noctis di prima, senza i suoni acidi: da qui sono nati LUMEN e gli altri.",
-      "logo": "logo-noctis.png",
-      "serie": [
-        "0.0.0",
-        "3.49.99"
-      ],
-      "ordine": 9,
-      "guida": "guide/noctis-bt.pdf",
-      "vecchio": true
-    },
-    {
       "nome": "FARFY-SON",
       "versione": "1.5.0",
       "file": "farfy-son-1.5.0.fwsc",
