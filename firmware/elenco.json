@@ -96,23 +96,6 @@
       "editor": "editor/lumen/"
     },
     {
-      "nome": "POLLAIO",
-      "versione": "1.2.0",
-      "file": "pollaio-1.2.0.fwsc",
-      "famiglia": "pollaio",
-      "cosa": "LUMEN coi versi dei polli veri: DRUMSTICK (batteria di coccodè), BROODY (versi allungati e FLOCK PARTY, il pollaio che parla da solo, col gallo e la volpe), EGGPEGGIO, CROONSTER, BASSKET. Dalla 1.2: lo schermo del pollaio (l'uovo che si schiude, i nidi, tre stili, le galline che dormono).",
-      "logo": "logo-pollaio.png",
-      "risorse": "pollaio-1.2.0-res.bin",
-      "risorse_cosa": "i versi dei polli",
-      "serie": [
-        "1.0.0",
-        "1.99.99"
-      ],
-      "ordine": 2,
-      "guida": "guide/pollaio.pdf",
-      "simulatore": "simulatori/pollaio/"
-    },
-    {
       "nome": "noctis-bt",
       "versione": "3.9.1",
       "file": "noctis-bt-3.9.1.fwsc",
@@ -141,36 +124,6 @@
       "ordine": 3,
       "guida": "guide/farfy-son.pdf",
       "simulatore": "simulatori/farfyson/"
-    },
-    {
-      "nome": "OTTOCIFRE",
-      "versione": "1.0.1",
-      "file": "ottocifre-1.0.1.fwsc",
-      "famiglia": "ottocifre",
-      "cosa": "L'orchestrina giocattolo da calcolatrice: synth a distorsione di fase (FASE e BASSO), il campionatore a 8 bit con 4 slot tuoi e l'organetto (CAMPIONE), la calcolatrice che suona (CALCOLO) e una batteria lo-fi (RITMO). Con tutto LUMEN: scale, accordi, luci dell'armonia, EVOLVE e CHAOS. Il display da calcolatrice in quattro colori: LCD, DARK, PANEL, VFD.",
-      "logo": "logo-ottocifre.png",
-      "risorse": "ottocifre-1.0.1-res.bin",
-      "risorse_cosa": "i campioni a 8 bit",
-      "serie": [
-        "1.0.0",
-        "99.99.99"
-      ],
-      "ordine": 4,
-      "simulatore": "simulatori/ottocifre/"
-    },
-    {
-      "nome": "ZAVOD",
-      "versione": "0.1.0",
-      "file": "zavod-0.1.0.fwsc",
-      "famiglia": "zavod",
-      "cosa": "La fabbrica dei synth sovietici: DUO, il duofonico col filtro che fischia e lotta col segnale (12 preset, 17 esemplari ognuno un po' diverso, i guasti che non suonano mai in REC); RITMO, la batteria a pad con 6 kit; BASSO, tre generatori grassi; NASTRO e MOLLA, l'eco a nastro e il riverbero a molla. Lo schermo da pannello coi manopoloni neri e i titoli in cirillico. LASTRA e ARCHI arrivano nella prossima versione.",
-      "logo": "logo-zavod.png",
-      "serie": [
-        "0.1.0",
-        "99.99.99"
-      ],
-      "ordine": 5,
-      "simulatore": "simulatori/zavod/"
     },
     {
       "nome": "BABA O'RILEY",
