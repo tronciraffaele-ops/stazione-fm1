@@ -117,14 +117,15 @@
       "versione": "3.9.1",
       "file": "noctis-bt-3.9.1.fwsc",
       "famiglia": "noctis",
-      "cosa": "Il noctis di prima, senza i suoni acidi.",
+      "cosa": "Il noctis di prima, senza i suoni acidi: da qui sono nati LUMEN e gli altri.",
       "logo": "logo-noctis.png",
       "serie": [
         "0.0.0",
         "3.49.99"
       ],
       "ordine": 9,
-      "guida": "guide/noctis-bt.pdf"
+      "guida": "guide/noctis-bt.pdf",
+      "vecchio": true
     },
     {
       "nome": "FARFY-SON",

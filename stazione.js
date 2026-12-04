@@ -341,7 +341,8 @@ async function start() {
     const c = document.createElement("article"); c.className = "fw"; c.dataset.product = f.product;
     c.innerHTML = (f.logo ? `<img class="logo" src="firmware/${esc(f.logo)}" alt="La schermata d'avvio di ${esc(f.nome)}" width="240" height="240">` : "") +
       `<div class="testo"><h3>${esc(f.nome)} <small>${esc(f.versione)}</small></h3><p>${esc(f.cosa)}</p>` +
-      `<p class="meta">${esc(LIST.famiglie[f.famiglia].nome)} · scene ${esc(LIST.famiglie[f.famiglia].ext)} · <span class="tag">in uso</span></p></div>`;
+      `<p class="meta">${esc(LIST.famiglie[f.famiglia].nome)} · scene ${esc(LIST.famiglie[f.famiglia].ext)} · ` +
+      (f.vecchio ? `<span class="tag vecchio">vecchio</span>` : `<span class="tag">in uso</span>`) + `</p></div>`;
     const b = document.createElement("button"); b.textContent = `Carica ${f.nome}`; b.dataset.fw = f.file;
     b.onclick = () => cambia(f);
     c.querySelector(".testo").append(b);
@@ -350,7 +351,8 @@ async function start() {
       g.textContent = `Guida PDF di ${f.nome} ${f.versione}`;
       c.querySelector(".testo").append(g);
     }
-    grid.append(c);
+    if (f.vecchio) { $("vecchi").append(c); $("vecchibox").hidden = false; }   /* (i vecchi firmware in fondo, chiusi) */
+    else grid.append(c);
   }
   $("copia").onclick = backupButton;
   $("dafile").onchange = (e) => { restoreFile(e.target.files && e.target.files[0]); e.target.value = ""; };
