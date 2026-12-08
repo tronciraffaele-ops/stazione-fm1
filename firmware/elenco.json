@@ -65,28 +65,35 @@
       "version": 1,
       "ext": "baba",
       "nota": "BABA O'RILEY ha scene sue: quelle degli altri firmware restano nel telefono e tornano quando rimetti uno di loro."
+    },
+    "lumen2": {
+      "nome": "LUMEN2",
+      "id": "FM-1_66",
+      "magic": "L2BK",
+      "version": 1,
+      "ext": "lumen2",
+      "nota": "LUMEN2 ha scene sue: quelle degli altri firmware restano nel telefono e tornano quando rimetti uno di loro."
     }
   },
   "firmware": [
     {
-      "nome": "FARFY-SON",
-      "versione": "1.5.0",
-      "file": "farfy-son-1.5.0.fwsc",
-      "famiglia": "farfyson",
-      "cosa": "Le tastiere italiane degli anni '60 e '70 in sintesi: organi combo a linguette (Farfisa, Welson, Eko, Elka), string machine, synth italiani, piani elettrici italiani (Davoli C77, Crumar, Farfisa, GEM, Elka), organetti e fisarmoniche, l'unità ritmica con l'accompagnamento a un dito e una drum machine. Con le funzioni di LUMEN: armonia, sequencer a 32 passi, EVOLVE e CHAOS, LFO. Sei stili in tre impaginazioni: PANNELLO, NOTTE, LINGUETTE.",
-      "logo": "logo-farfy-son.png",
+      "nome": "LUMEN2",
+      "versione": "0.2.2",
+      "file": "lumen2-0.2.2.fwsc",
+      "famiglia": "lumen2",
+      "cosa": "Il nostro LUMEN, rifatto da capo con suoni tutti nostri: DRONE, AURA (FM a due operatori), BASS (11 modelli), LEAD e NOCTIS DRUM, con ECO e NUVOLA. Armonia, arpeggiatori, sequencer a 64 passi per strumento, batteria a 32 passi, EVOLVE e CHAOS, LFO, 16 scene. HOME come BABA: K1 volume, K2 timbro, K3 ECO, K4 NUVOLA della parte in uso.",
+      "logo": "logo-lumen2.png",
       "serie": [
-        "1.0.0",
+        "0.1.0",
         "99.99.99"
       ],
-      "ordine": 3,
-      "guida": "guide/farfy-son.pdf",
-      "simulatore": "simulatori/farfyson/"
+      "ordine": 1,
+      "simulatore": "simulatori/lumen2/"
     },
     {
       "nome": "BABA O'RILEY",
-      "versione": "0.7.1",
-      "file": "baba-oriley-0.7.1.fwsc",
+      "versione": "0.8.2",
+      "file": "baba-oriley-0.8.2.fwsc",
       "famiglia": "babaoriley",
       "cosa": "Omaggio a Terry Riley (A Rainbow in Curved Air & In C): Time Lag Accumulator stereo a 4 testine (1,49 s) con FREEZE che tiene il nastro all'infinito senza perdere nulla, intonazione naturale che segue la tonica scelta, 10 organi combo (inglese, italiano, giapponese, a ruote foniche, spinetta), 12 synth analogici mono e polifonici con filtro a scala, Rock Cembalo, liuto, sitar elettrico e lamelle, harmonium e tambura, archi a nastro, Scena 1 LIBERA, i 53 moduli di In C + 10 motivi, SEQ con VISTA Griglia/Mattoni/Spartito, 20 arpeggiatori, 23 scale Raga/Arabe/Persiana, 20 accordi e app telefono.",
       "logo": "logo-baba-oriley.png",
@@ -94,7 +101,7 @@
         "0.1.0",
         "99.99.99"
       ],
-      "ordine": 6,
+      "ordine": 2,
       "guida": "guide/baba-oriley.pdf",
       "simulatore": "simulatori/babaoriley/",
       "editor": "editor/babaoriley/"

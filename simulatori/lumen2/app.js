@@ -1,4 +1,4 @@
 // made by tools/build.py: the emulator's parts (fm1.toml emu) and the app's own part of the page
 import { compose } from "./parts/parts.js";
 const own = {};
-export const { attach, message } = compose({  }, own, { id: "farfy-son", name: "FARFY-SON", backupExt: "farfyson" });
+export const { attach, message } = compose({  }, own, { id: "lumen2", name: "LUMEN2", backupExt: "lumen2" });
