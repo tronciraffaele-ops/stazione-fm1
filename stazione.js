@@ -195,12 +195,16 @@ async function cambia(target) {
     // 1. le scene di quello che c'è
     if (famNow) {
       const vNow = verOf(identity, famNow);
-      if (famNow.key === "babaoriley" && (!vNow || vnum(vNow) < 400)) {
-        log("BABA O'RILEY precedente (< 0.4.0): salto il backup incompatibile e aggiorno");
+      /* (10/12) le versioni con le scene in un formato che la famiglia non legge più (BABA prima della 0.9.1, FARFY-SON
+       * prima della 0.9.4 e le 1.x): niente copia, quelle scene non tornerebbero comunque */
+      const fmt = famNow.formato;
+      const fuori = fmt && (!vNow || vnum(vNow) < vnum(vparse(fmt[0])) || vnum(vNow) > vnum(vparse(fmt[1])));
+      if (fuori) {
+        log(`${famNow.nome} ${vNow ? vNow.join(".") : "di prova"}: scene in un formato vecchio, non le copio e aggiorno`);
       } else {
         try { await backupNow(acc, famNow); }
         catch (e) {
-          if (famNow.key === "babaoriley" && e && e.code === "stopped") log("backup BABA O'RILEY non risposto: procedo comunque con il caricamento");
+          if (famNow.key === "babaoriley2" && e && e.code === "stopped") log("backup BABA O'RILEY non risposto: procedo comunque con il caricamento");
           else throw e;
         }
       }

@@ -1,110 +1,151 @@
 {
-  "famiglie": {
-    "lumen": {
-      "nome": "LUMEN",
-      "id": "FM-1_55",
-      "magic": "FRBK",
-      "version": 1,
-      "ext": "noctis",
-      "scene": "noctis",
-      "nota": "LUMEN dalla 1.0 ha un'identità sua, ma usa le stesse scene di noctis: passando dall'uno all'altro le scene vengono rimesse (SEL sull'FM-1).",
-      "ids": [
-        "FM-1_55",
-        "FM-1_48"
-      ]
-    },
-    "noctis": {
-      "nome": "noctis",
-      "id": "FM-1_48",
-      "magic": "FRBK",
-      "version": 1,
-      "ext": "noctis",
-      "nota": "noctis-bt (e SCINTILLA, il vecchio nome di LUMEN fino alla 3.58).",
-      "nome_scene": "LUMEN e noctis",
-      "ids": [
-        "FM-1_55",
-        "FM-1_48"
-      ]
-    },
-    "pollaio": {
-      "nome": "POLLAIO",
-      "id": "FM-1_61",
-      "magic": "PLBK",
-      "version": 1,
-      "ext": "pollaio",
-      "nota": "POLLAIO ha scene sue: quelle di LUMEN e noctis restano nel telefono e tornano quando rimetti uno dei due."
-    },
-    "farfyson": {
-      "nome": "FARFY-SON",
-      "id": "FM-1_62",
-      "magic": "FSBK",
-      "version": 2,
-      "ext": "farfyson",
-      "nota": "FARFY-SON ha scene sue: quelle di LUMEN, noctis e POLLAIO restano nel telefono e tornano quando rimetti uno di loro."
-    },
-    "ottocifre": {
-      "nome": "OTTOCIFRE",
-      "id": "FM-1_63",
-      "magic": "OTBK",
-      "version": 1,
-      "ext": "ottocifre",
-      "nota": "OTTOCIFRE ha scene sue: quelle degli altri firmware restano nel telefono e tornano quando rimetti uno di loro."
-    },
-    "zavod": {
-      "nome": "ZAVOD",
-      "id": "FM-1_64",
-      "magic": "ZVBK",
-      "version": 1,
-      "ext": "zavod",
-      "nota": "ZAVOD ha scene sue: quelle degli altri firmware restano nel telefono e tornano quando rimetti uno di loro."
-    },
-    "babaoriley": {
-      "nome": "BABA O'RILEY",
-      "id": "FM-1_65",
-      "magic": "BRBK",
-      "version": 1,
-      "ext": "baba",
-      "nota": "BABA O'RILEY ha scene sue: quelle degli altri firmware restano nel telefono e tornano quando rimetti uno di loro."
-    },
-    "lumen2": {
-      "nome": "LUMEN2",
-      "id": "FM-1_66",
-      "magic": "L2BK",
-      "version": 1,
-      "ext": "lumen2",
-      "nota": "LUMEN2 ha scene sue: quelle degli altri firmware restano nel telefono e tornano quando rimetti uno di loro."
-    }
+ "famiglie": {
+  "lumen": {
+   "nome": "LUMEN",
+   "id": "FM-1_55",
+   "magic": "FRBK",
+   "version": 1,
+   "ext": "noctis",
+   "scene": "noctis",
+   "nota": "LUMEN dalla 1.0 ha un'identità sua, ma usa le stesse scene di noctis: passando dall'uno all'altro le scene vengono rimesse (SEL sull'FM-1).",
+   "ids": [
+    "FM-1_55",
+    "FM-1_48"
+   ]
   },
-  "firmware": [
-    {
-      "nome": "LUMEN2",
-      "versione": "0.2.2",
-      "file": "lumen2-0.2.2.fwsc",
-      "famiglia": "lumen2",
-      "cosa": "Il nostro LUMEN, rifatto da capo con suoni tutti nostri: DRONE, AURA (FM a due operatori), BASS (11 modelli), LEAD e NOCTIS DRUM, con ECO e NUVOLA. Armonia, arpeggiatori, sequencer a 64 passi per strumento, batteria a 32 passi, EVOLVE e CHAOS, LFO, 16 scene. HOME come BABA: K1 volume, K2 timbro, K3 ECO, K4 NUVOLA della parte in uso.",
-      "logo": "logo-lumen2.png",
-      "serie": [
-        "0.1.0",
-        "99.99.99"
-      ],
-      "ordine": 1,
-      "simulatore": "simulatori/lumen2/"
-    },
-    {
-      "nome": "BABA O'RILEY",
-      "versione": "0.8.2",
-      "file": "baba-oriley-0.8.2.fwsc",
-      "famiglia": "babaoriley",
-      "cosa": "Omaggio a Terry Riley (A Rainbow in Curved Air & In C): Time Lag Accumulator stereo a 4 testine (1,49 s) con FREEZE che tiene il nastro all'infinito senza perdere nulla, intonazione naturale che segue la tonica scelta, 10 organi combo (inglese, italiano, giapponese, a ruote foniche, spinetta), 12 synth analogici mono e polifonici con filtro a scala, Rock Cembalo, liuto, sitar elettrico e lamelle, harmonium e tambura, archi a nastro, Scena 1 LIBERA, i 53 moduli di In C + 10 motivi, SEQ con VISTA Griglia/Mattoni/Spartito, 20 arpeggiatori, 23 scale Raga/Arabe/Persiana, 20 accordi e app telefono.",
-      "logo": "logo-baba-oriley.png",
-      "serie": [
-        "0.1.0",
-        "99.99.99"
-      ],
-      "ordine": 2,
-      "guida": "guide/baba-oriley.pdf",
-      "simulatore": "simulatori/babaoriley/",
-      "editor": "editor/babaoriley/"
-    }
-  ]
+  "noctis": {
+   "nome": "noctis",
+   "id": "FM-1_48",
+   "magic": "FRBK",
+   "version": 1,
+   "ext": "noctis",
+   "nota": "noctis-bt (e SCINTILLA, il vecchio nome di LUMEN fino alla 3.58).",
+   "nome_scene": "LUMEN e noctis",
+   "ids": [
+    "FM-1_55",
+    "FM-1_48"
+   ]
+  },
+  "pollaio": {
+   "nome": "POLLAIO",
+   "id": "FM-1_61",
+   "magic": "PLBK",
+   "version": 1,
+   "ext": "pollaio",
+   "nota": "POLLAIO ha scene sue: quelle di LUMEN e noctis restano nel telefono e tornano quando rimetti uno dei due."
+  },
+  "farfyson3": {
+   "nome": "FARFY-SON",
+   "id": "FM-1_62",
+   "magic": "FSBK",
+   "version": 3,
+   "ext": "farfyson",
+   "nota": "FARFY-SON ha scene sue. Le scene delle FARFY-SON 1.x non si leggono più: la nuova riparte dalle sue di fabbrica.",
+   "formato": [
+    "0.9.4",
+    "0.99.99"
+   ]
+  },
+  "ottocifre2": {
+   "nome": "OTTOCIFRE",
+   "id": "FM-1_63",
+   "magic": "OTBK",
+   "version": 1,
+   "ext": "ottocifre",
+   "nota": "OTTOCIFRE 2 ha scene sue. Quelle di OTTOCIFRE 1.0 non si rimettono da qui: si importano dal computer (strumenti/importa-ottocifre-1.0.sh).",
+   "formato": [
+    "0.9.0",
+    "0.99.99"
+   ]
+  },
+  "zavod": {
+   "nome": "ZAVOD",
+   "id": "FM-1_64",
+   "magic": "ZVBK",
+   "version": 1,
+   "ext": "zavod",
+   "nota": "ZAVOD ha scene sue: quelle degli altri firmware restano nel telefono e tornano quando rimetti uno di loro."
+  },
+  "babaoriley2": {
+   "nome": "BABA O'RILEY",
+   "id": "FM-1_65",
+   "magic": "BRBK",
+   "version": 2,
+   "ext": "baba",
+   "nota": "BABA O'RILEY ha scene sue. Le scene delle BABA prima della 0.9.1 non si leggono più: la nuova riparte dalle sue di fabbrica.",
+   "formato": [
+    "0.9.1",
+    "0.99.99"
+   ]
+  },
+  "lumen2": {
+   "nome": "LUMEN2",
+   "id": "FM-1_66",
+   "magic": "L2BK",
+   "version": 1,
+   "ext": "lumen2",
+   "nota": "LUMEN2 ha scene sue: quelle degli altri firmware restano nel telefono e tornano quando rimetti uno di loro."
+  }
+ },
+ "firmware": [
+  {
+   "nome": "LUMEN2",
+   "versione": "0.2.4",
+   "file": "lumen2-0.2.4.fwsc",
+   "famiglia": "lumen2",
+   "cosa": "Il nostro LUMEN, rifatto da capo con suoni tutti nostri: DRONE, AURA (FM a due operatori), BASS (11 modelli), LEAD e NOCTIS DRUM, con ECO e NUVOLA. Armonia, arpeggiatori, sequencer a 64 passi per strumento, batteria a 32 passi, EVOLVE e CHAOS, LFO, 16 scene. HOME come BABA: K1 volume, K2 timbro, K3 ECO, K4 NUVOLA della parte in uso.",
+   "logo": "logo-lumen2.png",
+   "serie": [
+    "0.1.0",
+    "99.99.99"
+   ],
+   "ordine": 1,
+   "simulatore": "simulatori/lumen2/"
+  },
+  {
+   "nome": "BABA O'RILEY",
+   "versione": "0.9.11",
+   "file": "baba-oriley-0.9.11.fwsc",
+   "famiglia": "babaoriley2",
+   "cosa": "Omaggio a Terry Riley (A Rainbow in Curved Air e In C), rifatto sullo scheletro comune NOCTIS: 10 organi combo con la pagina delle linguette, string machine, synth analogici mono, poly e parafonici, clavicembalo elettrico, sitar e lamelle, harmonium e tambura, 4 kit di percussioni con 108 ritmi. TIME LAG a nastro (1,5, 3 o 6 secondi) con FREEZE e SFASA, molla, temperamenti, i 53 moduli di In C anche suonati insieme (GUIDATA, ESECUTORI), 20 arpeggiatori e nastri, sequencer a 32 passi.",
+   "logo": "logo-baba-oriley.png",
+   "serie": [
+    "0.9.1",
+    "0.99.99"
+   ],
+   "ordine": 2,
+   "guida": "guide/baba-oriley.pdf",
+   "simulatore": "simulatori/babaoriley/"
+  },
+  {
+   "nome": "FARFY-SON",
+   "versione": "0.9.11",
+   "file": "farfy-son-0.9.11.fwsc",
+   "famiglia": "farfyson3",
+   "cosa": "Le tastiere italiane degli anni '60 e '70 in sintesi, rifatte sullo scheletro comune NOCTIS: 12 organi combo a divisori con le linguette, string machine, synth italiani mono, poly e parafonici, piani elettrici (Davoli a lamelle), organetti e fisarmonica, l'unità ritmica da balera con 16 ritmi e l'accompagnamento a un dito, una drum machine a 6 kit, eco a tamburo e molla. Le cinque famiglie allo stesso volume, sei stili, 16 scene.",
+   "logo": "logo-farfy-son.png",
+   "serie": [
+    "0.9.4",
+    "0.99.99"
+   ],
+   "ordine": 3,
+   "guida": "guide/farfy-son.pdf",
+   "simulatore": "simulatori/farfyson/"
+  },
+  {
+   "nome": "OTTOCIFRE 2",
+   "versione": "0.9.13",
+   "file": "ottocifre-0.9.13.fwsc",
+   "famiglia": "ottocifre2",
+   "cosa": "L'orchestrina giocattolo lo-fi rifatta da noi sullo scheletro comune NOCTIS: la calcolatrice che suona (17 preset), la distorsione di fase coi DCW a 8 tappe, un campionatore a 8 bit con 4 posti salvati, la batteria giocattolo con 15 kit, eco a 8 bit e altoparlantino, EPOCA col suono del chip vero. Editor dei campioni dal computer.",
+   "logo": "logo-ottocifre.png",
+   "serie": [
+    "0.9.0",
+    "0.99.99"
+   ],
+   "ordine": 4,
+   "guida": "guide/ottocifre.pdf",
+   "simulatore": "simulatori/ottocifre/"
+  }
+ ]
 }
