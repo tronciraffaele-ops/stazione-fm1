@@ -90,8 +90,8 @@
  "firmware": [
   {
    "nome": "LUMEN2",
-   "versione": "0.2.4",
-   "file": "lumen2-0.2.4.fwsc",
+   "versione": "0.2.5",
+   "file": "lumen2-0.2.5.fwsc",
    "famiglia": "lumen2",
    "cosa": "Il nostro LUMEN, rifatto da capo con suoni tutti nostri: DRONE, AURA (FM a due operatori), BASS (11 modelli), LEAD e NOCTIS DRUM, con ECO e NUVOLA. Armonia, arpeggiatori, sequencer a 64 passi per strumento, batteria a 32 passi, EVOLVE e CHAOS, LFO, 16 scene. HOME come BABA: K1 volume, K2 timbro, K3 ECO, K4 NUVOLA della parte in uso.",
    "logo": "logo-lumen2.png",
@@ -100,6 +100,7 @@
     "99.99.99"
    ],
    "ordine": 1,
+   "guida": "guide/lumen2.pdf",
    "simulatore": "simulatori/lumen2/"
   },
   {
