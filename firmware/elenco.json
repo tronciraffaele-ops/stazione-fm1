@@ -104,10 +104,10 @@
   },
   {
    "nome": "BABA O'RILEY",
-   "versione": "0.9.11",
-   "file": "baba-oriley-0.9.11.fwsc",
+   "versione": "0.9.12",
+   "file": "baba-oriley-0.9.12.fwsc",
    "famiglia": "babaoriley2",
-   "cosa": "Omaggio a Terry Riley (A Rainbow in Curved Air e In C), rifatto sullo scheletro comune NOCTIS: 10 organi combo con la pagina delle linguette, string machine, synth analogici mono, poly e parafonici, clavicembalo elettrico, sitar e lamelle, harmonium e tambura, 4 kit di percussioni con 108 ritmi. TIME LAG a nastro (1,5, 3 o 6 secondi) con FREEZE e SFASA, molla, temperamenti, i 53 moduli di In C anche suonati insieme (GUIDATA, ESECUTORI), 20 arpeggiatori e nastri, sequencer a 32 passi.",
+   "cosa": "Omaggio a Terry Riley (A Rainbow in Curved Air e In C), rifatto sullo scheletro comune NOCTIS: 10 organi combo con la pagina delle linguette, string machine, synth analogici mono, poly e parafonici, clavicembalo elettrico, sitar e lamelle, harmonium e tambura, 4 kit di percussioni con 108 ritmi. TIME LAG a nastro (1,5, 3 o 6 secondi) con FREEZE e SFASA, molla, temperamenti, i 53 moduli di In C anche suonati insieme (GUIDATA, ESECUTORI), 20 arpeggiatori e nastri, sequencer a 32 passi. Le parti allo stesso volume, uscita pulita.",
    "logo": "logo-baba-oriley.png",
    "serie": [
     "0.9.1",
