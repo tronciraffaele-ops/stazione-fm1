@@ -90,10 +90,10 @@
  "firmware": [
   {
    "nome": "LUMEN2",
-   "versione": "0.2.5",
-   "file": "lumen2-0.2.5.fwsc",
+   "versione": "0.2.6",
+   "file": "lumen2-0.2.6.fwsc",
    "famiglia": "lumen2",
-   "cosa": "Il nostro LUMEN, rifatto da capo con suoni tutti nostri: DRONE, AURA (FM a due operatori), BASS (11 modelli), LEAD e NOCTIS DRUM, con ECO e NUVOLA. Armonia, arpeggiatori, sequencer a 64 passi per strumento, batteria a 32 passi, EVOLVE e CHAOS, LFO, 16 scene. HOME come BABA: K1 volume, K2 timbro, K3 ECO, K4 NUVOLA della parte in uso.",
+   "cosa": "Il nostro LUMEN, rifatto da capo con suoni tutti nostri: DRONE, AURA (FM a due operatori), BASS (11 modelli), LEAD e NOCTIS DRUM, con ECO e NUVOLA. Armonia, arpeggiatori, sequencer a 64 passi per strumento, batteria a 32 passi, EVOLVE e CHAOS, LFO, 16 scene. HOME come BABA: K1 volume, K2 timbro, K3 ECO, K4 NUVOLA della parte in uso. SYNC: manda o segue il clock MIDI (USB, Bluetooth; in ingresso anche dal jack), per suonare a tempo con un altro strumento.",
    "logo": "logo-lumen2.png",
    "serie": [
     "0.1.0",
@@ -105,10 +105,10 @@
   },
   {
    "nome": "BABA O'RILEY",
-   "versione": "0.9.12",
-   "file": "baba-oriley-0.9.12.fwsc",
+   "versione": "0.9.13",
+   "file": "baba-oriley-0.9.13.fwsc",
    "famiglia": "babaoriley2",
-   "cosa": "Omaggio a Terry Riley (A Rainbow in Curved Air e In C), rifatto sullo scheletro comune NOCTIS: 10 organi combo con la pagina delle linguette, string machine, synth analogici mono, poly e parafonici, clavicembalo elettrico, sitar e lamelle, harmonium e tambura, 4 kit di percussioni con 108 ritmi. TIME LAG a nastro (1,5, 3 o 6 secondi) con FREEZE e SFASA, molla, temperamenti, i 53 moduli di In C anche suonati insieme (GUIDATA, ESECUTORI), 20 arpeggiatori e nastri, sequencer a 32 passi. Le parti allo stesso volume, uscita pulita.",
+   "cosa": "Omaggio a Terry Riley (A Rainbow in Curved Air e In C), rifatto sullo scheletro comune NOCTIS: 10 organi combo con la pagina delle linguette, string machine, synth analogici mono, poly e parafonici, clavicembalo elettrico, sitar e lamelle, harmonium e tambura, 4 kit di percussioni con 108 ritmi. TIME LAG a nastro (1,5, 3 o 6 secondi) con FREEZE e SFASA, molla, temperamenti, i 53 moduli di In C anche suonati insieme (GUIDATA, ESECUTORI), 20 arpeggiatori e nastri, sequencer a 32 passi. Le parti allo stesso volume, uscita pulita. SYNC: manda o segue il clock MIDI (USB, Bluetooth; in ingresso anche dal jack), per suonare a tempo con un altro strumento.",
    "logo": "logo-baba-oriley.png",
    "serie": [
     "0.9.1",
