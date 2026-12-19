@@ -91,9 +91,27 @@ input[type=range]::-moz-range-thumb { width: 22px; height: 34px; background: var
   .arm .toni { grid-template-columns: repeat(12, 1fr); max-width: 760px; }
 }
 @media (min-width: 1100px) { #pagine { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); } .cella { min-height: 120px; } .cella .v { font-size: 27px; } }
+/* (19/12) in largo la testata sta su due righe: sopra strumenti, parti e preset in fila; sotto TUTTE le sezioni,
+   divise in parti uguali sulla larghezza (niente scorrimento: si stringono e si allargano con lo schermo) */
+#sezioni { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; overflow: visible; }
+#sezioni .chip { padding: 8px 2px; text-align: center; white-space: nowrap; overflow: hidden; }
+.barra label { white-space: nowrap; }
+@media (min-width: 680px), (orientation: landscape) and (max-height: 520px) {
+  header { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+  #sopra { display: contents; } #sopra[hidden] { display: none; }
+  header .chips { padding: 0; overflow: visible; }
+  header .barra { padding: 0; flex: 1 1 300px; min-width: 0; gap: 4px 10px; }
+  header #sezioni { flex: 0 0 100%; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; }
+  header #sezioni .chip { padding: 7px 2px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: clip; font-size: clamp(11px, 1.45vw, 16px); }
+}
 /* telefono coricato: poco spazio in altezza, quindi la testata non resta fissa e i riquadri sono più bassi */
 @media (orientation: landscape) and (max-height: 520px) {
-  header { position: static; padding-left: calc(10px + env(safe-area-inset-left)); padding-right: calc(10px + env(safe-area-inset-right)); }
+  header { padding: calc(4px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) 4px calc(10px + env(safe-area-inset-left)); gap: 4px 8px; border-bottom-width: 1px; }
+  header button, header select { padding: 4px 8px; font-size: 12px; }
+  header .chip.disp small { display: inline; margin-left: 5px; }
+  header .barra label { font-size: 11px; }
+  header #sezioni .chip { padding: 5px 2px; }
+  select { max-width: 170px; }
   main { padding-left: calc(10px + env(safe-area-inset-left)); padding-right: calc(10px + env(safe-area-inset-right)); }
   #pagine { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 8px; }
   .cella { min-height: 78px; } .cella .v { font-size: 20px; } .cella .v.lungo { font-size: 15px; }
