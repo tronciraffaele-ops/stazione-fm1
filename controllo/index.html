@@ -243,6 +243,34 @@ body[data-aspetto=lcd] input[type=range]::-moz-range-thumb { background: var(--f
 @media (orientation: landscape) and (max-height: 350px) {
   body[data-aspetto] .schermo { --cel: 62px; } body[data-aspetto] .cella { height: 62px; } body[data-aspetto] .cella .v { font-size: 19px; }
 }
+/* (20/12) telefono in VERTICALE: la testata a righe ordinate, tutte larghe quanto lo schermo.
+   1 gli FM-1   2 le parti (una riga, larghe uguali)   3 preset + Armonie + i due interruttori   4 le sezioni 5x2 */
+@media (max-width: 679px) and (orientation: portrait) {
+  header { padding: calc(6px + env(safe-area-inset-top)) 8px 8px; display: flex; flex-direction: column; gap: 6px; }
+  header .chips { padding: 0; gap: 5px; }
+  #sopra { display: flex; flex-direction: column; gap: 6px; } #sopra[hidden] { display: none; }
+  header #dispositivi { overflow: visible; }
+  header #dispositivi .chip.disp { flex: 1 1 0; min-width: 0; padding: 5px 8px; font-size: 13px; }
+  header #dispositivi .chip.disp small { font-size: 9px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  header #dispositivi .chip[aria-label] { flex: none; padding: 5px 10px; }
+  header #dispositivi .chip.pieno_b { margin-left: 0; }
+  header #parti { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); overflow: visible; }
+  header #parti .chip { min-width: 0; padding: 8px 2px; font-size: 12px; letter-spacing: 0; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  header .barra { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; gap: 5px; padding: 0; align-items: stretch; }
+  header .barra select { max-width: none; width: 100%; min-width: 0; grid-column: 1; grid-row: 1; }
+  header .barra #arm_b { grid-row: 1; grid-column: 2; padding: 6px 9px; font-size: 12px; }
+  header .barra label { grid-row: 1; justify-content: center; gap: 0; padding: 0 9px; border: 2px solid var(--line); border-radius: 4px; background: var(--tile); color: var(--dim); font-size: 11px; font-weight: 700; }
+  header .barra label[hidden] { display: none; }
+  header .barra label input { position: absolute; opacity: 0; pointer-events: none; }
+  header .barra label span { display: none; }
+  header .barra label::after { content: attr(data-b); }
+  header .barra label:has(input:checked) { background: var(--amb); color: var(--su-amb); border-color: var(--amb); }
+  header #sezioni { gap: 5px; }
+  header #sezioni .chip { padding: 8px 2px; font-size: 13px; text-align: center; min-width: 0; }
+  body[data-aspetto=lcd] header .barra label { border-width: 1px; border-radius: 0; font-weight: 400; }
+  body[data-aspetto=lcd] header .barra label:has(input:checked) { background: var(--fg); color: var(--scr); border-color: var(--fg); }
+  body[data-aspetto=poster] header .barra label { border-radius: 999px; }
+}
 </style>
 </head>
 <body>
@@ -274,7 +302,7 @@ body[data-aspetto=lcd] input[type=range]::-moz-range-thumb { background: var(--f
       </label>
     </div>
     <div id="diario"></div>
-    <p style="margin:10px 0 0;font-size:12px;opacity:.6">Pagina del 20/12, n. 7</p>
+    <p style="margin:10px 0 0;font-size:12px;opacity:.6">Pagina del 20/12, n. 8</p>
   </div>
   <div class="arm" id="armonie" hidden></div>
   <div id="pagine"></div>
