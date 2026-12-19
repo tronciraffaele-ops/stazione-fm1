@@ -229,10 +229,10 @@
   },
   {
    "nome": "OTTOCIFRE 2 (in prova)",
-   "versione": "0.9.17",
-   "file": "ottocifre-0.9.17.fwsc",
+   "versione": "0.9.18",
+   "file": "ottocifre-0.9.18.fwsc",
    "famiglia": "ottocifre2",
-   "cosa": "L'orchestrina giocattolo lo-fi rifatta da noi sullo scheletro comune NOCTIS: la calcolatrice che suona (17 preset), la distorsione di fase coi DCW a 8 tappe, un campionatore a 8 bit con 4 posti salvati, la batteria giocattolo con 15 kit, eco a 8 bit e altoparlantino, EPOCA col suono del chip vero. Editor dei campioni dal computer. IN PROVA (non ancora provata su un FM-1 vero): con GIRO, EVOLVE nuovo, LEGATI, NOTE BT, controllo dal telefono, tastiera SMK-25 e Cardputer. Se qualcosa non va, rimetti la versione stabile qui accanto.",
+   "cosa": "L'orchestrina giocattolo lo-fi rifatta da noi sullo scheletro comune NOCTIS: la calcolatrice che suona (17 preset), la distorsione di fase coi DCW a 8 tappe, un campionatore a 8 bit con 4 posti salvati, la batteria giocattolo con 15 kit, eco a 8 bit e altoparlantino, EPOCA col suono del chip vero. Editor dei campioni dal computer. IN PROVA (non ancora provata su un FM-1 vero): con GIRO, EVOLVE nuovo, LEGATI, NOTE BT, controllo dal telefono, tastiera SMK-25 e Cardputer. In più i campioni negli slot dal telefono (pagina di controllo, parte CAMPIONE), col cavo o col Bluetooth. Se qualcosa non va, rimetti la versione stabile qui accanto.",
    "logo": "logo-ottocifre.png",
    "serie": [
     "0.9.0",
