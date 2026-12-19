@@ -276,7 +276,13 @@ function togli(D, perche) {
   if (perche) diario(perche);
   disegnaTutto();
 }
-function diario(t) { $("diario").textContent = t; }
+function diario(t) {                                 /* (20/12) anche in un avviso in basso: il riquadro dei collegamenti è nascosto quando un FM-1 è già collegato, e gli errori non si vedevano */
+  $("diario").textContent = t;
+  let g = $("diario_giu");
+  if (!g) { g = el("div", "", ""); g.id = "diario_giu"; g.style.cssText = "position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:50;padding:12px 14px;border-radius:6px;background:#111;color:#fff;border:2px solid #f5a623;font:14px/1.35 system-ui,sans-serif;text-transform:none;letter-spacing:0"; g.onclick = () => { g.hidden = true; }; document.body.append(g); }
+  g.textContent = t; g.hidden = !t || !$("entra").hidden;
+  clearTimeout(g.t); if (t) g.t = setTimeout(() => { g.hidden = true; }, 9000);
+}
 setInterval(() => disp.forEach(D => cc(D, 113, D.mappa ? 0 : 1)), 5000);
 setInterval(() => disp.forEach(D => {
   if (!D.mappa || D.prove >= 4 || performance.now() - D.chiesto < 6000) return;
@@ -350,7 +356,7 @@ function disegnaTutto() {
     b.onclick = () => { if (att !== i) { att = i; disegnaTutto(); } else if (!centralina && confirm("Stacco " + D.nome + "?")) { D.chiudi(); togli(D, ""); } };
     return b;
   }));
-  if (disp.length && !centralina) { const p = el("button", "chip", "+ FM-1"); p.setAttribute("aria-label", "Aggiungi un FM-1"); p.onclick = () => { if (navigator.bluetooth) viaBluetooth(false); else { $("entra").hidden = !$("entra").hidden; if (!$("entra").hidden) $("entra").scrollIntoView({block: "center"}); } };   /* (20/12) apre subito l'elenco Bluetooth: il riquadro si richiudeva al primo dato in arrivo */ box.append(p); }
+  if (disp.length && !centralina) { const p = el("button", "chip", "+ FM-1"); p.setAttribute("aria-label", "Aggiungi un FM-1"); p.onclick = () => { if (navigator.bluetooth) { diario("Cerco gli FM-1… scegli il secondo nell'elenco."); viaBluetooth(false); } else { diario("Questo browser non ha il Bluetooth per le pagine: usa Chrome."); $("entra").hidden = !$("entra").hidden; if (!$("entra").hidden) $("entra").scrollIntoView({block: "center"}); } };   /* (20/12) apre subito l'elenco Bluetooth: il riquadro si richiudeva al primo dato in arrivo */ box.append(p); }
   box.append(tastoPieno());
   const D = cur(), pronto = !!(D && D.mappa);
   $("sopra").hidden = !pronto;
