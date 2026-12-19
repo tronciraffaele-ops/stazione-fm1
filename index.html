@@ -55,6 +55,10 @@ details.vecchi { margin-top: 18px; } details.vecchi summary { cursor: pointer; f
 .fw.attuale .tag { display: inline; }
 button { font: 600 16px var(--display); border: 0; border-radius: 8px; padding: 12px 16px; background: var(--accent); color: var(--on-accent); cursor: pointer; }
 button:disabled { opacity: 0.45; cursor: default; }
+.bottonone { display: block; background: var(--accent); color: var(--on-accent); border-radius: 12px; padding: 18px 18px; text-decoration: none; }
+.bottonone b { display: block; font: 800 22px/1.2 var(--display); }
+.bottonone span { display: block; margin-top: 6px; font-size: 14px; line-height: 1.4; opacity: 0.92; }
+.bottonone:focus-visible { outline: 3px solid var(--fg); outline-offset: 2px; }
 button:focus-visible { outline: 3px solid var(--fg); outline-offset: 2px; }
 button.piccolo, #leggi { background: transparent; color: var(--fg); border: 1px solid var(--line); padding: 8px 12px; font-size: 14px; }
 #scene { display: flex; flex-direction: column; gap: 8px; }
@@ -83,7 +87,6 @@ footer { font-size: 13px; color: var(--dim); }
     <h1>Stazione FM-1</h1>
     <p class="lede">Collega l'FM-1 al telefono con un cavo USB-C per dati e scegli il firmware. La pagina copia le scene di quello che c'è, carica il nuovo e rimette le sue scene.</p>
     <p class="lede"><a href="noctis/">App NOCTIS</a>: tutti i synth con guide e <a href="simulatori/">simulatori</a> da provare prima di caricarli.</p>
-    <p class="lede"><a href="controllo/">Controllo dal telefono</a>: tutte le pagine e i parametri dell'FM-1 sullo schermo del telefono, via Bluetooth o cavo, anche con due FM-1 insieme. Serve LUMEN2 0.2.10 o LUMEN DRONE 0.9.2.</p>
   </header>
 
   <section class="schermo" aria-live="polite">
@@ -92,6 +95,10 @@ footer { font-size: 13px; color: var(--dim); }
     <p id="stato">Collega l'FM-1 e premi un firmware.</p>
     <p id="dettaglio"></p>
     <progress id="barra" max="100" hidden></progress>
+  </section>
+
+  <section>
+    <a class="bottonone" href="controllo/"><b>Controlla l'FM-1 dal telefono</b><span>Tutte le pagine e le manopole sullo schermo, via Bluetooth o cavo, anche con due FM-1. Serve LUMEN2 0.2.10 o LUMEN DRONE 0.9.2.</span></a>
   </section>
 
   <section>
