@@ -128,9 +128,9 @@ input[type=range]::-moz-range-thumb { width: 22px; height: 34px; background: var
   header #parti .chip { flex: 1 1 28%; min-width: 0; text-align: center; padding: 5px 2px; font-size: 11px; white-space: nowrap; overflow: hidden; }
   body[data-aspetto=poster] { font-size: 14px; }
   header .chip.disp small { display: none; }
-  header .barra { flex: none; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px; }
+  header .barra { flex: none; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 4px; }
   header .barra label { grid-column: 1 / -1; }
-  header .barra #arm_b { grid-row: 1; grid-column: 2; }
+  header .barra #arm_b { grid-row: 1; grid-column: 2; } header .barra #moto_b { grid-row: 1; grid-column: 3; }
   header .barra label { font-size: 10px; }
   header select { max-width: none; width: 100%; }
   header #sezioni { flex: 1 0 auto; grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: 1fr 1fr; grid-auto-rows: minmax(28px, 1fr); gap: 4px; min-height: 156px; }
@@ -157,7 +157,7 @@ input[type=range]::-moz-range-thumb { width: 22px; height: 34px; background: var
   header .barra label { grid-column: auto; font-size: 10px; gap: 3px; }
   header .barra label span { display: none; }
   header .barra label::after { content: attr(data-b); }
-  header .barra #arm_b { grid-row: 1; }
+  header .barra #arm_b, header .barra #moto_b { grid-row: 1; }
   header #sezioni { grid-auto-rows: minmax(22px, 1fr); min-height: 126px; gap: 3px; }
   header #sezioni .chip { font-size: 12px; }
   .cella { height: 62px; } .schermo { --cel: 62px; } .cella .v { font-size: 19px; }
@@ -257,9 +257,9 @@ body[data-aspetto=lcd] input[type=range]::-moz-range-thumb { background: var(--f
   header #parti { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); overflow: visible; }
   header #parti .chip { min-width: 0; padding: 8px 2px; font-size: 12px; letter-spacing: 0; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   header #parti:has(.chip:nth-child(7)) { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); }   /* (20/12) sette parti (FARFY): due righe, i nomi interi */
-  header .barra { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; gap: 5px; padding: 0; align-items: stretch; }
+  header .barra { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto auto; gap: 4px; padding: 0; align-items: stretch; }
   header .barra select { max-width: none; width: 100%; min-width: 0; grid-column: 1; grid-row: 1; }
-  header .barra #arm_b { grid-row: 1; grid-column: 2; padding: 6px 9px; font-size: 12px; }
+  header .barra #arm_b { grid-row: 1; grid-column: 2; padding: 6px 7px; font-size: 12px; } header .barra #moto_b { grid-row: 1; grid-column: 3; padding: 6px 7px; font-size: 12px; }
   header .barra label { grid-row: 1; justify-content: center; gap: 0; padding: 0 9px; border: 2px solid var(--line); border-radius: 4px; background: var(--tile); color: var(--dim); font-size: 11px; font-weight: 700; }
   header .barra label[hidden] { display: none; }
   header .barra label input { position: absolute; opacity: 0; pointer-events: none; }
@@ -339,6 +339,28 @@ body[data-aspetto=lcd] input[type=range]::-moz-range-thumb { background: var(--f
 @media (orientation: landscape) and (max-height: 520px) {
   .pgr button { height: 22px; } .pseq button { height: 36px; } .ped { grid-template-columns: repeat(8, minmax(0, 1fr)); margin-top: 5px; } .ped button { padding: 7px 2px; } .proll { height: 130px; } .pstaff svg { height: 150px; width: 100%; } .ptab { margin-bottom: 4px; } .ptab button { padding: 4px 2px; }
 }
+#moto_b.va { box-shadow: inset 0 -4px 0 var(--k3); }
+.moto .ptab { margin-bottom: 8px; }
+.moto .mriga { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 0 8px; font-size: 12px; color: var(--dim); }
+.moto .mriga select { flex: 1 1 120px; min-width: 0; max-width: none; } .moto .mriga button { flex: 1 1 150px; }
+.moto .mscene { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
+.moto .mscena { display: flex; gap: 4px; } .moto .mscena .voce { flex: 1; margin: 0; min-width: 0; } .moto .voce.va { border-left-color: var(--amb); }
+.moto .mx { flex: none; width: 40px; padding: 0; font-size: 18px; color: var(--dim); }
+.moto .mnota { margin: 8px 0 0; font: 12px/1.4 system-ui, sans-serif; letter-spacing: 0; text-transform: none; color: var(--dim); }
+.moto .cbar { height: 6px; background: var(--tile); border-radius: 3px; overflow: hidden; margin: 8px 0 6px; } .moto .cbar div { height: 100%; width: 0; background: var(--k3); }
+.moto .monda { border: 2px solid var(--line); border-radius: 4px; padding: 6px; margin: 0 0 6px; background: var(--tile); opacity: .6; } .moto .monda.su { opacity: 1; }
+.moto .mt { display: flex; gap: 6px; align-items: center; } .moto .mt b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .moto .mt button { padding: 5px 9px; font-size: 12px; height: 34px; }
+.moto .mq { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; margin: 6px 0; } .moto .mq select { max-width: none; width: 100%; min-width: 0; padding: 6px 3px; font-size: 12px; }
+.moto .mbar { position: relative; height: 8px; background: var(--bg); border-radius: 2px; overflow: hidden; } .moto .mbar u { display: block; height: 100%; width: 0; background: var(--k2); } .moto .mbar i { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--fg); z-index: 1; }
+.moto .mpad { position: relative; height: min(62vw, 46vh); min-height: 150px; border: 2px solid var(--line); border-radius: 6px; background: linear-gradient(var(--line), var(--line)) 50% 0 / 1px 100% no-repeat, linear-gradient(var(--line), var(--line)) 0 50% / 100% 1px no-repeat, var(--tile); touch-action: none; user-select: none; -webkit-user-select: none; overflow: hidden; }
+.moto .mpad i { position: absolute; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%; border: 3px solid var(--k1); pointer-events: none; } .moto .mpad i.d2 { border-color: var(--k3); } .moto .mpad i.giu { background: var(--k1); } .moto .mpad i.d2.giu { background: var(--k3); }
+.moto .mdita { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin: 8px 0; }
+.moto .mdita label { display: flex; flex-direction: column; gap: 2px; font-size: 11px; color: var(--dim); min-width: 0; border-left: 4px solid var(--line); padding-left: 5px; } .moto .mdita label.d1 { border-left-color: var(--k1); } .moto .mdita label.d2 { border-left-color: var(--k3); }
+.moto .mdita select { max-width: none; width: 100%; min-width: 0; padding: 6px 4px; font-size: 12px; }
+@media (orientation: landscape) and (max-height: 520px) {
+  .moto .mcorpo:has(.mpad) { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 0 8px; align-items: start; } .moto .mpad { grid-row: 1 / 5; height: 62vh; } .moto .mdita { margin-top: 0; }
+  .moto .mcorpo:has(.monda) { display: grid; grid-template-columns: 1fr 1fr; gap: 0 6px; } .moto .mcorpo:has(.monda) > .mriga, .moto .mcorpo:has(.monda) > .mnota { grid-column: 1 / -1; } .moto .mcorpo:has(.monda) > button { align-self: start; }
+}
 </style>
 </head>
 <body>
@@ -351,6 +373,7 @@ body[data-aspetto=lcd] input[type=range]::-moz-range-thumb { background: var(--f
       <label data-b="Segui"><input type="checkbox" id="segui" checked> <span>Segui l'FM-1</span></label>
       <label id="legati_l" data-b="Legati" hidden><input type="checkbox" id="legati" checked> <span>Scala, giro e tempo uguali</span></label>
       <button id="arm_b">Armonie</button>
+      <button id="moto_b">Muovi</button>
     </div>
     <div class="chips" id="sezioni"></div>
   </div>
@@ -370,9 +393,10 @@ body[data-aspetto=lcd] input[type=range]::-moz-range-thumb { background: var(--f
       </label>
     </div>
     <div id="diario"></div>
-    <p style="margin:10px 0 0;font-size:12px;opacity:.6">Pagina del 20/12, n. 14</p>
+    <p style="margin:10px 0 0;font-size:12px;opacity:.6">Pagina del 20/12, n. 15</p>
   </div>
   <div class="arm" id="armonie" hidden></div>
+  <div class="arm moto" id="moto" hidden></div>
   <div id="pagine"></div>
 </main>
 <script>
@@ -770,7 +794,7 @@ function arriva(D, st, d1, d2) {
       const ind = D.a << 7 | D.b, x = D.c << 7 | d2, t = performance.now() - (D.tocco[ind] || -1e9);
       clearTimeout(D.dopo[ind]);
       if (t < 400) { D.dopo[ind] = setTimeout(() => { if (disp.includes(D)) { D.valori[ind] = x; if (D === cur()) aggiorna(ind); } }, 400 - t); break; }   // lo sto toccando: dopo
-      { const prima = D.valori[ind]; D.valori[ind] = x; if (mio) aggiorna(ind); arrivato(D, ind, prima, x); }
+      { const prima = D.valori[ind]; D.valori[ind] = x; motoMano(D, ind, x); if (mio) aggiorna(ind); arrivato(D, ind, prima, x); }
     } break;
   }
 }
@@ -883,7 +907,7 @@ function mano(s, g) {
   s.querySelectorAll(".cella").forEach((c, i) => c.classList.toggle("su", i === k));
   if (k < 0) return;
   const par = pg.p[k], ind = D.sez << 6 | g << 2 | k, n = par.max - par.min, tab = D.mappa.tab[par.v];
-  const metti = x => { x = Math.max(0, Math.min(n, x)); if (D.valori[ind] === x) return; D.valori[ind] = x; aggiorna(ind); spedisci(D, ind, x); uguali(D, ind, par, x); };   // (spedisci segna il tocco)
+  const metti = x => { x = Math.max(0, Math.min(n, x)); if (D.valori[ind] === x) return; D.valori[ind] = x; aggiorna(ind); spedisci(D, ind, x); uguali(D, ind, par, x); motoMano(D, ind, x); };   // (spedisci segna il tocco)
   if (n <= 7 && tab.every(t => t.length <= 14)) {
     const sc = el("div", "scelte"); sc.dataset.ind = ind;
     tab.forEach((nome, x) => { const b = el("button", "", nome); b.dataset.x = x; b.onclick = () => metti(x); sc.append(b); });
@@ -995,6 +1019,269 @@ function armDisegna() {
   box.children[3].style.height = "8px";
 }
 $("arm_b").onclick = () => { $("armonie").hidden = !$("armonie").hidden; $("arm_b").classList.toggle("pieno", !$("armonie").hidden); armDisegna(); window.scrollTo(0, 0); };
+
+/* ------------------------------------------------------------------ MUOVI: scene, onde, dita (20/12) ---
+   Il telefono muove i parametri al posto delle manopole: passaggi lenti fra scene, onde lentissime, una superficie
+   per le dita e l'inclinazione. Tutto passa da un motore solo (motoGiro): ogni 50 ms calcola dove deve stare ogni
+   parametro mosso e manda i pochi più lontani (il Bluetooth porta poche decine di cambi al secondo).
+   Vale per ogni firmware: i parametri si leggono dalla mappa. Sull'FM-1 arrivano come una manopola girata. */
+const MOTO = {tab: 0, dur: 30, vivoT: 0, sveglio: null};
+const MT_DUR = [[0, "Subito"], [5, "5 s"], [15, "15 s"], [30, "30 s"], [60, "1 min"], [120, "2 min"], [300, "5 min"], [600, "10 min"]];
+const MT_PER = [[5, "5 s"], [10, "10 s"], [20, "20 s"], [40, "40 s"], [60, "1 min"], [120, "2 min"], [300, "5 min"], [600, "10 min"]];
+const MT_PROF = [10, 25, 50, 75, 100];
+const MT_FORME = ["Onda", "Deriva", "Scalini"];
+const MT_SEZ_NO = ["GLO", "SEL", "SAVE", "SEQ", "ARP"];
+const mtLeggi = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch (e) { return d; } };
+const mtScrivi = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+function motoStato(D) {
+  if (!D.moto || D.moto.fw !== D.fw) D.moto = {fw: D.fw, centro: {}, forza: new Set(), morf: null, pausa: 0, parte: D.parte, preset: D.preset,
+    onde: mtLeggi("fm1-onde:" + D.fw, []), scene: mtLeggi("fm1-scene:" + D.fw, []), dita: mtLeggi("fm1-dita:" + D.fw, {})};
+  return D.moto;
+}
+function mtLiscio(D, p) { const n = p.max - p.min, t = D.mappa.tab[p.v] || []; return n >= 20 && /^[-+]?[\d.]/.test(t[0] ?? "0") && /^[-+]?[\d.]/.test(t[n] ?? "0"); }
+/* i parametri della parte che si guarda. lisci: solo quelli che scorrono (niente scelte); scena: senza la pagina HOME (sono doppioni) */
+function motoPar(D, lisci, scena) {
+  const P = D.mappa.parti[D.parte] || D.mappa.parti[0], out = [];
+  P.sez.forEach((pgs, s) => {
+    if (MT_SEZ_NO.includes(D.mappa.sez[s])) return;
+    pgs.forEach((pg, g) => {
+      if (pg.tipo !== PG_PAR && !(pg.tipo === PG_HOME && !scena)) return;
+      pg.p.forEach((p, k) => { if (p && (!lisci || mtLiscio(D, p))) out.push({ind: s << 6 | g << 2 | k, par: p, n: p.max - p.min, dove: D.mappa.sez[s] + " · " + pg.t}); });
+    });
+  });
+  return out;
+}
+function mtCaso(s, i) { let x = Math.imul((s | 0) ^ Math.imul(i | 0, 374761393), 668265263); x ^= x >>> 13; x = Math.imul(x, 1274126177); return ((x ^ x >>> 16) >>> 0) / 2147483648 - 1; }
+function motoOnda(o, t) {                                   // da -1 a 1
+  if (o.forma === 0) return Math.sin(2 * Math.PI * (t / o.per + o.seme % 97 / 97));
+  if (o.forma === 2) return mtCaso(o.seme, Math.floor(t / o.per));
+  const u = t / (o.per / 2), i = Math.floor(u), f = u - i, e = f * f * (3 - 2 * f), a = mtCaso(o.seme, i), b = mtCaso(o.seme, i + 1);
+  return a + (b - a) * e;
+}
+function motoVa(D) { const M = D.moto; return !!(M && (M.morf || M.onde.some(o => o.su && o.parte === D.parte) || M.inclina)); }
+/* una manopola girata a mano (qui o sull'FM-1): diventa il centro dei movimenti di quel parametro */
+function motoMano(D, ind, x) {
+  const M = D.moto; if (!M) return;
+  if (M.centro[ind] != null) M.centro[ind] = x;
+  if (M.morf) M.morf.v = M.morf.v.filter(r => r[0] !== ind);
+}
+function motoMetti(D, ind, x) { const M = motoStato(D); M.centro[ind] = x; M.forza.add(ind); }
+function motoGiro() {
+  const now = performance.now();
+  let qualcosa = false;
+  for (const D of disp) {
+    const M = D.moto; if (!M || !D.mappa || M.fw !== D.fw) continue;
+    if (M.parte !== D.parte || M.preset !== D.preset) {     // altra parte o altro preset: i centri si riprendono dai valori nuovi
+      const p = M.parte !== D.parte; M.parte = D.parte; M.preset = D.preset; M.centro = {}; M.forza.clear(); M.morf = null; M.pausa = now + (p ? 300 : 900);
+      if (D === cur()) motoDisegna();
+    }
+    if (now < M.pausa) continue;
+    const vuole = new Map();
+    if (M.morf) {
+      const m = M.morf, p = m.dur ? Math.min(1, (now - m.t0) / (m.dur * 1000)) : 1, e = p * p * (3 - 2 * p);
+      for (const r of m.v) { const x = r[3] ? r[1] + (r[2] - r[1]) * e : (p >= .5 ? r[2] : r[1]); M.centro[r[0]] = x; vuole.set(r[0], x); }
+      m.p = p;
+      if (p >= 1) { M.morf = null; M.fatta = m.nome; if (D === cur()) motoDisegna(); }
+    }
+    for (const ind of M.forza) if (M.centro[ind] != null) vuole.set(ind, M.centro[ind]);
+    for (const o of M.onde) {
+      if (!o.su || o.parte !== D.parte) continue;
+      let c = M.centro[o.ind]; if (c == null) { c = D.valori[o.ind]; if (c == null) continue; M.centro[o.ind] = c; }
+      vuole.set(o.ind, (vuole.get(o.ind) ?? c) + motoOnda(o, now / 1000) * o.prof / 100 * o.n / 2);
+    }
+    const da = [];
+    for (const [ind, v] of vuole) {
+      const par = parDi(D, ind); if (!par) continue;
+      const n = par.max - par.min, x = Math.max(0, Math.min(n, Math.round(v)));
+      if (D.valori[ind] !== x) da.push([Math.abs(x - (D.valori[ind] ?? x - n)) / Math.max(1, n), ind, x]); else M.forza.delete(ind);
+    }
+    if (da.length) {
+      da.sort((a, b) => b[0] - a[0]);
+      const msgs = [];
+      for (const [, ind, x] of da.slice(0, centralina ? 2 : 3)) {
+        D.valori[ind] = x; D.tocco[ind] = now; clearTimeout(D.dopo[ind]);
+        msgs.push([0xBF, 99, ind >> 7], [0xBF, 98, ind & 127], [0xBF, 6, x >> 7], [0xBF, 38, x & 127]);
+        if (D === cur()) aggiorna(ind);
+      }
+      D.manda(msgs);
+    }
+    if (motoVa(D)) qualcosa = true;
+  }
+  $("moto_b").classList.toggle("va", qualcosa);
+  motoSveglio(qualcosa);
+  if (!$("moto").hidden && ++MOTO.vivoT % 4 === 0) motoVivo();
+}
+setInterval(motoGiro, 50);
+/* finché qualcosa si muove lo schermo resta acceso (se il browser lo permette): a schermo spento la pagina si ferma */
+function motoSveglio(si) {
+  if (!navigator.wakeLock) return;
+  if (si && !MOTO.sveglio) { MOTO.sveglio = 1; navigator.wakeLock.request("screen").then(l => { MOTO.sveglio = l; l.addEventListener("release", () => { MOTO.sveglio = null; }); }).catch(() => { MOTO.sveglio = 2; }); }
+  else if (!si && MOTO.sveglio && MOTO.sveglio.release) { MOTO.sveglio.release().catch(() => {}); MOTO.sveglio = null; }
+  else if (!si && MOTO.sveglio === 2) MOTO.sveglio = null;
+}
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && MOTO.sveglio === 2) MOTO.sveglio = null; });
+
+/* --- le scene */
+function motoSalvaScena(D) {
+  const M = motoStato(D), v = {}; let mancano = 0;
+  for (const q of motoPar(D, false, true)) { const x = M.centro[q.ind] != null && !M.morf ? Math.round(M.centro[q.ind]) : D.valori[q.ind]; if (x == null) mancano++; else v[q.ind] = x; }
+  if (mancano) { cc(D, 113, 1); diario("Sto ancora leggendo i valori dall'FM-1: riprova fra due secondi."); return; }
+  const P = D.mappa.parti[D.parte] || D.mappa.parti[0];
+  const nome = prompt("Nome della scena (" + P.nome + ")", "Scena " + (M.scene.filter(s => s.parte === D.parte).length + 1));
+  if (!nome) return;
+  M.scene.push({nome: nome.slice(0, 24), parte: D.parte, v}); mtScrivi("fm1-scene:" + D.fw, M.scene); motoDisegna();
+}
+function motoVaiScena(D, sc) {
+  const M = motoStato(D), v = [];
+  for (const q of motoPar(D, false, true)) {
+    const b = sc.v[q.ind]; if (b == null || b > q.n) continue;
+    const a = M.centro[q.ind] ?? D.valori[q.ind]; if (a == null || a === b) continue;
+    v.push([q.ind, a, b, mtLiscio(D, q.par)]);
+  }
+  M.fatta = null;
+  M.morf = {nome: sc.nome, parte: D.parte, dur: MOTO.dur, t0: performance.now(), v, p: 0};
+  motoDisegna();
+}
+/* --- il riquadro */
+function mtSel(voci, val, fa, etichetta) {
+  const s = el("select"); if (etichetta) s.setAttribute("aria-label", etichetta);
+  voci.forEach(([v, t]) => { const o = el("option", "", t); o.value = v; s.append(o); });
+  s.value = String(val); s.onchange = () => fa(+s.value); return s;
+}
+function mtSelPar(D, val, fa, etichetta, vuoto) {
+  const s = el("select"); s.setAttribute("aria-label", etichetta);
+  if (vuoto) { const o = el("option", "", vuoto); o.value = -1; s.append(o); }
+  let g = null, dove = "";
+  for (const q of motoPar(D, true, false)) {
+    if (q.dove !== dove) { dove = q.dove; g = document.createElement("optgroup"); g.label = dove; s.append(g); }
+    const o = el("option", "", q.par.n); o.value = q.ind; g.append(o);
+  }
+  s.value = String(val); if (s.selectedIndex < 0) s.selectedIndex = 0;
+  s.onchange = () => fa(+s.value); return s;
+}
+function motoDisegna() {
+  const box = $("moto"), D = cur(); if (box.hidden || !D || !D.mappa) return;
+  const M = motoStato(D), P = D.mappa.parti[D.parte] || D.mappa.parti[0];
+  const tab = el("div", "ptab");
+  ["Scene", "Onde", "Dita"].forEach((n, i) => { const b = el("button", i === MOTO.tab ? "su" : "", n); b.onclick = () => { MOTO.tab = i; motoDisegna(); }; tab.append(b); });
+  const corpo = el("div", "mcorpo");
+  if (MOTO.tab === 0) {
+    const r = el("div", "mriga");
+    r.append(el("span", "", "Ci arrivo in"), mtSel(MT_DUR, MOTO.dur, v => { MOTO.dur = v; }, "Tempo del passaggio"));
+    const salva = el("button", "pieno", "Salva il suono di adesso"); salva.onclick = () => motoSalvaScena(D);
+    r.append(salva); corpo.append(r);
+    const lista = el("div", "mscene"), mie = M.scene.filter(s => s.parte === D.parte);
+    mie.forEach(sc => {
+      const b = el("button", "voce" + (M.morf && M.morf.nome === sc.nome ? " va" : M.fatta === sc.nome ? " su" : "")); b.append(el("b", "", sc.nome));
+      b.onclick = () => motoVaiScena(D, sc);
+      const x = el("button", "mx", "×"); x.setAttribute("aria-label", "Cancella " + sc.nome);
+      x.onclick = () => { if (confirm("Cancello la scena «" + sc.nome + "»?")) { M.scene.splice(M.scene.indexOf(sc), 1); mtScrivi("fm1-scene:" + D.fw, M.scene); motoDisegna(); } };
+      const w = el("div", "mscena"); w.append(b, x); lista.append(w);
+    });
+    if (!mie.length) lista.append(el("p", "mnota", "Nessuna scena per " + P.nome + ". Fai un suono che ti piace e tocca «Salva il suono di adesso»; poi cambialo, salvane un altro, e passa dall'uno all'altro."));
+    const pr = el("div", "cbar"); pr.append(el("div")); pr.firstChild.id = "moto_prog";
+    const ferma = el("button", "", "Ferma il passaggio"); ferma.id = "moto_ferma"; ferma.onclick = () => { M.morf = null; motoDisegna(); };
+    ferma.hidden = !M.morf;
+    corpo.append(lista, pr, ferma, el("p", "mnota", "Le scene restano su questo telefono. Sono della parte " + P.nome + " e non toccano tempo, scala, arpeggio e sequenza."));
+  } else if (MOTO.tab === 1) {
+    const r = el("div", "mriga"); let scelto = -1;
+    const sp = mtSelPar(D, -1, v => { scelto = v; }, "Parametro da muovere"); scelto = +sp.value;
+    const piu = el("button", "pieno", "+ Aggiungi un'onda");
+    piu.onclick = () => {
+      const q = motoPar(D, true, false).find(q => q.ind === scelto); if (!q) return;
+      M.onde.push({parte: D.parte, ind: q.ind, nome: q.par.n, n: q.n, forma: 1, per: 40, prof: 25, su: true, seme: Math.random() * 1e9 | 0});
+      mtScrivi("fm1-onde:" + D.fw, M.onde); motoDisegna();
+    };
+    r.append(sp, piu); corpo.append(r);
+    const mie = M.onde.filter(o => o.parte === D.parte), salva = () => mtScrivi("fm1-onde:" + D.fw, M.onde);
+    mie.forEach(o => {
+      const c = el("div", "monda" + (o.su ? " su" : "")); c.dataset.k = M.onde.indexOf(o);
+      const su = el("button", o.su ? "pieno" : "", o.su ? "Accesa" : "Spenta"); su.onclick = () => { o.su = !o.su; salva(); motoDisegna(); };
+      const x = el("button", "mx", "×"); x.setAttribute("aria-label", "Togli l'onda su " + o.nome); x.onclick = () => { M.onde.splice(M.onde.indexOf(o), 1); salva(); motoDisegna(); };
+      const t = el("div", "mt"); t.append(el("b", "", o.nome), su, x);
+      const q = el("div", "mq");
+      q.append(mtSel(MT_FORME.map((n, i) => [i, n]), o.forma, v => { o.forma = v; salva(); }, "Forma"),
+        mtSel(MT_PER, o.per, v => { o.per = v; salva(); }, "Ogni quanto"),
+        mtSel(MT_PROF.map(v => [v, "± " + String(v / 2).replace(".", ",") + "%"]), o.prof, v => { o.prof = v; salva(); }, "Di quanto"));
+      const bar = el("div", "mbar"); bar.append(el("i"), el("u"));
+      c.append(t, q, bar); corpo.append(c);
+    });
+    if (mie.length) { const f = el("button", "", mie.some(o => o.su) ? "Ferma tutte" : "Accendi tutte"); f.onclick = () => { const s = !mie.some(o => o.su); mie.forEach(o => { o.su = s; }); salva(); motoDisegna(); }; corpo.append(f); }
+    corpo.append(el("p", "mnota", mie.length ? "Onda: su e giù regolare. Deriva: vaga senza ripetersi. Scalini: salta a un valore nuovo ogni volta. Il centro è dove metti tu il parametro. Girano finché questa pagina resta aperta e lo schermo acceso." : "Scegli un parametro e aggiungi un'onda: lo muove piano da sola intorno al valore dove l'hai messo."));
+  } else {
+    const dd = M.dita[D.parte] || (M.dita[D.parte] = (() => { const L = motoPar(D, true, false).map(q => q.ind); return [L[1] ?? -1, L[3] ?? -1, L[2] ?? -1, -1, -1, -1]; })());
+    const metti = (i, v) => { dd[i] = v; mtScrivi("fm1-dita:" + D.fw, M.dita); };
+    const pad = el("div", "mpad"); pad.id = "moto_pad";
+    pad.append(el("i", "d1"), el("i", "d2"));
+    const dito = new Map();
+    const muovi = ev => {
+      const k = dito.get(ev.pointerId); if (k == null) return;
+      const r = pad.getBoundingClientRect(), fx = Math.max(0, Math.min(1, (ev.clientX - r.left) / r.width)), fy = Math.max(0, Math.min(1, 1 - (ev.clientY - r.top) / r.height));
+      [[dd[k * 2], fx], [dd[k * 2 + 1], fy]].forEach(([ind, f]) => { const par = ind >= 0 && parDi(D, ind); if (par) motoMetti(D, ind, Math.round(f * (par.max - par.min))); });
+      const p = pad.children[k]; p.style.left = fx * 100 + "%"; p.style.top = (1 - fy) * 100 + "%"; p.classList.add("giu");
+    };
+    pad.onpointerdown = ev => { if (dito.size >= 2) return; const k = [...dito.values()].includes(0) ? 1 : 0; dito.set(ev.pointerId, k); pad.setPointerCapture(ev.pointerId); muovi(ev); ev.preventDefault(); };
+    pad.onpointermove = muovi;
+    pad.onpointerup = pad.onpointercancel = ev => { const k = dito.get(ev.pointerId); if (k != null) pad.children[k].classList.remove("giu"); dito.delete(ev.pointerId); };
+    const sel = el("div", "mdita");
+    [["Dito 1 ↔", 0], ["Dito 1 ↕", 1], ["Dito 2 ↔", 2], ["Dito 2 ↕", 3], ["Inclina ↔", 4], ["Inclina ↕", 5]].forEach(([n, i]) => {
+      const l = el("label", i < 2 ? "d1" : i < 4 ? "d2" : "", n); l.append(mtSelPar(D, dd[i], v => metti(i, v), n, "niente")); sel.append(l);
+    });
+    const inc = el("button", M.inclina ? "pieno" : "", M.inclina ? "Inclinazione accesa" : "Accendi l'inclinazione"); inc.onclick = () => motoInclina(D);
+    corpo.append(pad, sel, inc, el("p", "mnota", "Un dito muove due parametri, il secondo dito altri due. Quando togli il dito il suono resta lì."));
+  }
+  box.replaceChildren(el("h2", "", "Muovi · " + P.nome), tab, corpo);
+  motoVivo();
+}
+/* quello che cambia da solo mentre il riquadro è aperto: barra del passaggio, barre delle onde, puntini delle dita */
+function motoVivo() {
+  const D = cur(), M = D && D.moto; if (!M || !D.mappa) return;
+  const pr = $("moto_prog"); if (pr) pr.style.width = (M.morf ? M.morf.p * 100 : 0) + "%";
+  const f = $("moto_ferma"); if (f) f.hidden = !M.morf;
+  document.querySelectorAll("#moto .monda").forEach(c => {
+    const o = M.onde[+c.dataset.k]; if (!o) return;
+    const cen = M.centro[o.ind] ?? D.valori[o.ind], x = D.valori[o.ind], bar = c.querySelector(".mbar");
+    bar.children[0].style.left = (cen == null ? 0 : 100 * cen / Math.max(1, o.n)) + "%";
+    bar.children[1].style.width = (x == null ? 0 : 100 * x / Math.max(1, o.n)) + "%";
+  });
+  const pad = $("moto_pad");
+  if (pad) {
+    const dd = M.dita[D.parte] || [];
+    [0, 1].forEach(k => {
+      const p = pad.children[k]; if (p.classList.contains("giu")) return;
+      const fr = ind => { const par = ind >= 0 && parDi(D, ind), x = par ? D.valori[ind] : null; return x == null ? null : x / Math.max(1, par.max - par.min); };
+      const fx = fr(dd[k * 2] ?? -1), fy = fr(dd[k * 2 + 1] ?? -1);
+      p.hidden = fx == null && fy == null;
+      p.style.left = (fx ?? .5) * 100 + "%"; p.style.top = (1 - (fy ?? .5)) * 100 + "%";
+    });
+  }
+}
+/* l'inclinazione del telefono: sinistra-destra e avanti-indietro, lisciata */
+function motoInclina(D) {
+  const M = motoStato(D);
+  if (M.inclina) { window.removeEventListener("deviceorientation", M.inclina); M.inclina = null; motoDisegna(); return; }
+  if (!window.isSecureContext || !("DeviceOrientationEvent" in window)) { diario("L'inclinazione qui non c'è: serve la pagina aperta da NOCTIS (non dal Cardputer) su un telefono."); return; }
+  const parti = () => {
+    let fx = null, fy = null, visto = false;
+    M.inclina = ev => {
+      if (ev.gamma == null || ev.beta == null || !disp.includes(D)) return;
+      visto = true;
+      const ang = (screen.orientation && screen.orientation.angle) || 0;
+      let lr = ev.gamma, ai = ev.beta;
+      if (ang === 90) { lr = ev.beta; ai = -ev.gamma; } else if (ang === 270) { lr = -ev.beta; ai = ev.gamma; }
+      const x = Math.max(0, Math.min(1, (lr + 40) / 80)), y = Math.max(0, Math.min(1, (ai - 5) / 60));
+      fx = fx == null ? x : fx + (x - fx) * .15; fy = fy == null ? y : fy + (y - fy) * .15;
+      const dd = M.dita[D.parte] || [];
+      [[dd[4], fx], [dd[5], fy]].forEach(([ind, f]) => { const par = ind >= 0 && parDi(D, ind); if (par) motoMetti(D, ind, Math.round(f * (par.max - par.min))); });
+    };
+    window.addEventListener("deviceorientation", M.inclina);
+    setTimeout(() => { if (M.inclina && !visto) diario("Questo apparecchio non manda l'inclinazione."); }, 1500);
+    motoDisegna();
+  };
+  if (typeof DeviceOrientationEvent.requestPermission === "function") DeviceOrientationEvent.requestPermission().then(r => { if (r === "granted") parti(); else diario("Il permesso per l'inclinazione è stato negato."); }).catch(() => diario("Il permesso per l'inclinazione non è arrivato."));
+  else parti();
+}
+$("moto_b").onclick = () => { $("moto").hidden = !$("moto").hidden; $("moto_b").classList.toggle("pieno", !$("moto").hidden); motoDisegna(); window.scrollTo(0, 0); };
 
 /* il cursore manda al più un valore ogni 40 ms per parametro: l'ultimo */
 const coda = new Map(); let codaT = 0;
