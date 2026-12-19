@@ -85,15 +85,23 @@
    "version": 1,
    "ext": "lumen2",
    "nota": "LUMEN2 ha scene sue: quelle degli altri firmware restano nel telefono e tornano quando rimetti uno di loro."
+  },
+  "lumendrone": {
+   "nome": "LUMEN DRONE",
+   "id": "FM-1_67",
+   "magic": "LDBK",
+   "version": 1,
+   "ext": "lumendrone",
+   "nota": "LUMEN DRONE ha scene sue: quelle degli altri firmware restano nel telefono e tornano quando rimetti uno di loro."
   }
  },
  "firmware": [
   {
    "nome": "LUMEN2",
-   "versione": "0.2.6",
-   "file": "lumen2-0.2.6.fwsc",
+   "versione": "0.2.12",
+   "file": "lumen2-0.2.12.fwsc",
    "famiglia": "lumen2",
-   "cosa": "Il nostro LUMEN, rifatto da capo con suoni tutti nostri: DRONE, AURA (FM a due operatori), BASS (11 modelli), LEAD e NOCTIS DRUM, con ECO e NUVOLA. Armonia, arpeggiatori, sequencer a 64 passi per strumento, batteria a 32 passi, EVOLVE e CHAOS, LFO, 16 scene. HOME come BABA: K1 volume, K2 timbro, K3 ECO, K4 NUVOLA della parte in uso. SYNC: manda o segue il clock MIDI (USB, Bluetooth; in ingresso anche dal jack), per suonare a tempo con un altro strumento.",
+   "cosa": "Il nostro LUMEN, rifatto da capo con suoni tutti nostri: DRONE, AURA (FM a due operatori), BASS (11 modelli), LEAD e NOCTIS DRUM, con ECO e NUVOLA. Armonia, arpeggiatori, sequencer a 64 passi per strumento, batteria a 32 passi, EVOLVE e CHAOS, LFO, 16 scene. HOME come BABA: K1 volume, K2 timbro, K3 ECO, K4 NUVOLA della parte in uso. SYNC: manda o segue il clock MIDI (USB, Bluetooth; in ingresso anche dal jack), per suonare a tempo con un altro strumento. Novità: GIRO (successioni di accordi, anche una tua), EVOLVE più musicale, LEGATI (scala e tempo uguali fra due FM-1), controllo dal telefono, tastiera SMK-25 e Cardputer.",
    "logo": "logo-lumen2.png",
    "serie": [
     "0.1.0",
@@ -102,6 +110,19 @@
    "ordine": 1,
    "guida": "guide/lumen2.pdf",
    "simulatore": "simulatori/lumen2/"
+  },
+  {
+   "nome": "LUMEN DRONE",
+   "versione": "0.9.4",
+   "file": "lumen-drone-0.9.4.fwsc",
+   "famiglia": "lumendrone",
+   "cosa": "Solo i droni di LUMEN2, due insieme (DRONE A e DRONE B), per tappeti, ambient e drone music. Stessa armonia di LUMEN2: scala, accordi, GIRO, EVOLVE, LEGATI con un altro FM-1, controllo dal telefono, tastiera SMK-25 e Cardputer. In sviluppo.",
+   "logo": "logo-lumen2.png",
+   "serie": [
+    "0.9.0",
+    "0.99.99"
+   ],
+   "ordine": 2
   },
   {
    "nome": "BABA O'RILEY",
