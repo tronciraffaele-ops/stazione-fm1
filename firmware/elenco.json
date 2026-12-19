@@ -140,6 +140,21 @@
    "simulatore": "simulatori/babaoriley/"
   },
   {
+   "nome": "BABA O'RILEY (in prova)",
+   "versione": "0.9.15",
+   "file": "baba-oriley-0.9.15.fwsc",
+   "famiglia": "babaoriley2",
+   "cosa": "Omaggio a Terry Riley (A Rainbow in Curved Air e In C), rifatto sullo scheletro comune NOCTIS: 10 organi combo con la pagina delle linguette, string machine, synth analogici mono, poly e parafonici, clavicembalo elettrico, sitar e lamelle, harmonium e tambura, 4 kit di percussioni con 108 ritmi. TIME LAG a nastro (1,5, 3 o 6 secondi) con FREEZE e SFASA, molla, temperamenti, i 53 moduli di In C anche suonati insieme (GUIDATA, ESECUTORI), 20 arpeggiatori e nastri, sequencer a 32 passi. Le parti allo stesso volume, uscita pulita. SYNC: manda o segue il clock MIDI (USB, Bluetooth; in ingresso anche dal jack), per suonare a tempo con un altro strumento; provata su due FM-1 veri via Bluetooth, e dopo PLAY chi segue parte insieme a chi manda. IN PROVA (non ancora provata su un FM-1 vero): con GIRO, EVOLVE nuovo, LEGATI, NOTE BT, controllo dal telefono, tastiera SMK-25 e Cardputer. Se qualcosa non va, rimetti la versione stabile qui accanto.",
+   "logo": "logo-baba-oriley.png",
+   "serie": [
+    "0.9.1",
+    "0.99.99"
+   ],
+   "ordine": 2.5,
+   "guida": "guide/baba-oriley.pdf",
+   "simulatore": "simulatori/babaoriley/"
+  },
+  {
    "nome": "FARFY-SON",
    "versione": "0.9.11",
    "file": "farfy-son-0.9.11.fwsc",
@@ -166,6 +181,21 @@
     "0.99.99"
    ],
    "ordine": 4,
+   "guida": "guide/ottocifre.pdf",
+   "simulatore": "simulatori/ottocifre/"
+  },
+  {
+   "nome": "OTTOCIFRE 2 (in prova)",
+   "versione": "0.9.16",
+   "file": "ottocifre-0.9.16.fwsc",
+   "famiglia": "ottocifre2",
+   "cosa": "L'orchestrina giocattolo lo-fi rifatta da noi sullo scheletro comune NOCTIS: la calcolatrice che suona (17 preset), la distorsione di fase coi DCW a 8 tappe, un campionatore a 8 bit con 4 posti salvati, la batteria giocattolo con 15 kit, eco a 8 bit e altoparlantino, EPOCA col suono del chip vero. Editor dei campioni dal computer. IN PROVA (non ancora provata su un FM-1 vero): con GIRO, EVOLVE nuovo, LEGATI, NOTE BT, controllo dal telefono, tastiera SMK-25 e Cardputer. Se qualcosa non va, rimetti la versione stabile qui accanto.",
+   "logo": "logo-ottocifre.png",
+   "serie": [
+    "0.9.0",
+    "0.99.99"
+   ],
+   "ordine": 4.5,
    "guida": "guide/ottocifre.pdf",
    "simulatore": "simulatori/ottocifre/"
   }
