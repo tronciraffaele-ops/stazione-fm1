@@ -73,12 +73,32 @@ input[type=range]::-moz-range-thumb { width: 22px; height: 34px; background: var
 .arm h2 { margin: 0 0 6px; font-size: 14px; color: var(--amb); }
 .arm .toni { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin: 6px 0 10px; }
 .arm .toni button { padding: 8px 0; }
+.arm .lista { margin-top: 8px; }
 .arm .voce { display: block; width: 100%; text-align: left; margin: 0 0 6px; padding: 9px 10px; border-left: 6px solid var(--line); }
 .arm .voce.su { border-left-color: var(--k3); }
 .arm .voce b { display: block; font-size: 16px; }
 .arm .voce small { color: var(--dim); font-size: 11px; }
 .solo { padding: 18px 8px; color: var(--dim); font-size: 13px; text-align: center; }
 .via_link { display: block; text-align: center; text-decoration: none; color: inherit; border: 1px solid currentColor; border-radius: 8px; padding: 10px 12px; font: inherit; opacity: .9 }
+/* (19/12) telefono in orizzontale e tablet: le pagine affiancate, tutte alla stessa altezza */
+@media (min-width: 680px) {
+  main { max-width: 1500px; }
+  #pagine { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; align-items: start; }
+  .schermo { margin: 0; }
+  .avviso { max-width: 760px; }
+  select { max-width: 320px; }
+  .arm .lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 6px; }
+  .arm .toni { grid-template-columns: repeat(12, 1fr); max-width: 760px; }
+}
+@media (min-width: 1100px) { #pagine { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); } .cella { min-height: 120px; } .cella .v { font-size: 27px; } }
+/* telefono coricato: poco spazio in altezza, quindi la testata non resta fissa e i riquadri sono più bassi */
+@media (orientation: landscape) and (max-height: 520px) {
+  header { position: static; padding-left: calc(10px + env(safe-area-inset-left)); padding-right: calc(10px + env(safe-area-inset-right)); }
+  main { padding-left: calc(10px + env(safe-area-inset-left)); padding-right: calc(10px + env(safe-area-inset-right)); }
+  #pagine { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 8px; }
+  .cella { min-height: 78px; } .cella .v { font-size: 20px; } .cella .v.lungo { font-size: 15px; }
+  .barra { padding-top: 6px; }
+}
 .via_link[hidden] { display: none }
 .via_link small { display: block; font-size: .72em; opacity: .75; margin-top: 3px; text-transform: none; letter-spacing: 0 }
 </style>
@@ -336,7 +356,8 @@ function armDisegna() {
     const b = el("button", "voce" + (i === armSu ? " su" : "")); b.append(el("b", "", a[0]), el("small", "", a[2] + " · " + a[3] + " · " + (a[5] === "SPENTO" ? "senza giro" : a[5] + ", " + a[6]) + (a[7] > 0 ? " · " + a[7] + " bpm" : "")));
     b.onclick = () => armManda(i); return b;
   });
-  box.replaceChildren(el("h2", "", "Armonie · tonica"), toni, filtri, el("div", "", ""), ...voci);
+  const lista = el("div", "lista"); lista.append(...voci);
+  box.replaceChildren(el("h2", "", "Armonie · tonica"), toni, filtri, lista);
   box.children[3].style.height = "8px";
 }
 $("arm_b").onclick = () => { $("armonie").hidden = !$("armonie").hidden; $("arm_b").classList.toggle("pieno", !$("armonie").hidden); armDisegna(); window.scrollTo(0, 0); };
