@@ -302,7 +302,7 @@ body[data-aspetto=lcd] input[type=range]::-moz-range-thumb { background: var(--f
       </label>
     </div>
     <div id="diario"></div>
-    <p style="margin:10px 0 0;font-size:12px;opacity:.6">Pagina del 20/12, n. 8</p>
+    <p style="margin:10px 0 0;font-size:12px;opacity:.6">Pagina del 20/12, n. 9</p>
   </div>
   <div class="arm" id="armonie" hidden></div>
   <div id="pagine"></div>
@@ -356,11 +356,11 @@ function arriva(D, st, d1, d2) {
   if (st !== 0xBF) return;
   const mio = D === cur();
   switch (d1) {
-    case 115: if (MAPPE[d2] && D.fw !== d2) { D.fw = d2; D.mappa = MAPPE[d2]; D.valori = {}; disegnaTutto(); } break;
-    case 110: D.got = 0; if (d2 !== D.parte || !Object.keys(D.valori).length) { D.parte = d2; D.valori = {}; D.preset = -1; D.chiesto = performance.now(); D.prove = 0; if (mio) disegna(); } break;
+    case 115: if (MAPPE[d2] && D.fw !== d2) { D.fw = d2; D.mappa = MAPPE[d2]; D.valori = {}; D.stile = null; D.presetDi = {}; disegnaTutto(); } break;
+    case 110: D.got = 0; if (d2 !== D.parte || !Object.keys(D.valori).length) { D.parte = d2; D.valori = {}; D.preset = (D.presetDi || {})[d2] ?? -1; D.chiesto = performance.now(); D.prove = 0; if (mio) disegna(); } break;
     case 111: D.fmSez = d2; break;
     case 112: D.fmPag = d2; if (mio) { if ($("segui").checked && D.fmSez >= 0 && D.fmSez !== D.sez) { D.sez = D.fmSez; disegna(); } segnaFm(true); } break;
-    case 114: D.preset = d2; if (mio) $("preset").value = String(d2); break;
+    case 114: D.preset = d2; (D.presetDi = D.presetDi || {})[D.parte] = d2; if (mio) $("preset").value = String(d2); break;
     case 99: D.a = d2; D.got |= 1; break;
     case 98: D.b = d2; D.got |= 2; break;
     case 6: D.c = d2; D.got |= 4; break;
@@ -394,7 +394,10 @@ function stileInd(M) {
 function vesti() {
   const D = cur(), M = D && D.mappa, st = document.documentElement.style;
   if (!M || !M.temi) { VESTI.forEach(v => st.removeProperty(v)); delete document.body.dataset.aspetto; return; }
-  const t = M.temi[(D.valori[stileInd(M)] ?? 0) % M.temi.length], c = t.c, m = (n, v) => st.setProperty(n, v);
+  const sv = D.valori[stileInd(M)], chiave = "fm1-stile:" + D.nome + ":" + D.fw;   /* (20/12) lo stile si ricorda (anche fra una volta e l'altra): cambiando parte i valori si azzerano e per un attimo tornava lo stile numero 0 */
+  if (sv != null) { if (D.stile !== sv) { D.stile = sv; try { localStorage.setItem(chiave, sv); } catch (e) {} } }
+  else if (D.stile == null) { try { const v = localStorage.getItem(chiave); if (v != null) D.stile = +v; } catch (e) {} }
+  const t = M.temi[(D.stile ?? 0) % M.temi.length], c = t.c, m = (n, v) => st.setProperty(n, v);
   // c: corpo, corpo2, scritte del corpo, pannello, cella, cella2, testo, etichette, accento, spento
   const sopra = v => Math.abs(luce(v) - luce(c[6])) > Math.abs(luce(v) - luce(c[3])) ? c[6] : c[3];   // la scritta che si legge meglio su v
   m("--bg", c565(c[3])); m("--head", c565(c[0])); m("--scr", c565(c[1])); m("--tile", c565(c[4])); m("--line", c565(c[5]));
@@ -428,13 +431,13 @@ function disegna() {
   const P = D.mappa.parti[D.parte] || D.mappa.parti[0];
   $("parti").replaceChildren(...D.mappa.parti.map((p, i) => {
     const b = el("button", "chip" + (i === D.parte ? " su" : ""), p.nome);
-    b.onclick = () => { if (i !== D.parte) { D.parte = i; D.valori = {}; D.preset = -1; cc(D, 110, i); disegna(); } };
+    b.onclick = () => { if (i !== D.parte) { D.parte = i; D.valori = {}; D.preset = (D.presetDi || {})[i] ?? -1; cc(D, 110, i); disegna(); } };
     return b;
   }));
   const sel = $("preset");
   sel.replaceChildren(...P.preset.map((n, i) => { const o = el("option", "", (i + 1) + ". " + n); o.value = i; return o; }));
   sel.hidden = P.preset.length < 2;
-  if (D.preset >= 0) sel.value = String(D.preset);
+  if (D.preset >= 0) sel.value = String(D.preset); else sel.selectedIndex = -1;
   $("sezioni").replaceChildren(...D.mappa.sez.map((n, i) => {
     const b = el("button", "chip" + (i === D.sez ? " su" : ""), n); b.dataset.s = i;
     b.onclick = () => { D.sez = i; disegna(); window.scrollTo(0, 0); };
