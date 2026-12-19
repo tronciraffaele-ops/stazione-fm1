@@ -302,7 +302,7 @@ body[data-aspetto=lcd] input[type=range]::-moz-range-thumb { background: var(--f
       </label>
     </div>
     <div id="diario"></div>
-    <p style="margin:10px 0 0;font-size:12px;opacity:.6">Pagina del 20/12, n. 9</p>
+    <p style="margin:10px 0 0;font-size:12px;opacity:.6">Pagina del 20/12, n. 10</p>
   </div>
   <div class="arm" id="armonie" hidden></div>
   <div id="pagine"></div>
@@ -369,7 +369,7 @@ function arriva(D, st, d1, d2) {
       const ind = D.a << 7 | D.b, x = D.c << 7 | d2, t = performance.now() - (D.tocco[ind] || -1e9);
       clearTimeout(D.dopo[ind]);
       if (t < 400) { D.dopo[ind] = setTimeout(() => { if (disp.includes(D)) { D.valori[ind] = x; if (D === cur()) aggiorna(ind); } }, 400 - t); break; }   // lo sto toccando: dopo
-      D.valori[ind] = x; if (mio) aggiorna(ind);
+      { const prima = D.valori[ind]; D.valori[ind] = x; if (mio) aggiorna(ind); arrivato(D, ind, prima, x); }
     } break;
   }
 }
@@ -519,12 +519,33 @@ function segnaFm(scorri) {
   });
 }
 /* con due FM-1: tonica, scala, accordi e giro (la sezione SEL) si mettono uguali su tutti, se il parametro è lo stesso */
+/* LEGATI: tonica, scala, accordi, giro (tutta la sezione SEL) e il TEMPO di GLO uguali su tutti gli FM-1 collegati.
+   (20/12) il parametro si cerca PER NOME (in BABA il GIRO sta in un'altra pagina: con lo stesso numero non si trovava),
+   vale anche per quello che si gira sull'FM-1, e c'è anche il tempo. */
+function legato(D, ind, par) {
+  if (!$("legati").checked || !D.mappa || !par) return null;
+  const sz = D.mappa.sez[ind >> 6];
+  return sz === "SEL" || (sz === "GLO" && par.n === "TEMPO") ? sz : null;
+}
 function uguali(D, ind, par, x) {
-  if (!$("legati").checked || ind >> 6 !== SEZ_SEL) return;
+  const sz = legato(D, ind, par); if (!sz) return;
   for (const E of disp) {
     if (E === D || !E.mappa) continue;
-    const q = parDi(E, ind);
-    if (q && q.n === par.n && q.min === par.min && q.max === par.max) { E.valori[ind] = x; spedisci(E, ind, x); }
+    const t = trova(E, sz, par.n);
+    if (!t || t.par.min !== par.min || t.par.max !== par.max || E.valori[t.ind] === x) continue;
+    E.valori[t.ind] = x; spedisci(E, t.ind, x); if (E === cur()) aggiorna(t.ind);
+  }
+}
+/* un valore arrivato dall'FM-1: se è un cambio vero (girato là) passa agli altri; se è la prima lettura, l'FM-1 arrivato
+   dopo prende il valore di quello collegato prima */
+function arrivato(D, ind, prima, x) {
+  const par = parDi(D, ind), sz = legato(D, ind, par); if (!sz) return;
+  if (performance.now() - (D.tocco[ind] || -1e9) < 1500) return;        // è l'eco di quello che gli ho appena mandato io
+  if (prima != null) { if (prima !== x) uguali(D, ind, par, x); return; }
+  for (const E of disp) {
+    if (E === D) break;
+    const t = E.mappa && trova(E, sz, par.n), y = t ? E.valori[t.ind] : null;
+    if (t && y != null && y !== x && t.par.min === par.min && t.par.max === par.max) { D.valori[ind] = y; spedisci(D, ind, y); if (D === cur()) aggiorna(ind); return; }
   }
 }
 /* --- le ARMONIE: scala, accordo, voicing, giro, ogni quanto cambia e tempo in un colpo, come girare le manopole.
