@@ -78,6 +78,9 @@ input[type=range]::-moz-range-thumb { width: 22px; height: 34px; background: var
 .arm .voce b { display: block; font-size: 16px; }
 .arm .voce small { color: var(--dim); font-size: 11px; }
 .solo { padding: 18px 8px; color: var(--dim); font-size: 13px; text-align: center; }
+.via_link { display: block; text-align: center; text-decoration: none; color: inherit; border: 1px solid currentColor; border-radius: 8px; padding: 10px 12px; font: inherit; opacity: .9 }
+.via_link[hidden] { display: none }
+.via_link small { display: block; font-size: .72em; opacity: .75; margin-top: 3px; text-transform: none; letter-spacing: 0 }
 </style>
 </head>
 <body>
@@ -100,6 +103,7 @@ input[type=range]::-moz-range-thumb { width: 22px; height: 34px; background: var
     <div class="riga" id="entra_b">
       <button class="pieno" id="via_bt">Collega col Bluetooth</button>
       <button id="via_usb">Collega col cavo USB</button>
+      <a class="via_link" id="via_card" href="http://192.168.4.1/">Passa dal Cardputer<small>prima collega il telefono al Wi-Fi «Cardputer» (password «strumenti»)</small></a>
       <button id="via_prova">Prova senza FM-1</button>
     </div>
     <div class="riga" id="centro" hidden>
@@ -463,7 +467,7 @@ function finto(n) {
 $("via_bt").onclick = () => viaBluetooth(false);
 $("via_usb").onclick = viaUsb;
 $("via_prova").onclick = () => Object.keys(MAPPE).forEach(n => finto(+n));
-if (centralina) viaCardputer();
+if (centralina) { viaCardputer(); $("via_card").hidden = true; }
 </script>
 </body>
 </html>
