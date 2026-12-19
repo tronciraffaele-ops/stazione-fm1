@@ -245,6 +245,7 @@ body[data-aspetto=lcd] input[type=range]::-moz-range-thumb { background: var(--f
       </label>
     </div>
     <div id="diario"></div>
+    <p style="margin:10px 0 0;font-size:12px;opacity:.6">Pagina del 20/12, n. 4</p>
   </div>
   <div class="arm" id="armonie" hidden></div>
   <div id="pagine"></div>
@@ -356,7 +357,7 @@ function disegnaTutto() {
     b.onclick = () => { if (att !== i) { att = i; disegnaTutto(); } else if (!centralina && confirm("Stacco " + D.nome + "?")) { D.chiudi(); togli(D, ""); } };
     return b;
   }));
-  if (disp.length && !centralina) { const p = el("button", "chip", "+ FM-1"); p.setAttribute("aria-label", "Aggiungi un FM-1"); p.onclick = () => { if (navigator.bluetooth) { diario("Cerco gli FM-1… scegli il secondo nell'elenco."); viaBluetooth(false); } else { diario("Questo browser non ha il Bluetooth per le pagine: usa Chrome."); $("entra").hidden = !$("entra").hidden; if (!$("entra").hidden) $("entra").scrollIntoView({block: "center"}); } };   /* (20/12) apre subito l'elenco Bluetooth: il riquadro si richiudeva al primo dato in arrivo */ box.append(p); }
+  if (disp.length && !centralina) { const p = el("button", "chip", "+ FM-1"); p.append(el("small", "", "n. 4")); p.setAttribute("aria-label", "Aggiungi un FM-1"); p.onclick = () => { if (navigator.bluetooth) { diario("Cerco gli FM-1… scegli il secondo nell'elenco."); viaBluetooth(false); } else { diario("Questo browser non ha il Bluetooth per le pagine: usa Chrome."); $("entra").hidden = !$("entra").hidden; if (!$("entra").hidden) $("entra").scrollIntoView({block: "center"}); } };   /* (20/12) apre subito l'elenco Bluetooth: il riquadro si richiudeva al primo dato in arrivo */ box.append(p); }
   box.append(tastoPieno());
   const D = cur(), pronto = !!(D && D.mappa);
   $("sopra").hidden = !pronto;
