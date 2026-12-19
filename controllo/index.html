@@ -538,7 +538,7 @@ function tastoPieno() {
   const de = document.documentElement, puo = de.requestFullscreen || de.webkitRequestFullscreen;
   const b = el("button", "chip pieno_b", document.fullscreenElement || document.webkitFullscreenElement ? "\u2715" : "\u26F6");
   b.setAttribute("aria-label", "Schermo intero"); b.title = "Schermo intero";
-  if (!puo || matchMedia("(display-mode: standalone), (display-mode: fullscreen)").matches) b.hidden = true;
+  if (!puo || !matchMedia("(pointer: coarse)").matches || matchMedia("(display-mode: standalone), (display-mode: fullscreen)").matches) b.hidden = true;   // solo sul telefono (o tablet): sul computer non serve
   b.onclick = () => {
     if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
     else { const r = puo.call(de, { navigationUI: "hide" }); if (r && r.catch) r.catch(() => {}); }
