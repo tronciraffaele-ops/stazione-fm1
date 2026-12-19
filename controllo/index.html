@@ -293,12 +293,39 @@ body[data-aspetto=lcd] input[type=range]::-moz-range-thumb { background: var(--f
 .pseq button.sel { background: var(--fg); color: var(--scr); border-color: var(--fg); }
 .pseq button.ora { box-shadow: 0 0 0 2px var(--k3); z-index: 1; }
 .pseq button u { position: absolute; left: 3px; bottom: 3px; height: 3px; background: currentColor; }
+.ptab.viste button { font-size: 11px; letter-spacing: 0; }
+.proll { position: relative; height: 200px; padding-left: 36px; background: var(--tile); border-radius: 3px; overflow: hidden; }
+.proll em { position: absolute; left: 3px; font-style: normal; font-size: 9px; letter-spacing: 0; color: var(--dim); transform: translateY(-25%); }
+.proll em.do { color: var(--amb); }
+.proll .area { position: relative; height: 100%; touch-action: manipulation; cursor: pointer; }
+.proll .area i.do { position: absolute; left: 0; right: 0; background: color-mix(in srgb, var(--fg) 9%, transparent); }
+.proll .area b { position: absolute; top: 0; bottom: 0; width: 6.25%; border-left: 1px solid color-mix(in srgb, var(--fg) 10%, transparent); box-sizing: border-box; }
+.proll .area b.q { border-left-color: color-mix(in srgb, var(--fg) 38%, transparent); }
+.proll .area b.sel { background: color-mix(in srgb, var(--amb) 22%, transparent); border-bottom: 4px solid var(--amb); }
+.proll .area b.ora { background: color-mix(in srgb, var(--k3) 30%, transparent); }
+.proll .area b.fuori { background: color-mix(in srgb, var(--scr) 55%, transparent); }
+.proll .area u { position: absolute; min-height: 6px; background: var(--fg); border-radius: 2px; box-sizing: border-box; border: 1px solid var(--tile); pointer-events: none; }
+.proll .area u.acc { background: var(--amb); }
+.proll .area u.sel { outline: 2px solid var(--amb); }
+.proll .area u.fuori { opacity: .25; }
+.pstaff { background: #faf3e0; border: 1px solid var(--amb); border-radius: 3px; overflow: hidden; }
+.pstaff svg { display: block; width: 100%; height: auto; touch-action: manipulation; cursor: pointer; }
+.pstaff .col { fill: transparent; } .pstaff .col.sel { fill: rgba(204, 130, 12, .28); }
+.pstaff .ph { fill: rgba(214, 34, 88, .25); pointer-events: none; }
+.pstaff .rigo { stroke: #7e7268; stroke-width: 1; } .pstaff .batt { stroke: #7e7268; stroke-width: .7; }
+.pstaff .ink { stroke: #1c142a; stroke-width: 1.5; }
+.pstaff .chiave { fill: none; stroke: #1c142a; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.pstaff .nota ellipse, .pstaff .pausa { fill: #1c142a; } .pstaff .nota line { stroke: #1c142a; stroke-width: 1.4; }
+.pstaff .nota text { fill: #1c142a; font: 13px system-ui, sans-serif; } .pstaff .nota text.ott { font-size: 9px; fill: #7e7268; }
+.pstaff .lega { fill: none; stroke: #1c142a; stroke-width: 1.3; }
+.pstaff .fuori { opacity: .25; }
+.pstaff svg * { pointer-events: none; }
 .ped { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; margin-top: 8px; }
 .ped button { padding: 10px 2px; font-size: 12px; letter-spacing: 0; min-width: 0; }
 .ped button.su { background: var(--amb); color: var(--su-amb); border-color: var(--amb); }
 .ped .chi { grid-column: 1 / -1; font-size: 12px; color: var(--dim); }
 @media (orientation: landscape) and (max-height: 520px) {
-  .pgr button { height: 22px; } .pseq button { height: 36px; } .ped { grid-template-columns: repeat(8, minmax(0, 1fr)); margin-top: 5px; } .ped button { padding: 7px 2px; }
+  .pgr button { height: 22px; } .pseq button { height: 36px; } .ped { grid-template-columns: repeat(8, minmax(0, 1fr)); margin-top: 5px; } .ped button { padding: 7px 2px; } .proll { height: 130px; } .pstaff svg { height: 150px; width: 100%; } .ptab { margin-bottom: 4px; } .ptab button { padding: 4px 2px; }
 }
 </style>
 </head>
@@ -331,7 +358,7 @@ body[data-aspetto=lcd] input[type=range]::-moz-range-thumb { background: var(--f
       </label>
     </div>
     <div id="diario"></div>
-    <p style="margin:10px 0 0;font-size:12px;opacity:.6">Pagina del 20/12, n. 11</p>
+    <p style="margin:10px 0 0;font-size:12px;opacity:.6">Pagina del 20/12, n. 12</p>
   </div>
   <div class="arm" id="armonie" hidden></div>
   <div id="pagine"></div>
@@ -391,18 +418,95 @@ function faGriglia(s, D, P) {
   s.append(g, el("p", "pnota", "Tocca un passo: normale → accento → piano → vuoto. Il riquadro verde è il passo che suona."));
 }
 function notaTesto(n) { return n === 0 ? ["⌒", ""] : n === 1 ? ["·", ""] : [NOTE_N[(n - 2) % 12], String(Math.floor((n - 2) / 12) - 1)]; }
+const VISTE = ["GRIGLIA", "MATTONI", "SPARTITO"];
+/* (20/12) le tre viste della sequenza, come sull'FM-1 (SEQ III › VISTA): se l'FM-1 ha quel parametro, vanno insieme */
+function seqVista(D) { const t = trova(D, "SEQ", "VISTA"), v = t ? D.valori[t.ind] : null; return v != null && v < 3 ? v : (D.sqVista | 0); }
+function seqTocco(D, i, nota) {                              // primo tocco: scelgo il passo; secondo tocco sullo stesso: scrivo la nota
+  if (i !== D.sqSel) { D.sqSel = i; passiDisegna(); return; }
+  nota = Math.max(0, Math.min(120, nota)); D.sqUlt = nota; D.sqn[i] = nota + 2; mandaPasso(D, 16, i, nota + 2); passiDisegna();
+}
+function rollLimiti(D, L) {
+  let lo = 127, hi = 0;
+  for (let i = 0; i < L; i++) { const n = D.sqn[i] - 2; if (n >= 0) { if (n < lo) lo = n; if (n > hi) hi = n; } }
+  if (lo > hi) { lo = 60; hi = 72; }
+  lo -= 2; hi += 2;
+  if (hi - lo < 12) { const m = (lo + hi) >> 1; lo = m - 6; hi = m + 6; }
+  if (lo < 0) { hi -= lo; lo = 0; } if (hi > 120) { lo -= hi - 120; hi = 120; }
+  return [lo, hi];
+}
+function rollFa(g, D, base, L, max) {
+  const [lo, hi] = rollLimiti(D, L), span = hi - lo + 1, y = n => (hi - n) * 100 / span, h = 100 / span;
+  let t = "";
+  for (let n = lo; n <= hi; n++) if (n % 12 === 0 || n === lo || n === hi) t += '<em class="' + (n % 12 ? "" : "do") + '" style="top:' + y(n) + '%">' + NOTE_N[n % 12] + (Math.floor(n / 12) - 1) + "</em>";
+  t += '<div class="area">';
+  for (let n = lo; n <= hi; n++) if (n % 12 === 0) t += '<i class="do" style="top:' + y(n) + "%;height:" + h + '%"></i>';
+  for (let k = 0; k < 16; k++) { const i = base + k; t += '<b class="' + (k % 4 ? "" : "q") + (i === D.sqSel ? " sel" : "") + (i >= L ? " fuori" : "") + '" data-i="' + i + '" style="left:' + k * 6.25 + '%"></b>'; }
+  for (let k = 0; k < 16; k++) {
+    const i = base + k, n = D.sqn[i] - 2; if (i >= max || n < 0) continue;
+    let run = 1; while (k + run < 16 && i + run < L && D.sqn[i + run] === 0) run++;
+    t += '<u class="' + (D.sqi[i] & 128 ? "acc" : "") + (D.sqSel >= i && D.sqSel < i + run ? " sel" : "") + (i >= L ? " fuori" : "") + '" style="left:' + k * 6.25 + "%;width:" + run * 6.25 + "%;top:" + y(n) + "%;height:" + h + '%"></u>';
+  }
+  g.innerHTML = t + "</div>";
+  const area = g.querySelector(".area");
+  area.onclick = e => {
+    const r = area.getBoundingClientRect(), k = Math.floor((e.clientX - r.left) / r.width * 16), riga = Math.floor((e.clientY - r.top) / r.height * span);
+    if (k < 0 || k > 15 || base + k >= max) return;
+    seqTocco(D, base + k, hi - Math.max(0, Math.min(span - 1, riga)));
+  };
+}
+const ST_X = 46, ST_W = 18, ST_MI = 98, ST_DEG = [0, 0, 1, 1, 2, 3, 3, 4, 4, 5, 5, 6], ST_DIE = [0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0], ST_NAT = [0, 2, 4, 5, 7, 9, 11];
+function staffFa(g, D, base, L, max) {
+  const yd = d => ST_MI - (d - 37) * 6;                     // il MI sul primo rigo è il grado 37 (DO4 = 35)
+  let t = '<svg viewBox="0 0 340 150" role="img" aria-label="La sequenza sul pentagramma">';
+  for (let k = 0; k < 16; k++) { const i = base + k; t += '<rect class="col' + (i === D.sqSel ? " sel" : "") + '" data-i="' + i + '" x="' + (ST_X + k * ST_W) + '" y="4" width="' + ST_W + '" height="142"/>'; }
+  for (let r = 0; r < 5; r++) t += '<line class="rigo" x1="6" x2="336" y1="' + (50 + r * 12) + '" y2="' + (50 + r * 12) + '"/>';
+  t += '<line class="ink" x1="6" x2="6" y1="50" y2="98"/><line class="ink" x1="336" x2="336" y1="50" y2="98" stroke-width="3"/><line class="ink" x1="331" x2="331" y1="50" y2="98"/>';
+  t += '<path class="chiave" d="M24 100 C24 108 15 108 16 101 M24 100 L20 36 C19 26 26 22 27 31 C28 42 11 52 11 68 C11 80 19 88 27 86 C35 84 36 72 29 68 C23 65 17 70 19 77"/>';
+  for (let k = 0; k < 16; k++) {
+    const i = base + k, n = D.sqn[i], x = ST_X + k * ST_W + ST_W / 2, cl = i >= L ? " fuori" : ""; if (i >= max) continue;
+    if (k && k % 4 === 0) t += '<line class="batt" x1="' + (x - ST_W / 2) + '" x2="' + (x - ST_W / 2) + '" y1="50" y2="98"/>';
+    if (n === 1) { t += '<rect class="pausa' + cl + '" x="' + (x - 4) + '" y="71" width="8" height="3.5"/>'; continue; }
+    if (n === 0) { t += '<path class="lega' + cl + '" d="M' + (x - ST_W + 5) + " 112 Q" + (x - ST_W / 2 + 1) + " 122 " + (x - 3) + ' 112"/>'; continue; }
+    const m = n - 2; let d = Math.floor(m / 12) * 7 + ST_DEG[m % 12], ott = 0;
+    while (d > 51) { d -= 7; ott++; } while (d < 30) { d += 7; ott--; }
+    const y = yd(d), su = d < 41;
+    for (let q = 35; q >= d; q -= 2) t += '<line class="rigo' + cl + '" x1="' + (x - 8) + '" x2="' + (x + 8) + '" y1="' + yd(q) + '" y2="' + yd(q) + '"/>';
+    for (let q = 47; q <= d; q += 2) t += '<line class="rigo' + cl + '" x1="' + (x - 8) + '" x2="' + (x + 8) + '" y1="' + yd(q) + '" y2="' + yd(q) + '"/>';
+    t += '<g class="nota' + cl + '"><ellipse cx="' + x + '" cy="' + y + '" rx="5.4" ry="4" transform="rotate(-22 ' + x + " " + y + ')"/>';
+    t += su ? '<line x1="' + (x + 4.8) + '" x2="' + (x + 4.8) + '" y1="' + (y - 1) + '" y2="' + (y - 30) + '"/>' : '<line x1="' + (x - 4.8) + '" x2="' + (x - 4.8) + '" y1="' + (y + 1) + '" y2="' + (y + 30) + '"/>';
+    if (ST_DIE[m % 12]) t += '<text x="' + (x - 13) + '" y="' + (y + 4) + '">♯</text>';
+    if (D.sqi[i] & 128) t += '<text class="acc" x="' + (x - 4) + '" y="' + (su ? y + 17 : y - 9) + '">&gt;</text>';
+    if (ott) t += '<text class="ott" x="' + (x - 5) + '" y="' + (ott > 0 ? 14 : 146) + '">' + (ott > 0 ? "8" : "8") + (Math.abs(ott) > 1 ? "×" + Math.abs(ott) : "") + (ott > 0 ? "↑" : "↓") + "</text>";
+    t += "</g>";
+  }
+  g.innerHTML = t + '<rect class="ph" x="-99" y="4" width="' + ST_W + '" height="142"/></svg>';
+  const svg = g.firstChild;
+  svg.onclick = e => {
+    const pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse()), x = pt.x, y = pt.y, k = Math.floor((x - ST_X) / ST_W);
+    if (k < 0 || k > 15 || base + k >= max) return;
+    const d = Math.max(30, Math.min(51, Math.round(37 + (ST_MI - y) / 6)));
+    seqTocco(D, base + k, Math.floor(d / 7) * 12 + ST_NAT[d % 7]);
+  };
+}
 function faSeq(s, D, P) {
   s.classList.add("larga"); s.dataset.passi = "sq";
   if (!D.passiOk) { aspettoPassi(s, D); return; }
-  const L = lungPassi(D, 16), max = P.note | 0 || 32; if (L <= 32) D.sqPag = 0;
-  if (L > 32 && max > 32) {
+  const L = lungPassi(D, 16), max = P.note | 0 || 32, vista = seqVista(D), per = vista ? 16 : 32;
+  const tv = el("div", "ptab viste");
+  VISTE.forEach((nome, m) => { const b = el("button", vista === m ? "su" : "", nome); b.onclick = () => {
+    D.sqVista = m; D.sqPag = Math.floor((D.sqSel | 0) / (m ? 16 : 32));
+    const t = trova(D, "SEQ", "VISTA"); if (t) { D.valori[t.ind] = m; spedisci(D, t.ind, m); }
+    disegna(); }; tv.append(b); });
+  s.append(tv);
+  const np = Math.ceil(Math.min(L, max) / per); if ((D.sqPag | 0) >= np) D.sqPag = 0;
+  if (np > 1) {
     const tab = el("div", "ptab");
-    [0, 1].forEach(m => { const b = el("button", (D.sqPag | 0) === m ? "su" : "", m ? "PASSI 33–64" : "PASSI 1–32"); b.onclick = () => { D.sqPag = m; D.sqSel = m * 32; disegna(); }; tab.append(b); });
+    for (let m = 0; m < np; m++) { const b = el("button", (D.sqPag | 0) === m ? "su" : "", (np > 2 ? "" : "PASSI ") + (m * per + 1) + "–" + (m + 1) * per); b.onclick = () => { D.sqPag = m; D.sqSel = m * per; disegna(); }; tab.append(b); }
     s.append(tab);
   }
-  const base = (D.sqPag | 0) * 32, g = el("div", "pseq");
-  if (D.sqSel == null || D.sqSel < base || D.sqSel >= base + 32) D.sqSel = base;
-  for (let k = 0; k < 32 && base + k < max; k++) {
+  const base = (D.sqPag | 0) * per, g = el("div", ["pseq", "proll", "pstaff"][vista]); g.dataset.base = base;
+  if (D.sqSel == null || D.sqSel < base || D.sqSel >= base + per) D.sqSel = base;
+  if (!vista) for (let k = 0; k < 32 && base + k < max; k++) {
     const i = base + k, b = el("button"); b.dataset.i = i; b.setAttribute("aria-label", "Passo " + (i + 1));
     b.onclick = () => { D.sqSel = i; passiDisegna(); };
     g.append(b);
@@ -414,7 +518,7 @@ function faSeq(s, D, P) {
   const tasti = [["NOTA −", nota((n, c) => c ? n - 1 : n)], ["NOTA +", nota((n, c) => c ? n + 1 : n)], ["OTTAVA −", nota((n, c) => c ? n - 12 : n)], ["OTTAVA +", nota((n, c) => c ? n + 12 : n)],
     ["PAUSA", fisso(1)], ["LEGA", fisso(0)], ["ACCENTO", info(x => x ^ 128)], ["LUNGA", info(x => x & 128 | ((x & 127) >= 8 ? 1 : (x & 127) + 1))]];
   tasti.forEach(([t, f], k) => { const b = el("button", "", t); b.dataset.k = k; b.onclick = f; ed.append(b); });
-  s.append(g, ed, el("p", "pnota", "Tocca un passo, poi scegli la nota. LUNGA: quanti passi dura (1–8). Il riquadro verde è il passo che suona."));
+  s.append(g, ed, el("p", "pnota", (vista ? "Tocca una colonna per scegliere il passo; toccala di nuovo all'altezza che vuoi per scrivere la nota" + (vista === 2 ? " (i diesis con NOTA +)" : "") + "." : "Tocca un passo, poi scegli la nota.") + " LUNGA: quanti passi dura (1–8). Il verde è il passo che suona."));
 }
 let passiT = 0;
 function passiDisegna() { if (passiT) return; passiT = requestAnimationFrame(() => { passiT = 0; passiOra_(true); }); }
@@ -440,6 +544,15 @@ function passiOra_(tutto) {
         b.replaceChildren(t[0], el("small", "", t[1]), u);
       }
       b.classList.toggle("ora", i === ora);
+    });
+    const max = P.note | 0 || 32;
+    s.querySelectorAll(".proll").forEach(g => {
+      const base = +g.dataset.base; if (tutto) rollFa(g, D, base, L, max);
+      g.querySelectorAll(".area b").forEach(b => b.classList.toggle("ora", +b.dataset.i === ora));
+    });
+    s.querySelectorAll(".pstaff").forEach(g => {
+      const base = +g.dataset.base; if (tutto) staffFa(g, D, base, L, max);
+      const ph = g.querySelector(".ph"), k = ora - base; if (ph) ph.setAttribute("x", k >= 0 && k < 16 ? ST_X + k * ST_W : -99);
     });
     if (tutto) {
       const i = D.sqSel | 0, n = D.sqn[i], t = notaTesto(n), chi = s.querySelector(".ped .chi");
@@ -644,7 +757,7 @@ function mostra(c) {
 function aggiorna(ind) {
   const D = cur(), x = D.valori[ind];
   if (D.mappa && ind === stileInd(D.mappa)) vesti();
-  if (D.guardo) { const t = trova(D, "SEQ", "PASSI"); if (t && t.ind === ind) disegna(); }   // cambiato lo STILE sull'FM-1 (o qui): la pagina si riveste
+  if (D.guardo) { const t = trova(D, "SEQ", "PASSI"); if (t && t.ind === ind) disegna(); const tv = trova(D, "SEQ", "VISTA"); if (tv && tv.ind === ind) { D.sqPag = Math.floor((D.sqSel | 0) / (x ? 16 : 32)); disegna(); } }   // cambiato lo STILE sull'FM-1 (o qui): la pagina si riveste
   const c = document.querySelector('.cella[data-ind="' + ind + '"]'); if (c) mostra(c);
   const m = document.querySelector('.mano[data-ind="' + ind + '"] input');
   if (m && x != null && document.activeElement !== m) m.value = x;
