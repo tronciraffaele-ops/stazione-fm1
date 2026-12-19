@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0c0e">
+<meta name="mobile-web-app-capable" content="yes">
 <title>FM-1 sul telefono</title>
 <style>
 /* L'aspetto è quello dello schermo dell'FM-1: fondo nero, intestazione con parte e pagina, quattro riquadri (K1 rosa,
@@ -142,7 +143,10 @@ input[type=range]::-moz-range-thumb { width: 22px; height: 34px; background: var
 }
 /* telefono coricato largo (o piccolo tablet basso): due strisce affiancate non servono; sopra i 1000 sì */
 }
-.via_link[hidden] { display: none }
+.via_link[hidden], .chip[hidden] { display: none }
+.chip.pieno_b { margin-left: auto; flex: none; }
+#dispositivi { overflow: visible; }
+#dispositivi .chip.disp { flex: 0 1 auto; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .via_link small { display: block; font-size: .72em; opacity: .75; margin-top: 3px; text-transform: none; letter-spacing: 0 }
 </style>
 </head>
@@ -256,6 +260,7 @@ function disegnaTutto() {
     return b;
   }));
   if (disp.length && !centralina) { const p = el("button", "chip", "+"); p.setAttribute("aria-label", "Aggiungi un FM-1"); p.onclick = () => { $("entra").hidden = !$("entra").hidden; }; box.append(p); }
+  box.append(tastoPieno());
   const D = cur(), pronto = !!(D && D.mappa);
   $("sopra").hidden = !pronto;
   $("entra").hidden = pronto && !centralina;
@@ -528,6 +533,19 @@ function finto(n) {
     }
   }, () => {});
 }
+/* (19/12) schermo intero: via la barra del browser (dove il browser lo permette; nella app installata non serve) */
+function tastoPieno() {
+  const de = document.documentElement, puo = de.requestFullscreen || de.webkitRequestFullscreen;
+  const b = el("button", "chip pieno_b", document.fullscreenElement || document.webkitFullscreenElement ? "\u2715" : "\u26F6");
+  b.setAttribute("aria-label", "Schermo intero"); b.title = "Schermo intero";
+  if (!puo || matchMedia("(display-mode: standalone), (display-mode: fullscreen)").matches) b.hidden = true;
+  b.onclick = () => {
+    if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    else { const r = puo.call(de, { navigationUI: "hide" }); if (r && r.catch) r.catch(() => {}); }
+  };
+  return b;
+}
+document.addEventListener("fullscreenchange", () => disegnaTutto());
 $("via_bt").onclick = () => viaBluetooth(false);
 $("via_usb").onclick = viaUsb;
 $("via_prova").onclick = () => Object.keys(MAPPE).forEach(n => finto(+n));
