@@ -198,6 +198,21 @@
    "simulatore": "simulatori/farfyson/"
   },
   {
+   "nome": "FARFY-SON (in prova)",
+   "versione": "0.9.12",
+   "file": "farfy-son-0.9.12.fwsc",
+   "famiglia": "farfyson3",
+   "cosa": "Le tastiere italiane degli anni '60 e '70 in sintesi, rifatte sullo scheletro comune NOCTIS: 12 organi combo a divisori con le linguette, string machine, synth italiani mono, poly e parafonici, piani elettrici (Davoli a lamelle), organetti e fisarmonica, l'unità ritmica da balera con 16 ritmi e l'accompagnamento a un dito, una drum machine a 6 kit, eco a tamburo e molla. Le cinque famiglie allo stesso volume, sei stili, 16 scene. IN PROVA (non ancora provata su un FM-1 vero): con SYNC (manda o segue il clock MIDI), GIRO, EVOLVE nuovo, LEGATI, NOTE BT, controllo dal telefono coi passi di batteria e sequenza, tastiera SMK-25 e Cardputer. Se qualcosa non va, rimetti la versione stabile qui accanto.",
+   "logo": "logo-farfy-son.png",
+   "serie": [
+    "0.9.4",
+    "0.99.99"
+   ],
+   "ordine": 3.5,
+   "guida": "guide/farfy-son.pdf",
+   "simulatore": "simulatori/farfyson/"
+  },
+  {
    "nome": "OTTOCIFRE 2",
    "versione": "0.9.14",
    "file": "ottocifre-0.9.14.fwsc",
