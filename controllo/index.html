@@ -49,11 +49,11 @@ main { padding: 10px; max-width: 620px; margin: 0 auto; }
 .schermo .cima span { flex: 1; text-align: right; color: var(--dim); font-size: 14px; }
 .schermo .cima i { font-style: normal; background: var(--amb); color: var(--su-amb); padding: 2px 7px; font-weight: 700; font-size: 14px; }
 .schermo .cima button { padding: 3px 7px; font-size: 11px; color: var(--dim); }
-.griglia { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.cella { background: var(--tile); border: 3px solid color-mix(in srgb, var(--c) 45%, var(--scr)); min-height: 104px; display: flex; flex-direction: column; padding: 0; text-align: center; border-radius: 0; overflow: hidden; }
+.griglia { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }   /* (20/12) minmax(0): i quadrati tutti larghi uguali, qualunque testo abbiano dentro */
+.cella { background: var(--tile); border: 3px solid color-mix(in srgb, var(--c) 45%, var(--scr)); height: 104px; display: flex; flex-direction: column; padding: 0; text-align: center; border-radius: 0; overflow: hidden; }
 .cella.k0 { --c: var(--k1); } .cella.k1 { --c: var(--k2); } .cella.k2 { --c: var(--k3); } .cella.k3 { --c: var(--k4); }
 .cella .n { background: color-mix(in srgb, var(--c) 38%, var(--scr)); color: var(--fg); padding: 5px 4px; font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.cella .v { flex: 1; display: flex; align-items: center; justify-content: center; padding: 6px 4px; font-size: 24px; line-height: 1.05; overflow-wrap: anywhere; }
+.cella .v { flex: 1; min-height: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; padding: 6px 4px; font-size: 24px; line-height: 1.05; overflow-wrap: anywhere; }
 .cella .v.lungo { font-size: 17px; } .cella .v.ign { color: var(--dim); opacity: .6; }
 .cella .b { height: 12px; margin: 0 6px 6px; background: var(--guida); position: relative; }
 .cella .b u { position: absolute; left: 0; top: 0; bottom: 0; background: var(--c); }
@@ -92,7 +92,7 @@ input[type=range]::-moz-range-thumb { width: 22px; height: 34px; background: var
   .arm .lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 6px; }
   .arm .toni { grid-template-columns: repeat(12, 1fr); max-width: 760px; }
 }
-@media (min-width: 1100px) { #pagine { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); } .cella { min-height: 120px; } .cella .v { font-size: 27px; } }
+@media (min-width: 1100px) { #pagine { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); } .cella { height: 120px; } .cella .v { font-size: 27px; } }
 /* (19/12) in largo la testata sta su due righe: sopra strumenti, parti e preset in fila; sotto TUTTE le sezioni,
    divise in parti uguali sulla larghezza (niente scorrimento: si stringono e si allargano con lo schermo) */
 #sezioni { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; overflow: visible; }
@@ -137,7 +137,7 @@ input[type=range]::-moz-range-thumb { width: 22px; height: 34px; background: var
   .schermo .cima { padding: 0 2px 4px; }
   .schermo .cima b { font-size: 13px; } .schermo .cima span, .schermo .cima i { font-size: 12px; }
   .griglia { gap: 6px; }
-  .cella { min-height: 74px; } .cella .n { font-size: 12px; padding: 3px 4px; } .cella .v { font-size: 21px; padding: 3px 4px; } .cella .v.lungo { font-size: 15px; }
+  .cella { height: 74px; } .cella .n { font-size: 12px; padding: 3px 4px; } .cella .v { font-size: 21px; padding: 3px 4px; } .cella .v.lungo { font-size: 15px; }
   .cella .b { height: 9px; margin: 0 5px 5px; }
   .mano { margin-top: 5px; } .mano button { height: 36px; } input[type=range] { height: 36px; }
   .scelte { margin-top: 5px; gap: 4px; } .scelte button { padding: 6px 9px; }
@@ -155,7 +155,7 @@ input[type=range]::-moz-range-thumb { width: 22px; height: 34px; background: var
   header .barra #arm_b { grid-row: 1; }
   header #sezioni { grid-auto-rows: minmax(22px, 1fr); min-height: 126px; gap: 3px; }
   header #sezioni .chip { font-size: 12px; }
-  .cella { min-height: 62px; } .cella .v { font-size: 19px; }
+  .cella { height: 62px; } .cella .v { font-size: 19px; }
 }
 /* telefono coricato largo (o piccolo tablet basso): due strisce affiancate non servono; sopra i 1000 sì */
 }
@@ -189,7 +189,7 @@ body[data-aspetto=lcd] .schermo .cima span { text-align: left; color: var(--fg);
 body[data-aspetto=lcd] .schermo .cima i { background: transparent; color: var(--dim); font-size: 17px; font-weight: 400; padding: 0; }
 body[data-aspetto=lcd] .schermo .cima button { border-color: var(--dim); }
 body[data-aspetto=lcd] .griglia { gap: 7px; }
-body[data-aspetto=lcd] .cella { border: 1px solid var(--dim); background: transparent; text-align: left; min-height: 96px; }
+body[data-aspetto=lcd] .cella { border: 1px solid var(--dim); background: transparent; text-align: left; height: 96px; }
 body[data-aspetto=lcd] .cella .n { background: transparent; color: var(--dim); text-align: left; padding: 5px 6px 0; font-weight: 400; font-size: 12px; letter-spacing: .1em; display: flex; align-items: center; gap: 6px; }
 body[data-aspetto=lcd] .cella .n::before { flex: none; width: 15px; height: 15px; line-height: 15px; text-align: center; font-size: 11px; background: var(--c); color: var(--scr); letter-spacing: 0; }
 body[data-aspetto=lcd] .cella.k0 .n::before { content: "1"; } body[data-aspetto=lcd] .cella.k1 .n::before { content: "2"; }
@@ -245,7 +245,7 @@ body[data-aspetto=lcd] input[type=range]::-moz-range-thumb { background: var(--f
       </label>
     </div>
     <div id="diario"></div>
-    <p style="margin:10px 0 0;font-size:12px;opacity:.6">Pagina del 20/12, n. 4</p>
+    <p style="margin:10px 0 0;font-size:12px;opacity:.6">Pagina del 20/12, n. 5</p>
   </div>
   <div class="arm" id="armonie" hidden></div>
   <div id="pagine"></div>
@@ -357,7 +357,7 @@ function disegnaTutto() {
     b.onclick = () => { if (att !== i) { att = i; disegnaTutto(); } else if (!centralina && confirm("Stacco " + D.nome + "?")) { D.chiudi(); togli(D, ""); } };
     return b;
   }));
-  if (disp.length && !centralina) { const p = el("button", "chip", "+ FM-1"); p.append(el("small", "", "n. 4")); p.setAttribute("aria-label", "Aggiungi un FM-1"); p.onclick = () => { if (navigator.bluetooth) { diario("Cerco gli FM-1… scegli il secondo nell'elenco."); viaBluetooth(false); } else { diario("Questo browser non ha il Bluetooth per le pagine: usa Chrome."); $("entra").hidden = !$("entra").hidden; if (!$("entra").hidden) $("entra").scrollIntoView({block: "center"}); } };   /* (20/12) apre subito l'elenco Bluetooth: il riquadro si richiudeva al primo dato in arrivo */ box.append(p); }
+  if (disp.length && !centralina) { const p = el("button", "chip", "+ FM-1"); p.append(el("small", "", "n. 5")); p.setAttribute("aria-label", "Aggiungi un FM-1"); p.onclick = () => { if (navigator.bluetooth) { diario("Cerco gli FM-1… scegli il secondo nell'elenco."); viaBluetooth(false); } else { diario("Questo browser non ha il Bluetooth per le pagine: usa Chrome."); $("entra").hidden = !$("entra").hidden; if (!$("entra").hidden) $("entra").scrollIntoView({block: "center"}); } };   /* (20/12) apre subito l'elenco Bluetooth: il riquadro si richiudeva al primo dato in arrivo */ box.append(p); }
   box.append(tastoPieno());
   const D = cur(), pronto = !!(D && D.mappa);
   $("sopra").hidden = !pronto;
