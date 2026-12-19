@@ -350,7 +350,7 @@ function disegnaTutto() {
     b.onclick = () => { if (att !== i) { att = i; disegnaTutto(); } else if (!centralina && confirm("Stacco " + D.nome + "?")) { D.chiudi(); togli(D, ""); } };
     return b;
   }));
-  if (disp.length && !centralina) { const p = el("button", "chip", "+ FM-1"); p.setAttribute("aria-label", "Aggiungi un FM-1"); p.onclick = () => { $("entra").hidden = !$("entra").hidden; }; box.append(p); }
+  if (disp.length && !centralina) { const p = el("button", "chip", "+ FM-1"); p.setAttribute("aria-label", "Aggiungi un FM-1"); p.onclick = () => { if (navigator.bluetooth) viaBluetooth(false); else { $("entra").hidden = !$("entra").hidden; if (!$("entra").hidden) $("entra").scrollIntoView({block: "center"}); } };   /* (20/12) apre subito l'elenco Bluetooth: il riquadro si richiudeva al primo dato in arrivo */ box.append(p); }
   box.append(tastoPieno());
   const D = cur(), pronto = !!(D && D.mappa);
   $("sopra").hidden = !pronto;
