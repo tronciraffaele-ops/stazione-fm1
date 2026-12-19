@@ -534,7 +534,7 @@ function btLeggi(D, dv) {
 async function viaBluetooth(tutti) {
   if (!navigator.bluetooth) { diario("Questo browser non ha il Bluetooth per le pagine. Usa Chrome su Android (o Chrome/Edge sul computer); la pagina va aperta da un indirizzo https."); return; }
   try {
-    const dev = await navigator.bluetooth.requestDevice(tutti ? {acceptAllDevices: true, optionalServices: [BT_SERVIZIO]} : {filters: [{services: [BT_SERVIZIO]}]});
+    const dev = await navigator.bluetooth.requestDevice(tutti ? {acceptAllDevices: true, optionalServices: [BT_SERVIZIO]} : {filters: [{services: [BT_SERVIZIO]}, ...["FM-1", "FM1", "NOCTIS", "LUMEN", "BABA", "OTTO", "FARFY", "POLLAIO"].map(n => ({namePrefix: n}))], optionalServices: [BT_SERVIZIO]}   /* (19/12) anche per nome: l'FM-1 nell'annuncio può non dire il servizio MIDI, e allora l'elenco restava vuoto */);
     if (disp.some(D => D.id === dev.id)) { diario("Questo FM-1 è già collegato."); return; }
     diario("Mi collego a " + (dev.name || "FM-1") + "…");
     const gatt = await dev.gatt.connect();
