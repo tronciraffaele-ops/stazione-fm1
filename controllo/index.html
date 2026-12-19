@@ -104,18 +104,44 @@ input[type=range]::-moz-range-thumb { width: 22px; height: 34px; background: var
   header #sezioni { flex: 0 0 100%; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; }
   header #sezioni .chip { padding: 7px 2px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: clip; font-size: clamp(11px, 1.45vw, 16px); }
 }
-/* telefono coricato: poco spazio in altezza, quindi la testata non resta fissa e i riquadri sono più bassi */
+/* (19/12) telefono coricato: una plancia. A sinistra una colonna fissa con strumenti, parti, preset e TUTTE le sezioni
+   (due per riga, alte quanto lo spazio che resta); a destra le pagine, ognuna su una striscia con K1..K4 in fila,
+   come le quattro manopole dell'FM-1. Così in altezza non si spreca niente e ogni pagina si vede intera. */
 @media (orientation: landscape) and (max-height: 520px) {
-  header { padding: calc(4px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) 4px calc(10px + env(safe-area-inset-left)); gap: 4px 8px; border-bottom-width: 1px; }
-  header button, header select { padding: 4px 8px; font-size: 12px; }
-  header .chip.disp small { display: inline; margin-left: 5px; }
-  header .barra label { font-size: 11px; }
-  header #sezioni .chip { padding: 5px 2px; }
-  select { max-width: 170px; }
-  main { padding-left: calc(10px + env(safe-area-inset-left)); padding-right: calc(10px + env(safe-area-inset-right)); }
-  #pagine { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 8px; }
-  .cella { min-height: 78px; } .cella .v { font-size: 20px; } .cella .v.lungo { font-size: 15px; }
-  .barra { padding-top: 6px; }
+  :root { --rail: 178px; }
+  body { padding: 0; }
+  header { position: fixed; left: 0; top: 0; bottom: 0; width: calc(var(--rail) + env(safe-area-inset-left)); display: flex; flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 5px;
+           padding: calc(6px + env(safe-area-inset-top)) 6px calc(6px + env(safe-area-inset-bottom)) calc(6px + env(safe-area-inset-left)); border-bottom: 0; border-right: 2px solid var(--line); overflow-y: auto; scrollbar-width: none; }
+  header::-webkit-scrollbar { display: none; }
+  header button, header select { padding: 5px 6px; font-size: 12px; }
+  header .chips { flex-wrap: wrap; gap: 4px; }
+  header #dispositivi { flex-wrap: nowrap; }
+  header #dispositivi .chip { flex: 1 1 0; min-width: 0; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 10px; padding: 6px 3px; }
+  header #dispositivi .chip[aria-label] { flex: 0 0 26px; font-size: 13px; }
+  header #parti .chip { flex: 1 1 auto; text-align: center; }
+  header .chip.disp small { display: none; }
+  header .barra { flex: none; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px; }
+  header .barra label { grid-column: 1 / -1; }
+  header .barra #arm_b { grid-row: 1; grid-column: 2; }
+  header .barra label { font-size: 10px; }
+  header select { max-width: none; width: 100%; }
+  header #sezioni { flex: 1 0 auto; grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: 1fr 1fr; grid-auto-rows: minmax(28px, 1fr); gap: 4px; min-height: 156px; }
+  header #sezioni .chip { padding: 0 2px; font-size: 13px; }
+  main { margin: 0 0 0 calc(var(--rail) + env(safe-area-inset-left)); max-width: none; padding: 6px calc(8px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) 8px; }
+  #pagine { display: grid; grid-template-columns: 1fr; gap: 6px; }
+  .schermo { margin: 0; padding: 5px 6px 6px; }
+  .schermo .cima { padding: 0 2px 4px; }
+  .schermo .cima b { font-size: 13px; } .schermo .cima span, .schermo .cima i { font-size: 12px; }
+  .griglia { grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .cella { min-height: 74px; } .cella .n { font-size: 12px; padding: 3px 4px; } .cella .v { font-size: 21px; padding: 3px 4px; } .cella .v.lungo { font-size: 15px; }
+  .cella .b { height: 9px; margin: 0 5px 5px; }
+  .mano { margin-top: 5px; } .mano button { height: 36px; } input[type=range] { height: 36px; }
+  .scelte { margin-top: 5px; gap: 4px; } .scelte button { padding: 6px 9px; }
+  .arm .lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 5px; }
+  .arm .toni { grid-template-columns: repeat(12, 1fr); }
+}
+/* telefono coricato largo (o piccolo tablet basso): due strisce affiancate non servono; sopra i 1000 sì */
+@media (orientation: landscape) and (max-height: 520px) and (min-width: 1000px) { #pagine { grid-template-columns: 1fr 1fr; } }
 }
 .via_link[hidden] { display: none }
 .via_link small { display: block; font-size: .72em; opacity: .75; margin-top: 3px; text-transform: none; letter-spacing: 0 }
