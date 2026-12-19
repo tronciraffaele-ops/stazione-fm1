@@ -16,7 +16,7 @@
   --mono: ui-monospace, "SF Mono", "Roboto Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace;
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-html, body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.3 var(--mono); text-transform: uppercase; letter-spacing: .03em; }
+html, body { overscroll-behavior-y: none; margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.3 var(--mono); text-transform: uppercase; letter-spacing: .03em; }
 body { padding: 0 0 calc(28px + env(safe-area-inset-bottom)); }
 header { position: sticky; top: 0; z-index: 5; background: var(--head); border-bottom: 2px solid var(--line); padding: calc(8px + env(safe-area-inset-top)) 10px 8px; }
 .riga { display: flex; align-items: center; gap: 8px; }
@@ -224,7 +224,7 @@ body[data-aspetto=lcd] input[type=range]::-moz-range-thumb { background: var(--f
     <div class="barra">
       <select id="preset" aria-label="Preset"></select>
       <label data-b="Segui"><input type="checkbox" id="segui" checked> <span>Segui l'FM-1</span></label>
-      <label id="legati_l" data-b="Legati" hidden><input type="checkbox" id="legati" checked> <span>Scala e giro uguali</span></label>
+      <label id="legati_l" data-b="Legati" hidden><input type="checkbox" id="legati" checked> <span>Scala, giro e tempo uguali</span></label>
       <button id="arm_b">Armonie</button>
     </div>
     <div class="chips" id="sezioni"></div>
@@ -350,7 +350,7 @@ function disegnaTutto() {
     b.onclick = () => { if (att !== i) { att = i; disegnaTutto(); } else if (!centralina && confirm("Stacco " + D.nome + "?")) { D.chiudi(); togli(D, ""); } };
     return b;
   }));
-  if (disp.length && !centralina) { const p = el("button", "chip", "+"); p.setAttribute("aria-label", "Aggiungi un FM-1"); p.onclick = () => { $("entra").hidden = !$("entra").hidden; }; box.append(p); }
+  if (disp.length && !centralina) { const p = el("button", "chip", "+ FM-1"); p.setAttribute("aria-label", "Aggiungi un FM-1"); p.onclick = () => { $("entra").hidden = !$("entra").hidden; }; box.append(p); }
   box.append(tastoPieno());
   const D = cur(), pronto = !!(D && D.mappa);
   $("sopra").hidden = !pronto;
@@ -522,7 +522,7 @@ function btLeggi(D, dv) {
     const b = dv.getUint8(i);
     if (b & 0x80) {
       if (ora) { ora = false; continue; }              // l'ora del messaggio
-      if (b >= 0xF8) { ora = true; continue; }         // tempo reale (clock…): non tocca lo stato in corso
+      if (b >= 0xF8) { if (b !== 0xFE && $("legati").checked) for (const A of disp) if (A !== D) A.manda([[b]]); ora = true; continue; }   // tempo reale: non tocca lo stato in corso; (20/12) clock e play/stop passano all'altro FM-1 (MANDA -> SEGUE)
       stato = b; dati = []; continue;
     }
     if (stato < 0x80 || stato >= 0xF0) continue;       // dati senza stato, o dentro un SysEx
