@@ -41,7 +41,7 @@ main { padding: 10px; max-width: 620px; margin: 0 auto; }
 .avviso a { color: var(--amb); }
 #diario { color: var(--dim); font-size: 13px; margin-top: 10px; white-space: pre-wrap; }
 /* uno «schermo» per pagina */
-.schermo { margin: 0 0 14px; border: 2px solid var(--line); border-radius: 6px; padding: 8px; background: #000; }
+.schermo { min-width: 0; margin: 0 0 14px; border: 2px solid var(--line); border-radius: 6px; padding: 8px; background: #000; }
 .schermo.fm { border-color: var(--k3); }
 .schermo .cima { display: flex; align-items: center; gap: 8px; padding: 2px 2px 8px; }
 .schermo .cima b { border-left: 6px solid var(--fg); padding-left: 8px; font-size: 16px; }
@@ -62,7 +62,7 @@ main { padding: 10px; max-width: 620px; margin: 0 auto; }
 .cella.vuota { border-color: #1a1b1e; background: #111214; }
 .mano { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
 .mano button { width: 48px; height: 44px; padding: 0; font-size: 24px; flex: none; }
-input[type=range] { flex: 1; -webkit-appearance: none; appearance: none; height: 44px; background: transparent; margin: 0; }
+input[type=range] { flex: 1; min-width: 0; -webkit-appearance: none; appearance: none; height: 44px; background: transparent; margin: 0; }
 input[type=range]::-webkit-slider-runnable-track { height: 10px; background: var(--tile); }
 input[type=range]::-moz-range-track { height: 10px; background: var(--tile); }
 input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 34px; background: var(--amb); margin-top: -12px; border: 0; border-radius: 2px; }
