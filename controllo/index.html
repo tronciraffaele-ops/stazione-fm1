@@ -110,6 +110,7 @@ input[type=range]::-moz-range-thumb { width: 22px; height: 34px; background: var
    come lo schermo dell'FM-1. Così in altezza non si spreca niente e ogni pagina si vede intera. */
 @media (orientation: landscape) and (max-height: 520px) {
   :root { --rail: 178px; }
+  html, body { overflow-x: hidden; }
   body { padding: 0; }
   header { position: fixed; left: 0; top: 0; bottom: 0; width: calc(var(--rail) + env(safe-area-inset-left)); display: flex; flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 5px;
            padding: calc(6px + env(safe-area-inset-top)) 6px calc(6px + env(safe-area-inset-bottom)) calc(6px + env(safe-area-inset-left)); border-bottom: 0; border-right: 2px solid var(--line); overflow-y: auto; scrollbar-width: none; }
@@ -141,6 +142,19 @@ input[type=range]::-moz-range-thumb { width: 22px; height: 34px; background: var
   .arm .lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 5px; }
   .arm .toni { grid-template-columns: repeat(12, 1fr); }
 }
+/* coricato e MOLTO basso (la barra del browser si mangia lo schermo): la colonna si stringe perché le sezioni
+   restino tutte visibili; le due spunte su una riga sola, col nome corto */
+@media (orientation: landscape) and (max-height: 350px) {
+  header { gap: 4px; padding-top: 4px; padding-bottom: 4px; }
+  header button, header select { padding: 3px 5px; }
+  header .barra label { grid-column: auto; font-size: 10px; gap: 3px; }
+  header .barra label span { display: none; }
+  header .barra label::after { content: attr(data-b); }
+  header .barra #arm_b { grid-row: 1; }
+  header #sezioni { grid-auto-rows: minmax(22px, 1fr); min-height: 126px; gap: 3px; }
+  header #sezioni .chip { font-size: 12px; }
+  .cella { min-height: 62px; } .cella .v { font-size: 19px; }
+}
 /* telefono coricato largo (o piccolo tablet basso): due strisce affiancate non servono; sopra i 1000 sì */
 }
 .via_link[hidden], .chip[hidden] { display: none }
@@ -157,8 +171,8 @@ input[type=range]::-moz-range-thumb { width: 22px; height: 34px; background: var
     <div class="chips" id="parti"></div>
     <div class="barra">
       <select id="preset" aria-label="Preset"></select>
-      <label><input type="checkbox" id="segui" checked> Segui l'FM-1</label>
-      <label id="legati_l" hidden><input type="checkbox" id="legati" checked> Scala e giro uguali</label>
+      <label data-b="Segui"><input type="checkbox" id="segui" checked> <span>Segui l'FM-1</span></label>
+      <label id="legati_l" data-b="Legati" hidden><input type="checkbox" id="legati" checked> <span>Scala e giro uguali</span></label>
       <button id="arm_b">Armonie</button>
     </div>
     <div class="chips" id="sezioni"></div>
@@ -546,6 +560,15 @@ function tastoPieno() {
   return b;
 }
 document.addEventListener("fullscreenchange", () => disegnaTutto());
+/* telefono coricato dentro il browser: al primo tocco si va a schermo intero da soli (una volta; col tasto si esce e si rientra) */
+let pienoProvato = false;
+document.addEventListener("click", () => {
+  if (pienoProvato) return;
+  const de = document.documentElement, puo = de.requestFullscreen || de.webkitRequestFullscreen;
+  if (!puo || !matchMedia("(pointer: coarse) and (orientation: landscape)").matches || matchMedia("(display-mode: standalone), (display-mode: fullscreen)").matches) return;
+  pienoProvato = true;
+  if (!document.fullscreenElement && !document.webkitFullscreenElement) { const r = puo.call(de, { navigationUI: "hide" }); if (r && r.catch) r.catch(() => {}); }
+}, true);
 $("via_bt").onclick = () => viaBluetooth(false);
 $("via_usb").onclick = viaUsb;
 $("via_prova").onclick = () => Object.keys(MAPPE).forEach(n => finto(+n));
