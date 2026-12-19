@@ -73,7 +73,7 @@ input[type=range]::-moz-range-thumb { width: 22px; height: 34px; background: var
 .scelte { display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 6px; margin-top: 8px; height: var(--cmd, 44px); }
 .scelte::-webkit-scrollbar { display: none; }
 .scelte button { flex: 1 0 auto; height: 100%; padding: 0 10px; font-size: 13px; white-space: nowrap; }
-.schermo { display: flex; flex-direction: column; } .schermo .solo { flex: 1; display: flex; align-items: center; justify-content: center; min-height: calc(2 * var(--cel, 104px) + var(--cmd, 44px) + 16px); box-sizing: border-box; }
+.schermo { display: flex; flex-direction: column; } .schermo .solo { flex: 1; display: flex; align-items: center; justify-content: center; min-height: calc(2 * var(--cel, 104px) + var(--gap, 8px) + var(--cmd, 44px) + var(--mt, 8px)); padding-top: 0; padding-bottom: 0; box-sizing: border-box; }
 .scelte button.su { background: var(--amb); color: var(--su-amb); border-color: var(--amb); font-weight: 700; }
 .arm { border: 2px solid var(--amb); border-radius: 6px; padding: 8px; margin: 0 0 14px; background: var(--scr); }
 .arm h2 { margin: 0 0 6px; font-size: 14px; color: var(--amb); }
@@ -144,7 +144,7 @@ input[type=range]::-moz-range-thumb { width: 22px; height: 34px; background: var
   .cella { height: 74px; } .cella .n { font-size: 12px; padding: 3px 4px; } .cella .v { font-size: 21px; padding: 3px 4px; } .cella .v.lungo { font-size: 15px; }
   .cella .b { height: 9px; margin: 0 5px 5px; }
   .mano { margin-top: 5px; } .mano button { height: 36px; } input[type=range] { height: 36px; }
-  .schermo { --cmd: 36px; --cel: 74px; } .comandi { height: calc(var(--cmd) + 5px); } .scelte { margin-top: 5px; }
+  .schermo { --cmd: 36px; --cel: 74px; --gap: 6px; --mt: 5px; } .comandi { height: calc(var(--cmd) + 5px); } .scelte { margin-top: 5px; }
   .scelte { gap: 4px; } .scelte button { padding: 0 9px; }
   .arm .lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 5px; }
   .arm .toni { grid-template-columns: repeat(12, 1fr); }
@@ -193,7 +193,7 @@ body[data-aspetto=lcd] .schermo .cima b { border: 0; background: var(--amb); col
 body[data-aspetto=lcd] .schermo .cima span { text-align: left; color: var(--fg); font-size: 17px; }
 body[data-aspetto=lcd] .schermo .cima i { background: transparent; color: var(--dim); font-size: 17px; font-weight: 400; padding: 0; }
 body[data-aspetto=lcd] .schermo .cima button { border-color: var(--dim); }
-body[data-aspetto=lcd] .griglia { gap: 7px; } body[data-aspetto=lcd] .schermo { --cel: 96px; }
+body[data-aspetto=lcd] .griglia { gap: 7px; } body[data-aspetto=lcd] .schermo { --cel: 96px; --gap: 7px; }
 body[data-aspetto=lcd] .cella { border: 1px solid var(--dim); background: transparent; text-align: left; height: 96px; }
 body[data-aspetto=lcd] .cella .n { background: transparent; color: var(--dim); text-align: left; padding: 5px 6px 0; font-weight: 400; font-size: 12px; letter-spacing: .1em; display: flex; align-items: center; gap: 6px; }
 body[data-aspetto=lcd] .cella .n::before { flex: none; width: 15px; height: 15px; line-height: 15px; text-align: center; font-size: 11px; background: var(--c); color: var(--scr); letter-spacing: 0; }
@@ -219,6 +219,30 @@ body[data-aspetto=lcd] input[type=range]::-moz-range-thumb { background: var(--f
 #dispositivi { overflow: visible; }
 #dispositivi .chip.disp { flex: 0 1 auto; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .via_link small { display: block; font-size: .72em; opacity: .75; margin-top: 3px; text-transform: none; letter-spacing: 0 }
+/* (20/12) la testata di ogni riquadro sta SEMPRE su una riga (un titolo lungo si accorcia coi puntini): andando a capo
+   allungava il riquadro e spingeva fuori il bottone «sull'FM-1» */
+.schermo .cima { flex-wrap: nowrap; min-width: 0; }
+.schermo .cima b, .schermo .cima i, .schermo .cima button { flex: none; white-space: nowrap; }
+.schermo .cima span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#dispositivi .chip[aria-label] small { margin-left: 5px; font-size: 11px; }
+/* telefono coricato: anche OTTOCIFRE e BABA compatti come LUMEN (le loro regole d'aspetto vincevano e i quadrati restavano alti) */
+@media (orientation: landscape) and (max-height: 520px) {
+  header #dispositivi .chip[aria-label] small { display: none; }
+  header #parti .chip { flex: 1 1 auto; letter-spacing: 0; font-size: 10px; padding: 5px 3px; text-overflow: ellipsis; }
+  body[data-aspetto] .schermo { --cel: 74px; padding: 5px 6px 6px; }
+  body[data-aspetto] .griglia { gap: 6px; } body[data-aspetto] .schermo { --gap: 6px; }
+  body[data-aspetto] .schermo .cima { padding: 0 2px 4px; margin-bottom: 4px; gap: 6px; }
+  body[data-aspetto] .schermo .cima b { font-size: 12px; padding: 1px 5px; }
+  body[data-aspetto] .schermo .cima span, body[data-aspetto] .schermo .cima i { font-size: 13px; }
+  body[data-aspetto] .schermo .cima button { font-size: 10px; padding: 2px 5px; }
+  body[data-aspetto] .cella { height: 74px; }
+  body[data-aspetto] .cella .v { font-size: 21px; } body[data-aspetto] .cella .v.lungo { font-size: 15px; }
+  body[data-aspetto=lcd] .cella .n { padding: 3px 5px 0; font-size: 11px; }
+  body[data-aspetto=lcd] .cella .b { margin: 0 5px 5px; }
+}
+@media (orientation: landscape) and (max-height: 350px) {
+  body[data-aspetto] .schermo { --cel: 62px; } body[data-aspetto] .cella { height: 62px; } body[data-aspetto] .cella .v { font-size: 19px; }
+}
 </style>
 </head>
 <body>
@@ -250,7 +274,7 @@ body[data-aspetto=lcd] input[type=range]::-moz-range-thumb { background: var(--f
       </label>
     </div>
     <div id="diario"></div>
-    <p style="margin:10px 0 0;font-size:12px;opacity:.6">Pagina del 20/12, n. 6</p>
+    <p style="margin:10px 0 0;font-size:12px;opacity:.6">Pagina del 20/12, n. 7</p>
   </div>
   <div class="arm" id="armonie" hidden></div>
   <div id="pagine"></div>
@@ -362,7 +386,7 @@ function disegnaTutto() {
     b.onclick = () => { if (att !== i) { att = i; disegnaTutto(); } else if (!centralina && confirm("Stacco " + D.nome + "?")) { D.chiudi(); togli(D, ""); } };
     return b;
   }));
-  if (disp.length && !centralina) { const p = el("button", "chip", "+ FM-1"); p.append(el("small", "", "n. 6")); p.setAttribute("aria-label", "Aggiungi un FM-1"); p.onclick = () => { if (navigator.bluetooth) { diario("Cerco gli FM-1… scegli il secondo nell'elenco."); viaBluetooth(false); } else { diario("Questo browser non ha il Bluetooth per le pagine: usa Chrome."); $("entra").hidden = !$("entra").hidden; if (!$("entra").hidden) $("entra").scrollIntoView({block: "center"}); } };   /* (20/12) apre subito l'elenco Bluetooth: il riquadro si richiudeva al primo dato in arrivo */ box.append(p); }
+  if (disp.length && !centralina) { const p = el("button", "chip", "+"); p.append(el("small", "", "FM-1")); p.setAttribute("aria-label", "Aggiungi un FM-1"); p.onclick = () => { if (navigator.bluetooth) { diario("Cerco gli FM-1… scegli il secondo nell'elenco."); viaBluetooth(false); } else { diario("Questo browser non ha il Bluetooth per le pagine: usa Chrome."); $("entra").hidden = !$("entra").hidden; if (!$("entra").hidden) $("entra").scrollIntoView({block: "center"}); } };   /* (20/12) apre subito l'elenco Bluetooth: il riquadro si richiudeva al primo dato in arrivo */ box.append(p); }
   box.append(tastoPieno());
   const D = cur(), pronto = !!(D && D.mappa);
   $("sopra").hidden = !pronto;
