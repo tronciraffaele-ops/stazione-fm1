@@ -378,6 +378,38 @@ body[data-aspetto=lcd] input[type=range]::-moz-range-thumb { background: var(--f
   .moto .mcorpo:has(.mpad) { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 0 8px; align-items: start; } .moto .mpad { grid-row: 1 / 5; height: 62vh; } .moto .mdita { margin-top: 0; }
   .moto .mcorpo:has(.monda) { display: grid; grid-template-columns: 1fr 1fr; gap: 0 6px; } .moto .mcorpo:has(.monda) > .mriga, .moto .mcorpo:has(.monda) > .mnota { grid-column: 1 / -1; } .moto .mcorpo:has(.monda) > button { align-self: start; }
 }
+/* (20/12) la scheda CARDPUTER (solo dalla pagina del Cardputer): sempre con l'aspetto di base, gli stili dei firmware non la toccano */
+.cardp { --bg: #0b0c0e; --tile: #26282c; --line: #34373d; --fg: #f1f1ee; --dim: #8b8f97; --amb: #f5b942; --su-amb: #1c1403; --scr: #000; --k3: #4ade80;
+  border: 2px solid var(--amb); border-radius: 6px; padding: 8px; margin: 0 0 14px; background: var(--scr); color: var(--fg); }
+.cardp[hidden], .riga[hidden] { display: none; }   /* .riga[hidden]: la riga «La tastiera suona» e i bottoni d'entrata si vedevano anche nascosti */
+body .cardp button { min-height: 44px; border-radius: 4px; border: 2px solid var(--line); background: var(--tile); color: var(--fg); font-weight: 700; padding: 6px 8px; min-width: 0; }
+body .cardp button.su { background: var(--amb); color: var(--su-amb); border-color: var(--amb); }
+body .cardp button:disabled { opacity: .4; }
+.cp-cima { display: flex; align-items: center; gap: 8px; }
+.cp-cima b { flex: 1; color: var(--amb); font-size: 15px; }
+.cp-cima small { color: var(--dim); font-size: 11px; }
+.cp-stato { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 8px 0; }
+.cp-pill { border: 2px solid var(--line); border-radius: 4px; padding: 5px 6px; min-width: 0; }
+.cp-pill.on { border-color: var(--k3); }
+.cp-pill b, .cp-pill small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cp-pill small { color: var(--dim); font-size: 11px; }
+.cp-riga { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 10px 0; }
+.cp-riga > span { flex: 1 1 100%; color: var(--dim); font-size: 12px; }
+.cp-seg { flex: 1 1 100%; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; }
+.cp-toni { flex: 1 1 100%; display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+.cp-tempo { flex: 1 1 100%; display: grid; grid-template-columns: 1fr 1fr 1.6fr 1fr 1fr; gap: 6px; }
+.cp-tempo output { align-self: center; text-align: center; font-weight: 700; font-size: 18px; }
+.cp-stili { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+body .cardp .cp-stili button { flex: 1 1 auto; font-size: 12px; }
+.cp-lista { display: grid; gap: 6px; }
+body .cardp .cp-voce { text-align: left; font-weight: 400; padding: 8px 10px; border-left: 6px solid var(--line); }
+body .cardp .cp-voce.su { background: var(--tile); color: var(--fg); border-color: var(--line); border-left-color: var(--k3); }
+.cp-voce b { display: block; font-size: 16px; overflow-wrap: anywhere; }
+.cp-voce small { color: var(--dim); font-size: 11px; }
+.cp-nota { color: var(--dim); font-size: 12px; margin: 4px 0; }
+.cp-piede { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; color: var(--dim); font-size: 12px; }
+.cp-piede a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; border: 2px solid var(--amb); border-radius: 4px; color: var(--amb); font-weight: 700; text-decoration: none; }
+@media (min-width: 700px) { .cp-lista { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); } .cp-toni { grid-template-columns: repeat(12, 1fr); } }
 </style>
 </head>
 <body>
@@ -410,8 +442,9 @@ body[data-aspetto=lcd] input[type=range]::-moz-range-thumb { background: var(--f
       </label>
     </div>
     <div id="diario"></div>
-    <p style="margin:10px 0 0;font-size:12px;opacity:.6">Pagina del 20/12, n. 30</p>
+    <p style="margin:10px 0 0;font-size:12px;opacity:.6">Pagina del 20/12, n. 31</p>
   </div>
+  <div class="cardp" id="cardp" hidden></div>
   <div class="arm" id="armonie" hidden></div>
   <div class="arm moto" id="moto" hidden></div>
   <div id="pagine"></div>
@@ -1581,9 +1614,11 @@ function viaCardputer() {
   let ws = null;
   const apri = () => {
     ws = new WebSocket("ws://" + location.host + "/ws"); ws.binaryType = "arraybuffer";
+    ws.onopen = () => ws.send("L");                      // (20/12) le liste per la scheda Cardputer, una volta
     ws.onmessage = e => {
       if (typeof e.data === "string") {
         let s; try { s = JSON.parse(e.data); } catch (x) { return; }
+        cpRicevi(s);
         if (s.t !== "st") return;
         [s.fm, s.fm2].forEach((nome, k) => {
           const su = !!nome && nome !== "-";
@@ -1600,7 +1635,9 @@ function viaCardputer() {
     ws.onclose = () => { posti.forEach((D, k) => { if (D) { posti[k] = null; togli(D, ""); } }); diario("Il Cardputer non risponde: riprovo…"); setTimeout(apri, 1500); };
   };
   $("tast").onchange = () => { if (ws && ws.readyState === 1) ws.send("K" + $("tast").value); };
+  CP.manda = c => { if (ws && ws.readyState === 1) ws.send(c); };
   apri();
+  cpMostra();
 }
 /* senza FM-1: strumenti finti (uno per firmware), per guardare le pagine */
 function finto(n) {
@@ -1664,10 +1701,122 @@ document.addEventListener("click", () => {
   pienoProvato = true;
   if (!document.fullscreenElement && !document.webkitFullscreenElement) { const r = puo.call(de, { navigationUI: "hide" }); if (r && r.catch) r.catch(() => {}); }
 }, true);
+/* ------------------------------------------------------------------ la scheda CARDPUTER (20/12) ---
+ * Solo quando la pagina viene dal Cardputer (o col finto: fintoCardputer(), oppure #cardputer in fondo all'indirizzo).
+ * Fa col dito quello che fa il menu a blocchi del Cardputer. Le liste (ritmi, melodie, armonie divise per stile) le manda
+ * lui col comando «L»; i comandi sono righe di testo sul WebSocket: r N ritmo, m S V melodia, a N armonia, t N tonica,
+ * T N tempo, s1/s0 play/stop, d N verso (0 A+B, 1 A, 2 B), p N parte delle melodie, K N tastiera su, P1/P0 tempo dei pattern. */
+const CP = { manda: null, st: null, li: { r: [], m: [], a: [] }, tab: "r", stile: { r: 0, m: 0, a: 0 }, chiave: "", aperta: true };
+try { CP.aperta = localStorage.getItem("fm1-cardp") !== "0"; } catch (e) {}
+const CP_TONI = ["DO", "DO#", "RE", "MIB", "MI", "FA", "FA#", "SOL", "LAB", "LA", "SIB", "SI"], CP_VERSO = ["A+B", "A", "B"];
+function cpMostra() { $("cardp").hidden = false; $("centro").hidden = true; cpDisegna(); }
+function cpRicevi(s) {
+  if (s.t === "li" && CP.li[s.k] && Array.isArray(s.s)) { const L = CP.li[s.k]; L.length = s.n | 0; s.s.forEach((x, j) => { L[(s.i | 0) + j] = x; }); cpDisegna(); return; }
+  if (s.t !== "st") return;
+  CP.st = s;
+  const k = [s.fm, s.fm2, s.kb, s.kd, s.play, s.arm, s.ton, s.de, s.pa, (s.pt || []).join(), s.dr, s.bpm, s.tp, s.rl, s.ml, (s.fw || []).join(), (s.fwn || []).join(), (s.wifi || [])[1]].join("|");
+  if (k !== CP.chiave) { CP.chiave = k; cpDisegna(); }
+}
+function cpDi(c, local) { if (CP.manda) CP.manda(c); if (local && CP.st) { Object.assign(CP.st, local); CP.chiave = ""; cpDisegna(); } }
+function cpBottone(testo, su, fa, piccolo) {   // piccolo: una riga sotto, per le voci delle liste
+  const b = el("button", su ? "su" : "", piccolo ? null : testo); if (piccolo) b.append(el("b", "", testo), el("small", "", piccolo)); b.onclick = fa; return b;
+}
+function cpDisegna() {
+  const box = $("cardp"); if (box.hidden) return;
+  const s = CP.st || {}, cima = el("div", "cp-cima");
+  cima.append(el("b", "", "Cardputer"), el("small", "", CP.st ? (s.play ? "suona" : "fermo") : "aspetto il Cardputer…"));
+  const ap = cpBottone(CP.aperta ? "chiudi" : "apri", false, () => { CP.aperta = !CP.aperta; try { localStorage.setItem("fm1-cardp", CP.aperta ? "1" : "0"); } catch (e) {} cpDisegna(); });
+  ap.setAttribute("aria-expanded", CP.aperta ? "true" : "false"); cima.append(ap);
+  const parti = [cima];
+  if (CP.aperta) {
+    // chi è collegato
+    const stato = el("div", "cp-stato"), su = n => !!n && n !== "-";
+    [[s.fm, (s.fwn || [])[0]], [s.fm2, (s.fwn || [])[1]], [s.kb, "tastiera"]].forEach(([nome, chi], i) => {
+      const p = el("div", "cp-pill" + (su(nome) ? " on" : ""));
+      p.append(el("b", "", (["A", "B", "TASTIERA"][i]) + (i < 2 ? " " + (su(nome) ? (chi || "?") : "") : "")), el("small", "", su(nome) ? nome : "non collegato"));
+      stato.append(p);
+    });
+    parti.push(stato);
+    // play, stop, tempo
+    const r1 = el("div", "cp-riga"), tempo = el("div", "cp-tempo"), out = el("output", "", String(s.bpm ?? 120));
+    r1.append(el("span", "", "Suona e tempo"));
+    const ps = el("div", "cp-seg"); ps.append(cpBottone("Play", !!s.play, () => cpDi("s1", { play: 1 })), cpBottone("Stop", !s.play, () => cpDi("s0", { play: 0 })));
+    const bpm = d => { const v = Math.max(40, Math.min(240, (CP.st?.bpm ?? 120) + d)); cpDi("T" + v, { bpm: v }); };
+    tempo.append(cpBottone("−5", false, () => bpm(-5)), cpBottone("−1", false, () => bpm(-1)), out, cpBottone("+1", false, () => bpm(1)), cpBottone("+5", false, () => bpm(5)));
+    r1.append(ps, tempo); parti.push(r1);
+    // tonica
+    const r2 = el("div", "cp-riga"), toni = el("div", "cp-toni");
+    r2.append(el("span", "", "Tonica"));
+    CP_TONI.forEach((n, i) => toni.append(cpBottone(n, s.ton === i, () => cpDi("t" + i, { ton: i }))));
+    r2.append(toni); parti.push(r2);
+    // a chi
+    const seg = (titolo, val, cmd, campo) => {
+      const r = el("div", "cp-riga"), g = el("div", "cp-seg"); r.append(el("span", "", titolo));
+      CP_VERSO.forEach((n, i) => g.append(cpBottone(n, val === i, () => cpDi(cmd + i, { [campo]: i }))));
+      r.append(g); return r;
+    };
+    parti.push(seg("Ritmi e melodie vanno a", s.de, "d", "de"), seg("La tastiera suona", s.kd, "K", "kd"));
+    // RITMI, MELODIE, ARMONIE
+    const tabs = el("div", "cp-seg"), rt = el("div", "cp-riga");
+    [["r", "Ritmi"], ["m", "Melodie"], ["a", "Armonie"]].forEach(([k, n]) => tabs.append(cpBottone(n, CP.tab === k, () => { CP.tab = k; cpDisegna(); })));
+    rt.append(tabs); parti.push(rt);
+    const L = CP.li[CP.tab], st = Math.min(CP.stile[CP.tab], Math.max(0, L.length - 1));
+    if (CP.tab === "m" && Array.isArray(s.pt)) {
+      const r = el("div", "cp-riga"), g = el("div", "cp-stili"); r.append(el("span", "", "Parte che suona le melodie"));
+      s.pt.forEach((n, i) => { if (i !== s.dr) g.append(cpBottone(n, s.pa === i, () => cpDi("p" + i, { pa: i }))); });
+      r.append(g); parti.push(r);
+    }
+    if (!L.length || L.some(x => !x)) parti.push(el("p", "cp-nota", "Aspetto le liste dal Cardputer…"));
+    else {
+      const stili = el("div", "cp-stili");
+      L.forEach((x, i) => stili.append(cpBottone(String(x[0]), i === st, () => { CP.stile[CP.tab] = i; cpDisegna(); })));
+      parti.push(stili);
+      const x = L[st], lista = el("div", "cp-lista");
+      if (CP.tab === "r") x[1].forEach(([num, nome, bpm, passi]) => lista.append(cpBottone(String(nome), s.rl === num, () => cpDi("r" + num, { rl: num }), (bpm ? bpm + " bpm" : "il suo tempo") + " · " + passi + " passi")));
+      else if (CP.tab === "m") {
+        if (x[1]) parti.push(el("p", "cp-nota", "Questi motivi ci sono solo nel firmware BABA."));
+        x[2].forEach((nome, i) => lista.append(cpBottone(String(nome), s.ml === st * 64 + i, () => cpDi("m" + st + " " + i, { ml: st * 64 + i }), x[1] ? "sequenza" : "arpeggio: tieni le note")));
+      } else x[1].forEach(([ord, nome, cosa, bpm]) => lista.append(cpBottone(String(nome), s.arm === ord, () => cpDi("a" + ord, { arm: ord }), String(cosa) + (bpm ? " · " + bpm + " bpm" : ""))));
+      lista.querySelectorAll("button").forEach(b => b.classList.add("cp-voce"));
+      parti.push(lista);
+    }
+    // in fondo: tempo dei pattern, Wi-Fi, aggiornamento
+    const piede = el("div", "cp-piede");
+    piede.append(cpBottone("Tempo dei pattern: " + (s.tp ? "sì" : "no"), !!s.tp, () => cpDi("P" + (s.tp ? 0 : 1), { tp: s.tp ? 0 : 1 })));
+    piede.append(el("span", "", "Wi-Fi «Cardputer»: " + ((s.wifi || [])[1] ?? 0) + " collegati"));
+    const ag = el("a", "", "Aggiorna il Cardputer"); ag.href = centralina ? "/aggiorna" : "http://192.168.4.1/aggiorna"; piede.append(ag);
+    parti.push(piede);
+  }
+  box.replaceChildren(...parti);
+}
+/* senza Cardputer: uno finto, per guardare la scheda nel browser. Le liste sono poche voci di prova (le vere le manda lui). */
+function fintoCardputer() {
+  const BABA = ["ORGANO", "ARCHI", "SYNTH", "CORDE", "HARM", "PERC"], LUMEN = ["DRUM", "DRONE", "AURA", "BASS", "LEAD"];
+  const st = { t: "st", fm: "FM-1_66", fm2: "FM-1_65", kd: 0, kb: "SMK-25", play: 0, arm: -1, ton: 0, de: 0, pa: 1, pt: LUMEN, dr: 0, bpm: 120, tp: 1, rl: -1, ml: -1, fw: [66, 65], fwn: ["LUMEN2", "BABA"], wifi: [2, 1, 6] };
+  const moods = [...new Set(ARMONIE.map(a => a[1]))];
+  const dopo = () => setTimeout(() => cpRicevi(Object.assign({}, st)), 60);
+  CP.manda = c => {
+    const n = parseInt(c.slice(1), 10);
+    if (c[0] === "r") st.rl = n; else if (c[0] === "a") st.arm = n; else if (c[0] === "t") st.ton = n; else if (c[0] === "T") st.bpm = n;
+    else if (c[0] === "s") st.play = c[1] === "1" ? 1 : 0; else if (c[0] === "K") st.kd = n; else if (c[0] === "P") st.tp = n;
+    else if (c[0] === "d") { st.de = n; const B = n === 2; st.pt = B ? BABA : LUMEN; st.dr = B ? 5 : 0; if (st.pa === st.dr) st.pa = 1; }
+    else if (c[0] === "p") st.pa = n;
+    else if (c[0] === "m") { const [a, b] = c.slice(1).split(" ").map(Number); st.ml = a * 64 + b; }
+    else if (c === "L") {
+      cpRicevi({ t: "li", k: "r", n: 2, i: 0, s: [["TECHNO", [[26, "TECHNO 909", 132, 16], [27, "ACID 909", 136, 16]]], ["AMBIENT", [[4, "AMB CALMO", 56, 16], [114, "TAPE GHOST", 0, 16]]]] });
+      cpRicevi({ t: "li", k: "m", n: 2, i: 0, s: [["ARP CLASSICI", 0, ["ARP SPENTO", "ARP SU", "ARP GIU"]], ["IN C (BABA)", 1, ["IN C #1", "IN C #2"]]] });
+      cpRicevi({ t: "li", k: "a", n: moods.length, i: 0, s: moods.map(m => [m.toUpperCase(), ARMONIE.map((a, i) => [a, i]).filter(([a]) => a[1] === m).map(([a, i]) => [i, a[0], a[2] + " " + a[3] + " " + (a[5] === "SPENTO" ? "senza giro" : a[5]), a[7]])]) });
+      return;
+    }
+    dopo();
+  };
+  cpMostra(); CP.manda("L"); dopo();
+}
 $("via_bt").onclick = () => viaBluetooth(false);
 $("via_usb").onclick = viaUsb;
 $("via_prova").onclick = () => Object.keys(MAPPE).forEach(n => finto(+n));
 if (centralina) { viaCardputer(); $("via_card").hidden = true; }
+else if (location.hash === "#cardputer") fintoCardputer();
 </script>
 </body>
 </html>
