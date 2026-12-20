@@ -189,6 +189,14 @@
    "version": 1,
    "ext": "riga",
    "nota": "RIGA ha scene sue: quelle degli altri firmware restano nel telefono e tornano quando rimetti uno di loro."
+  },
+  "codice": {
+   "nome": "CODICE",
+   "id": "FM-1_77",
+   "magic": "CDBK",
+   "version": 1,
+   "ext": "codice",
+   "nota": "CODICE ha scene sue: quelle degli altri firmware restano nel telefono e tornano quando rimetti uno di loro."
   }
  },
  "firmware": [
@@ -487,6 +495,19 @@
     "0.99.99"
    ],
    "ordine": 16
+  },
+  {
+   "nome": "CODICE (in prova)",
+   "versione": "0.9.0",
+   "file": "codice-0.9.0.fwsc",
+   "famiglia": "codice",
+   "cosa": "Dati, sinusoidi pure e click di un campione (nome provvisorio): bit che diventano ritmo, come i segnali di prova e i codici a barre. IMPULSI: batteria di click, burst e ping. SINE: seni purissimi con un secondo seno che batte. DATI: una parola di bit letta a tempo. COPPIA: un sub e uno spillo acuto nello stesso colpo. SCATTO: salti di frequenza. Mandate TAGLIO (fette a tempo che si congelano) e HAAS (spazio stretto fra le orecchie). Gli acuti sono protetti per le orecchie. IN PROVA: provato solo al simulatore, mai su un FM-1 vero; tarato coi numeri, non a orecchio.",
+   "logo": "logo-codice.svg",
+   "serie": [
+    "0.9.0",
+    "0.99.99"
+   ],
+   "ordine": 17
   }
  ]
 }
