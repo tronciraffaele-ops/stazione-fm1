@@ -340,6 +340,17 @@ body[data-aspetto=lcd] input[type=range]::-moz-range-thumb { background: var(--f
   .pgr button { height: 22px; } .pseq button { height: 36px; } .ped { grid-template-columns: repeat(8, minmax(0, 1fr)); margin-top: 5px; } .ped button { padding: 7px 2px; } .proll { height: 130px; } .pstaff svg { height: 150px; width: 100%; } .ptab { margin-bottom: 4px; } .ptab button { padding: 4px 2px; }
 }
 #moto_b.va { box-shadow: inset 0 -4px 0 var(--k3); }
+.moto .mriga.gr1 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); } .moto .gr1 > :first-child { grid-column: 1 / -1; padding: 12px 2px; font-size: 14px; }
+.moto #gr_stato, .moto #gr_n { font: 12px/1.4 system-ui, sans-serif; letter-spacing: 0; text-transform: none; }
+.moto .gr1 button, .moto .gr1 .cfile { padding: 10px 2px; font-size: 12px; letter-spacing: 0; min-width: 0; text-align: center; }
+.moto .gr1 .cfile { border: 2px solid var(--line); border-radius: 6px; background: var(--tile); color: var(--fg); cursor: pointer; text-transform: uppercase; } .moto .gr1 .cfile input { display: none; }
+.moto .gr1 button:disabled { opacity: .4; }
+.moto .gronda { display: block; width: 100%; height: 110px; border-radius: 3px; margin: 0 0 4px; touch-action: none; }
+.moto .grliv { height: 6px; background: var(--tile); border-radius: 3px; overflow: hidden; margin: 0 0 6px; } .moto .grliv div { height: 100%; width: 0; background: var(--k3); }
+.moto .grpar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.moto .grcella { display: grid; grid-template-columns: 1fr auto; gap: 2px 6px; align-items: baseline; padding: 8px 8px 4px; border: 2px solid var(--line); border-radius: 6px; background: var(--tile); font-size: 11px; color: var(--dim); }
+.moto .grcella b { color: var(--fg); font-size: 14px; } .moto .grcella input { grid-column: 1 / -1; width: 100%; margin: 0; height: 30px; }
+@media (orientation: landscape) { .moto .grpar { grid-template-columns: repeat(5, minmax(0, 1fr)); } .moto .mriga.gr1 { grid-template-columns: repeat(5, minmax(0, 1fr)); } .moto .gr1 > :first-child { grid-column: auto; padding: 10px 2px; font-size: 12px; } .moto .gronda { height: 80px; } .moto .grcella b { font-size: 12px; } .moto .grcella { font-size: 10px; letter-spacing: 0; } }
 .moto .ptab { margin-bottom: 8px; }
 .moto .mriga { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 0 8px; font-size: 12px; color: var(--dim); }
 .moto .mriga select { flex: 1 1 120px; min-width: 0; max-width: none; } .moto .mriga button { flex: 1 1 150px; }
@@ -393,7 +404,7 @@ body[data-aspetto=lcd] input[type=range]::-moz-range-thumb { background: var(--f
       </label>
     </div>
     <div id="diario"></div>
-    <p style="margin:10px 0 0;font-size:12px;opacity:.6">Pagina del 20/12, n. 17</p>
+    <p style="margin:10px 0 0;font-size:12px;opacity:.6">Pagina del 20/12, n. 18</p>
   </div>
   <div class="arm" id="armonie" hidden></div>
   <div class="arm moto" id="moto" hidden></div>
@@ -768,6 +779,7 @@ setInterval(() => disp.forEach(D => {
 function cc(D, n, v) { D.manda([[0xBF, n & 127, v & 127]]); }
 function mandaPar(D, ind, x) { D.manda([[0xBF, 99, ind >> 7], [0xBF, 98, ind & 127], [0xBF, 6, x >> 7], [0xBF, 38, x & 127]]); }
 function arriva(D, st, d1, d2) {
+  if ((st & 0xE0) === 0x80) return grNota(st, d1, d2);   // (20/12) le note, per i grani nel telefono
   if (st !== 0xBF) return;
   const mio = D === cur();
   switch (d1) {
@@ -1107,6 +1119,7 @@ function motoGiro() {
     }
     if (motoVa(D)) qualcosa = true;
   }
+  if (GR.on) qualcosa = true;
   $("moto_b").classList.toggle("va", qualcosa);
   motoSveglio(qualcosa);
   if (!$("moto").hidden && ++MOTO.vivoT % 4 === 0) motoVivo();
@@ -1163,9 +1176,10 @@ function motoDisegna() {
   const box = $("moto"), D = cur(); if (box.hidden || !D || !D.mappa) return;
   const M = motoStato(D), P = D.mappa.parti[D.parte] || D.mappa.parti[0];
   const tab = el("div", "ptab");
-  ["Scene", "Onde", "Dita"].forEach((n, i) => { const b = el("button", i === MOTO.tab ? "su" : "", n); b.onclick = () => { MOTO.tab = i; motoDisegna(); }; tab.append(b); });
+  ["Scene", "Onde", "Dita", "Grani"].forEach((n, i) => { const b = el("button", i === MOTO.tab ? "su" : "", n); b.onclick = () => { MOTO.tab = i; motoDisegna(); }; tab.append(b); });
   const corpo = el("div", "mcorpo");
-  if (MOTO.tab === 0) {
+  if (MOTO.tab === 3) grDisegna(corpo);
+  else if (MOTO.tab === 0) {
     const r = el("div", "mriga");
     r.append(el("span", "", "Ci arrivo in"), mtSel(MT_DUR, MOTO.dur, v => { MOTO.dur = v; }, "Tempo del passaggio"));
     const salva = el("button", "pieno", "Salva il suono di adesso"); salva.onclick = () => motoSalvaScena(D);
@@ -1282,6 +1296,168 @@ function motoInclina(D) {
   else parti();
 }
 $("moto_b").onclick = () => { $("moto").hidden = !$("moto").hidden; $("moto_b").classList.toggle("pieno", !$("moto").hidden); motoDisegna(); window.scrollTo(0, 0); };
+
+/* ------------------------------------------------------------------------------------- i grani --- */
+/* (20/12) Il granulatore nel telefono: il motore gira qui (un AudioWorklet), a piena qualità e con minuti di memoria.
+   Col cavo USB e un firmware con l'audio USB acceso (GRANA 0.9.1) il suono esce dall'FM-1, e l'ingresso «dal vivo»
+   è l'FM-1 stesso. Sorgente: un file, oppure l'ingresso (gli ultimi 8 secondi, con GELO che li ferma). */
+const GR_LAV = `
+class Grani extends AudioWorkletProcessor {
+  constructor() {
+    super();
+    this.buf = new Float32Array(2); this.vivo = new Float32Array(Math.floor(sampleRate * 8)); this.w = 0;
+    this.viva = false; this.gelo = false; this.on = false; this.tasti = false; this.note = [];
+    this.p = {punto: .3, scorre: 0, lung: 120, dens: 25, spargi: .1, tono: 0, casoTono: 0, rovesci: 0, largo: .6, vol: .7};
+    this.g = []; this.cont = 0; this.pos = 0; this.liv = 0; this.giri = 0;
+    this.port.onmessage = e => {
+      const m = e.data;
+      if (m.buf) { this.buf = m.buf; this.pos = 0; }
+      if (m.p) Object.assign(this.p, m.p);
+      for (const k of ["viva", "gelo", "on", "tasti"]) if (k in m) this[k] = m[k];
+      if (m.giu !== undefined && !this.note.includes(m.giu)) this.note.push(m.giu);
+      if (m.su !== undefined) this.note = this.note.filter(n => n !== m.su);
+      if (m.zitto) { this.note = []; this.g = []; }
+    };
+  }
+  nuovo(tr) {
+    const p = this.p, src = this.viva ? this.vivo : this.buf, N = src.length; if (N < 64 || this.g.length >= 160) return;
+    const n = Math.max(32, Math.floor(p.lung * sampleRate / 1000));
+    let rate = Math.pow(2, (p.tono + tr + (Math.random() * 2 - 1) * p.casoTono) / 12);
+    const lungo = n * rate, caso = (Math.random() * 2 - 1) * p.spargi;
+    let i;
+    if (this.viva) i = this.w - lungo - 64 - (1 - p.punto) * Math.max(0, N - 2 * lungo - 128) + caso * N * .25;   /* 100% = adesso, 0% = 8 secondi fa */
+    else i = (p.punto + this.pos + caso * .5) * N;
+    if (Math.random() < p.rovesci) { i += lungo; rate = -rate; }
+    const pan = .5 + (Math.random() - .5) * p.largo;
+    this.g.push({i: ((i % N) + N) % N, rate, n, k: 0, l: Math.cos(pan * Math.PI / 2), r: Math.sin(pan * Math.PI / 2)});
+  }
+  process(ins, outs) {
+    const o = outs[0], L = o[0], R = o[1] || o[0], nf = L.length, p = this.p, x = ins[0] && ins[0][0];
+    if (x && this.viva && !this.gelo) { const V = this.vivo, M = V.length; for (let i = 0; i < nf; i++) { V[this.w] = x[i]; if (++this.w >= M) this.w = 0; } }
+    if (!this.on) return true;
+    const src = this.viva ? this.vivo : this.buf, N = src.length;
+    if (!this.viva) { this.pos += p.scorre * nf / N; this.pos -= Math.floor(this.pos); }
+    this.cont -= nf;
+    while (this.cont <= 0) {
+      if (this.tasti) for (const nn of this.note) this.nuovo(nn - 60); else this.nuovo(0);
+      this.cont += sampleRate / Math.max(.5, p.dens) * (.5 + Math.random());
+    }
+    const forza = p.vol / Math.sqrt(Math.max(1, p.dens * p.lung / 1000 * (this.tasti ? Math.max(1, this.note.length) : 1)));
+    for (let q = this.g.length - 1; q >= 0; q--) {
+      const g = this.g[q], da = Math.PI * 2 / g.n; let fine = false;
+      for (let i = 0; i < nf; i++) {
+        if (g.k >= g.n) { fine = true; break; }
+        const a = Math.floor(g.i), f = g.i - a, s = src[a] + (src[a + 1 < N ? a + 1 : 0] - src[a]) * f, v = s * (.5 - .5 * Math.cos(da * g.k)) * forza;
+        L[i] += v * g.l; if (R !== L) R[i] += v * g.r;
+        g.k++; g.i += g.rate; if (g.i >= N) g.i -= N; else if (g.i < 0) g.i += N;
+      }
+      if (fine || g.k >= g.n) this.g.splice(q, 1);
+    }
+    let pk = 0;
+    for (let i = 0; i < nf; i++) { L[i] = Math.tanh(L[i]); if (R !== L) R[i] = Math.tanh(R[i]); const a = Math.abs(L[i]); if (a > pk) pk = a; }
+    this.liv = Math.max(pk, this.liv * .9);
+    if (++this.giri % 24 === 0) this.port.postMessage({liv: this.liv, grani: this.g.length, w: this.w / this.vivo.length, pos: this.pos});
+    return true;
+  }
+}
+registerProcessor("grani", Grani);`;
+const GR = {ac: null, nodo: null, on: false, viva: false, gelo: false, tasti: false, nome: "", cime: null, dur: 0, mic: null, micNodo: null, stato: "", liv: 0, grani: 0,
+  p: Object.assign({punto: .3, scorre: 0, lung: 120, dens: 25, spargi: .1, tono: 0, casoTono: 0, rovesci: 0, largo: .6, vol: .7}, mtLeggi("fm1-grani", {}))};
+const GR_P = [                                               /* nome, etichetta, min, max, passo, come si scrive, scala a potenza */
+  ["punto", "PUNTO", 0, 1, .001, v => Math.round(v * 100) + "%"], ["spargi", "SPARGI", 0, 1, .01, v => Math.round(v * 100) + "%"],
+  ["lung", "GRANO", 10, 1500, 0, v => Math.round(v) + " ms", 1], ["dens", "DENSITÀ", 1, 250, 0, v => (v < 10 ? v.toFixed(1).replace(".", ",") : Math.round(v)) + "/s", 1],
+  ["tono", "TONO", -24, 24, 1, v => (v > 0 ? "+" : "") + v + " st"], ["casoTono", "CASO TONO", 0, 12, .1, v => "±" + v.toFixed(1).replace(".", ",") + " st"],
+  ["scorre", "SCORRE", -1, 2, .01, v => Math.round(v * 100) + "%"], ["rovesci", "ROVESCI", 0, 1, .01, v => Math.round(v * 100) + "%"],
+  ["largo", "LARGO", 0, 1, .01, v => Math.round(v * 100) + "%"], ["vol", "VOLUME", 0, 1, .01, v => Math.round(v * 100) + "%"]];
+function grDice(t) { GR.stato = t; const e = $("gr_stato"); if (e) e.textContent = t; }
+function grManda(m) { if (GR.nodo) GR.nodo.port.postMessage(m); }
+async function grAccendi() {
+  if (GR.nodo) { if (GR.ac.state !== "running") await GR.ac.resume(); return true; }
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC || !window.AudioWorkletNode) { grDice("Questo browser non fa i grani: apri la pagina da NOCTIS (Chrome), non dal Cardputer."); return false; }
+  try {
+    GR.ac = new AC({latencyHint: "interactive"});
+    if (!GR.ac.audioWorklet) throw new Error("serve una pagina sicura (https)");
+    const u = URL.createObjectURL(new Blob([GR_LAV], {type: "application/javascript"}));
+    await GR.ac.audioWorklet.addModule(u); URL.revokeObjectURL(u);
+    GR.nodo = new AudioWorkletNode(GR.ac, "grani", {numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2]});
+    GR.nodo.port.onmessage = e => { GR.liv = e.data.liv; GR.grani = e.data.grani; GR.testa = e.data.w; GR.posiz = e.data.pos; grVivo(); };
+    GR.nodo.connect(GR.ac.destination);
+    grManda({p: GR.p, tasti: GR.tasti});
+    await GR.ac.resume(); return true;
+  } catch (e) { GR.nodo = null; grDice("I grani non partono: " + (e.message || e) + ". Apri la pagina da NOCTIS (Chrome)."); return false; }
+}
+async function grFile(f) {
+  if (!f || !(await grAccendi())) return;
+  grDice("Leggo " + f.name + "…");
+  try {
+    const b = await GR.ac.decodeAudioData(await f.arrayBuffer()), n = Math.min(b.length, Math.floor(b.sampleRate * 180)), m = new Float32Array(n);
+    for (let c = 0; c < b.numberOfChannels; c++) { const d = b.getChannelData(c); for (let i = 0; i < n; i++) m[i] += d[i] / b.numberOfChannels; }
+    const W = 600, cime = new Float32Array(W); for (let i = 0; i < n; i++) { const a = Math.abs(m[i]), x = Math.floor(i / n * W); if (a > cime[x]) cime[x] = a; }
+    GR.cime = cime; GR.nome = f.name; GR.dur = n / b.sampleRate; grVia(false);
+    GR.nodo.port.postMessage({buf: m, viva: false}, [m.buffer]);
+    grDice(f.name + ", " + Math.round(GR.dur) + " s" + (b.length > n ? " (i primi 3 minuti)" : "")); grSuona(true);
+  } catch (e) { grDice("Non riesco a leggere questo file."); }
+  motoDisegna();
+}
+function grVia(tieni) { if (!tieni && GR.mic) { GR.mic.getTracks().forEach(t => t.stop()); if (GR.micNodo) GR.micNodo.disconnect(); GR.mic = GR.micNodo = null; } if (!tieni) { GR.viva = false; GR.gelo = false; } }
+async function grDalVivo() {
+  if (GR.viva) { grVia(false); grManda({viva: false, gelo: false}); grDice(GR.nome ? GR.nome : "Ingresso spento."); motoDisegna(); return; }
+  if (!(await grAccendi())) return;
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return grDice("L'ingresso audio serve una pagina sicura: apri da NOCTIS.");
+  try {
+    GR.mic = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: false, noiseSuppression: false, autoGainControl: false}});
+    GR.micNodo = GR.ac.createMediaStreamSource(GR.mic); GR.micNodo.connect(GR.nodo);
+    GR.viva = true; GR.gelo = false; grManda({viva: true, gelo: false});
+    grDice("Ascolto l'ingresso: " + ((GR.mic.getAudioTracks()[0] || {}).label || "microfono") + ". Gli ultimi 8 secondi."); grSuona(true);
+  } catch (e) { grDice("Non ho il permesso per l'ingresso audio."); }
+  motoDisegna();
+}
+function grSuona(si) { GR.on = si; grManda({on: si}); if (!si) grManda({zitto: true}); }
+function grMetti(k, v) { GR.p[k] = v; grManda({p: {[k]: v}}); clearTimeout(GR.ts); GR.ts = setTimeout(() => mtScrivi("fm1-grani", GR.p), 600); }
+function grNota(st, nn, vel) {                               /* i tasti dell'FM-1 (o di una tastiera), se arrivano fin qui */
+  if (!GR.nodo || !GR.tasti) return;
+  if ((st & 0xF0) === 0x90 && vel) grManda({giu: nn}); else grManda({su: nn});
+}
+function grOnda() {
+  const c = $("gr_onda"); if (!c) return;
+  const g = c.getContext("2d"), w = c.width, h = c.height, st = getComputedStyle(document.body), col = n => st.getPropertyValue(n).trim() || "#888";
+  g.fillStyle = col("--tile"); g.fillRect(0, 0, w, h);
+  if (GR.viva) { g.fillStyle = col("--dim"); g.font = "28px system-ui, sans-serif"; g.fillText(GR.gelo ? "FERMO: gli ultimi 8 secondi" : "DAL VIVO: gli ultimi 8 secondi", 24, 44); }
+  else if (!GR.cime) { g.fillStyle = col("--dim"); g.font = "28px system-ui, sans-serif"; g.fillText("Apri un file, o ascolta l'ingresso", 24, h / 2 + 10); return; }
+  else { g.fillStyle = col("--fg"); for (let x = 0; x < w; x++) { const a = GR.cime[Math.floor(x / w * GR.cime.length)] * h / 2; g.fillRect(x, h / 2 - a, 1, a * 2 + 1); } }
+  const px = ((GR.p.punto + (GR.viva ? 0 : (GR.posiz || 0))) % 1) * w, lg = Math.max(4, GR.p.spargi * w * (GR.viva ? .25 : .5));
+  g.globalAlpha = .28; g.fillStyle = col("--amb"); g.fillRect(px - lg, 0, lg * 2, h); g.globalAlpha = 1; g.fillRect(px - 1, 0, 3, h);
+}
+function grVivo() { const b = $("gr_liv"); if (b) b.style.width = Math.min(100, Math.round(GR.liv * 100)) + "%"; const n = $("gr_n"); if (n) n.textContent = GR.on ? GR.grani + " grani" : "fermo"; if (GR.on && !GR.viva && GR.p.scorre) grOnda(); }
+function grDisegna(corpo) {
+  const r = el("div", "mriga gr1"), via = el("button", GR.on ? "pieno" : "", GR.on ? "Ferma i grani" : "Suona i grani");
+  via.onclick = async () => { if (!GR.on && !(await grAccendi())) return; if (!GR.on && !GR.cime && !GR.viva) return grDice("Prima apri un file o accendi l'ingresso."); grSuona(!GR.on); motoDisegna(); };
+  const file = el("label", "cfile", "File"), inp = el("input"); inp.type = "file"; inp.accept = "audio/*,.wav,.mp3,.m4a,.aif,.aiff,.ogg"; inp.onchange = () => grFile(inp.files[0]); file.append(inp);
+  const vivo = el("button", GR.viva ? "pieno" : "", "Dal vivo"); vivo.onclick = grDalVivo;
+  const gelo = el("button", GR.gelo ? "pieno" : "", "Gelo"); gelo.disabled = !GR.viva; gelo.onclick = () => { GR.gelo = !GR.gelo; grManda({gelo: GR.gelo}); motoDisegna(); };
+  const tasti = el("button", GR.tasti ? "pieno" : "", "Coi tasti"); tasti.onclick = () => { GR.tasti = !GR.tasti; grManda({tasti: GR.tasti, zitto: true}); motoDisegna(); };
+  r.append(via, file, vivo, gelo, tasti); corpo.append(r);
+  const c = el("canvas"); c.id = "gr_onda"; c.width = 1200; c.height = 220; c.className = "gronda";
+  const tocca = e => { const q = c.getBoundingClientRect(), x = Math.max(0, Math.min(.999, (e.clientX - q.left) / q.width)), y = Math.max(0, Math.min(1, 1 - (e.clientY - q.top) / q.height));
+    grMetti("punto", GR.viva ? x : ((x - (GR.posiz || 0)) % 1 + 1) % 1); grMetti("spargi", y); grOnda(); grValori(); };
+  c.onpointerdown = e => { c.setPointerCapture(e.pointerId); tocca(e); }; c.onpointermove = e => { if (e.buttons || e.pointerType === "touch") tocca(e); };
+  corpo.append(c);
+  const liv = el("div", "grliv"), bl = el("div"); bl.id = "gr_liv"; liv.append(bl); const n = el("span", "", GR.on ? "" : "fermo"); n.id = "gr_n";
+  const rs = el("div", "mriga"), st = el("span", "", GR.stato || "Il motore dei grani è nel telefono. Col cavo USB e GRANA 0.9.1 il suono esce dall'FM-1."); st.id = "gr_stato"; st.style.flex = "1 1 200px";
+  rs.append(st, n); corpo.append(liv, rs);
+  const gr = el("div", "grpar");
+  for (const [k, nome, min, max, passo, scrivi, pot] of GR_P) {
+    const t = el("label", "grcella"), v = el("b", "", scrivi(GR.p[k])), s = el("input"); v.dataset.gr = k; s.type = "range";
+    if (pot) { s.min = 0; s.max = 1000; s.value = Math.round(Math.log(GR.p[k] / min) / Math.log(max / min) * 1000); s.oninput = () => { const x = min * Math.pow(max / min, s.value / 1000); grMetti(k, x); v.textContent = scrivi(x); }; }
+    else { s.min = min; s.max = max; s.step = passo; s.value = GR.p[k]; s.oninput = () => { grMetti(k, +s.value); v.textContent = scrivi(+s.value); if (k === "punto" || k === "spargi") grOnda(); }; }
+    s.dataset.grs = k; t.append(el("span", "", nome), v, s); gr.append(t);
+  }
+  corpo.append(gr);
+  corpo.append(el("p", "mnota", "Tocca l'onda: a destra e sinistra scegli il punto, in alto allarghi la dispersione. «Dal vivo» ascolta l'ingresso (col cavo USB è l'FM-1, altrimenti il microfono) e «Gelo» lo ferma. «Coi tasti» fa suonare i grani solo con le note che arrivano."));
+  requestAnimationFrame(grOnda);
+}
+function grValori() { for (const [k, , min, max, , scrivi, pot] of GR_P) { const v = document.querySelector('[data-gr="' + k + '"]'), s = document.querySelector('[data-grs="' + k + '"]'); if (v) v.textContent = scrivi(GR.p[k]); if (s) s.value = pot ? Math.round(Math.log(GR.p[k] / min) / Math.log(max / min) * 1000) : GR.p[k]; } }
 
 /* il cursore manda al più un valore ogni 40 ms per parametro: l'ultimo */
 const coda = new Map(); let codaT = 0;
