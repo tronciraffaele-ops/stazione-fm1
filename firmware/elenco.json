@@ -133,6 +133,14 @@
     "0.9.5",
     "0.99.99"
    ]
+  },
+  "ugola": {
+   "nome": "UGOLA",
+   "id": "FM-1_72",
+   "magic": "UGBK",
+   "version": 1,
+   "ext": "ugola",
+   "nota": "UGOLA ha scene sue: quelle degli altri firmware restano nel telefono e tornano quando rimetti uno di loro."
   }
  },
  "firmware": [
@@ -340,6 +348,19 @@
     "0.99.99"
    ],
    "ordine": 9
+  },
+  {
+   "nome": "UGOLA (in prova)",
+   "versione": "0.9.0",
+   "file": "ugola-0.9.0.fwsc",
+   "famiglia": "ugola",
+   "cosa": "Voci che non parlano (nome provvisorio), tutte calcolate, senza parole né voci registrate. FIATO: batteria di bocca. CORO: un coro di creature che cambia vocale. LINGUA: una lingua inventata, ogni tasto è una sillaba. GOLA: canto armonico, col fischio sugli armonici. TUBO: una gola di tubi dalle forme impossibili. Mandate ECO (risponde con un'altra vocale) e FOLLA (di una voce ne fa molte). IN PROVA: provato solo al simulatore, mai su un FM-1 vero; tarato coi numeri, non a orecchio.",
+   "logo": "logo-ugola.svg",
+   "serie": [
+    "0.9.0",
+    "0.99.99"
+   ],
+   "ordine": 10
   }
  ]
 }
