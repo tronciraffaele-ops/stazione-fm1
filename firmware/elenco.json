@@ -93,6 +93,26 @@
    "version": 1,
    "ext": "lumendrone",
    "nota": "LUMEN DRONE ha scene sue: quelle degli altri firmware restano nel telefono e tornano quando rimetti uno di loro."
+  },
+  "zavod2": {
+   "nome": "ZAVOD",
+   "id": "FM-1_64",
+   "magic": "ZVBK",
+   "version": 2,
+   "ext": "zavod",
+   "nota": "ZAVOD ha scene sue: quelle degli altri firmware restano nel telefono e tornano quando rimetti uno di loro. Le scene di ZAVOD 0.1 non si leggono più: la nuova riparte dalle sue di fabbrica.",
+   "formato": [
+    "0.9.0",
+    "0.99.99"
+   ]
+  },
+  "avaria": {
+   "nome": "AVARIA",
+   "id": "FM-1_68",
+   "magic": "AVBK",
+   "version": 1,
+   "ext": "avaria",
+   "nota": "AVARIA ha scene sue: quelle degli altri firmware restano nel telefono e tornano quando rimetti uno di loro."
   }
  },
  "firmware": [
@@ -241,6 +261,32 @@
    "ordine": 4.5,
    "guida": "guide/ottocifre.pdf",
    "simulatore": "simulatori/ottocifre/"
+  },
+  {
+   "nome": "ZAVOD (in prova)",
+   "versione": "0.9.0",
+   "file": "zavod-0.9.0.fwsc",
+   "famiglia": "zavod2",
+   "cosa": "Il synth sovietico che si rompe, rifatto sulla base comune degli altri: DUO duofonico col filtro che lotta, BASSO grasso, RITMO a pad con 6 kit, eco a NASTRO e MOLLA. Con sync, giro, evolve, legati, note BT, passi e controllo dal telefono. In più il MODELLO POLIVOKS (EDIT, pagina FABBRICA). IN PROVA: provato solo al simulatore, mai su un FM-1 vero. Le scene di ZAVOD 0.1 non si caricano.",
+   "logo": "logo-zavod.png",
+   "serie": [
+    "0.9.0",
+    "0.99.99"
+   ],
+   "ordine": 6
+  },
+  {
+   "nome": "AVARIA (in prova)",
+   "versione": "0.9.0",
+   "file": "avaria-0.9.0.fwsc",
+   "famiglia": "avaria",
+   "cosa": "Lo strumento sperimentale ed estremo (nome provvisorio). CASO: l'onda che si ridisegna da sola. TRENI: impulsi dal battito alla nota. RETE: filtri ed echi che cantano senza sorgente. GUASTO: conti sbagliati apposta e memoria letta come suono. BOTTI: batteria a 12 colpi. Un limitatore tiene a bada l'uscita. IN PROVA: provato solo al simulatore, mai su un FM-1 vero; i preset non sono ancora tarati a orecchio. Parti col volume basso.",
+   "logo": "logo-avaria.svg",
+   "serie": [
+    "0.9.0",
+    "0.99.99"
+   ],
+   "ordine": 7
   }
  ]
 }
