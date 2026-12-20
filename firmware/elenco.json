@@ -177,10 +177,18 @@
   "bobina": {
    "nome": "BOBINA",
    "id": "FM-1_75",
-   "magic": "BOBK",
+   "magic": "BBBK",
    "version": 1,
    "ext": "bobina",
    "nota": "BOBINA ha scene sue: quelle degli altri firmware restano nel telefono e tornano quando rimetti uno di loro."
+  },
+  "riga": {
+   "nome": "RIGA",
+   "id": "FM-1_76",
+   "magic": "RGBK",
+   "version": 1,
+   "ext": "riga",
+   "nota": "RIGA ha scene sue: quelle degli altri firmware restano nel telefono e tornano quando rimetti uno di loro."
   }
  },
  "firmware": [
@@ -466,6 +474,19 @@
     "0.99.99"
    ],
    "ordine": 15
+  },
+  {
+   "nome": "RIGA (in prova)",
+   "versione": "0.9.0",
+   "file": "riga-0.9.0.fwsc",
+   "famiglia": "riga",
+   "cosa": "La musica scritta come formule brevissime (nome provvisorio), che si leggono sullo schermo e si cambiano cifra per cifra. Una riga di conti diventa un brano, Fibonacci e Collatz diventano melodie, una fila di numeri va dal rumore alla nota. Parti CONTI, FORMULA, ONDA, SERIE, MAPPA; mandate PRIMI (eco sui numeri primi) e AUREA (sala in rapporto di Fibonacci). IN PROVA: provato solo al simulatore, mai su un FM-1 vero; tarato coi numeri, non a orecchio.",
+   "logo": "logo-riga.svg",
+   "serie": [
+    "0.9.0",
+    "0.99.99"
+   ],
+   "ordine": 16
   }
  ]
 }
