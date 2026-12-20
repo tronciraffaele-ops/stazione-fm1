@@ -113,6 +113,14 @@
    "version": 1,
    "ext": "avaria",
    "nota": "AVARIA ha scene sue: quelle degli altri firmware restano nel telefono e tornano quando rimetti uno di loro."
+  },
+  "grana": {
+   "nome": "GRANA",
+   "id": "FM-1_69",
+   "magic": "GRBK",
+   "version": 1,
+   "ext": "grana",
+   "nota": "GRANA ha scene sue: quelle degli altri firmware restano nel telefono e tornano quando rimetti uno di loro."
   }
  },
  "firmware": [
@@ -287,6 +295,19 @@
     "0.99.99"
    ],
    "ordine": 7
+  },
+  {
+   "nome": "GRANA (in prova)",
+   "versione": "0.9.0",
+   "file": "grana-0.9.0.fwsc",
+   "famiglia": "grana",
+   "cosa": "Il granulatore (nome provvisorio). GRANI: il granulatore vero, su un nastro interno che registra le altre parti, sui tuoi suoni mandati dal telefono o su materiali di fabbrica. FILO: grani intonati. NUBE: nuvole di sinusoidi. MOSAICO: 64 pezzi di suono rimessi in fila. SCHEGGE: batteria di grani. Mandate NASTRO (grani di ritardo e GELO) e TRITA (ripetitore). IN PROVA: provato solo al simulatore, mai su un FM-1 vero; i preset non sono tarati a orecchio.",
+   "logo": "logo-grana.svg",
+   "serie": [
+    "0.9.0",
+    "0.99.99"
+   ],
+   "ordine": 8
   }
  ]
 }
