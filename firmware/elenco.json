@@ -121,6 +121,18 @@
    "version": 1,
    "ext": "grana",
    "nota": "GRANA ha scene sue: quelle degli altri firmware restano nel telefono e tornano quando rimetti uno di loro."
+  },
+  "pollaio2": {
+   "nome": "POLLAIO",
+   "id": "FM-1_61",
+   "magic": "PLBK",
+   "version": 2,
+   "ext": "pollaio",
+   "nota": "POLLAIO ha scene sue: quelle degli altri firmware restano nel telefono e tornano quando rimetti uno di loro. Le scene del POLLAIO di prima non si leggono più: il nuovo riparte dalle sue di fabbrica.",
+   "formato": [
+    "0.9.5",
+    "0.99.99"
+   ]
   }
  },
  "firmware": [
@@ -313,6 +325,21 @@
     "0.99.99"
    ],
    "ordine": 8
+  },
+  {
+   "nome": "POLLAIO (in prova)",
+   "versione": "0.9.5",
+   "file": "pollaio-0.9.5.fwsc",
+   "famiglia": "pollaio2",
+   "cosa": "Il synth coi versi dei polli veri, rifatto sulla base degli altri. DRUMSTICK: batteria di coccodè. BROODY: versi allungati. EGGPEGGIO, BASSKET, CROONSTER: arpeggi, basso e canto fatti coi versi. Ora ha anche sync, GIRO, EVOLVE, legati, passi e telefono come gli altri. Dopo il firmware la Stazione scrive anche i versi: non staccare il cavo finché non ha finito. IN PROVA: provato solo al simulatore, mai su un FM-1 vero.",
+   "logo": "logo-pollaio.svg",
+   "risorse": "pollaio-0.9.5-res.bin",
+   "risorse_cosa": "i versi dei polli",
+   "serie": [
+    "0.9.5",
+    "0.99.99"
+   ],
+   "ordine": 9
   }
  ]
 }
