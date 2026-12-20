@@ -346,7 +346,7 @@ async function start() {
     c.innerHTML = (f.logo ? `<img class="logo" src="firmware/${esc(f.logo)}" alt="La schermata d'avvio di ${esc(f.nome)}" width="240" height="240">` : "") +
       `<div class="testo"><h3>${esc(f.nome)} <small>${esc(f.versione)}</small></h3><p>${esc(f.cosa)}</p>` +
       `<p class="meta">${esc(LIST.famiglie[f.famiglia].nome)} · scene ${esc(LIST.famiglie[f.famiglia].ext)} · ` +
-      (f.vecchio ? `<span class="tag vecchio">vecchio</span>` : `<span class="tag">in uso</span>`) + `</p></div>`;
+      (f.vecchio ? `<span class="tag vecchio">stabile di prima</span>` : `<span class="tag">ultima versione</span>`) + `</p></div>`;
     const b = document.createElement("button"); b.textContent = `Carica ${f.nome}`; b.dataset.fw = f.file;
     b.onclick = () => cambia(f);
     c.querySelector(".testo").append(b);

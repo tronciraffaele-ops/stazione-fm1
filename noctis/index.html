@@ -41,6 +41,7 @@ h2 { font: 14px/1.5 var(--pix); margin: 0; letter-spacing: 1px; color: var(--fla
 .azioni a.sim:hover { background: var(--flame2) }
 .azioni a.carica { color: var(--teal) }
 .vuoto { color: var(--mute) }
+details.vecchi { margin-top: 26px } details.vecchi summary { cursor: pointer; padding: 10px 0; color: var(--mute); font: 11px/1.6 var(--pix); letter-spacing: 1px }
 .bottonone { display: block; margin-top: 22px; background: var(--flame); color: #1a0f06; border-radius: 16px; padding: 20px; text-decoration: none }
 .bottonone:hover { background: var(--flame2) }
 .bottonone b { display: block; font: 12px/1.6 var(--pix); letter-spacing: 1px }
@@ -64,6 +65,7 @@ footer a { color: var(--mute) }
   <a class="bottonone" style="opacity:.85" href="../firmware/cardputer-cervello.bin" download><b>AGGIORNA IL CARDPUTER SENZA CAVO</b><span>1. Tocca qui: scarichi il file. 2. Collega il telefono al Wi-Fi «Cardputer» (password «strumenti»). 3. Apri 192.168.4.1/aggiorna, scegli il file e premi Carica.</span></a>
   <div class="sezione">I SYNTH</div>
   <div class="lista" id="lista"><p class="vuoto">Carico l'elenco…</p></div>
+  <details class="vecchi" id="vecchibox" hidden><summary>VERSIONI STABILI DI PRIMA</summary><p class="vuoto">Le ultime versioni provate su un FM-1 vero, per tornare indietro se una «in prova» dà problemi.</p><div class="lista" id="vecchi"></div></details>
 </main>
 <footer class="in">
   Si caricano con la <a href="../">Stazione FM-1</a> (Chrome su Android, cavo USB-C per dati). Suoni e codice nostri, costruiti sulla base fm1-base.
@@ -73,7 +75,7 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 const url = (p) => "../" + p;
 fetch("../firmware/elenco.json", { cache: "no-cache" }).then((r) => r.json()).then((L) => {
   const fw = L.firmware.slice().sort((a, b) => (a.ordine ?? 50) - (b.ordine ?? 50));
-  document.getElementById("lista").innerHTML = fw.map((f) => {
+  const scheda = (f) => {
     const a = [];
     if (f.simulatore) a.push(`<a class="sim" href="${esc(url(f.simulatore))}">▶ Simulatore</a>`);
     if (f.editor) a.push(`<a href="${esc(url(f.editor))}">Scene</a>`);
@@ -84,7 +86,10 @@ fetch("../firmware/elenco.json", { cache: "no-cache" }).then((r) => r.json()).th
     return `<article class="synth"><div class="schermo"><img src="${esc(url("firmware/" + f.logo))}" alt="Schermata di ${esc(f.nome)}"></div>` +
       `<div class="corpo"><div class="riga"><h2>${esc(f.nome)}</h2><span class="ver">${esc(f.versione)}</span></div>` +
       `<p class="cosa">${esc(f.cosa)}</p><div class="azioni">${a.join("")}</div></div></article>`;
-  }).join("");
+  };
+  document.getElementById("lista").innerHTML = fw.filter((f) => !f.vecchio).map(scheda).join("");
+  const v = fw.filter((f) => f.vecchio);
+  if (v.length) { document.getElementById("vecchi").innerHTML = v.map(scheda).join(""); document.getElementById("vecchibox").hidden = false; }
 }).catch(() => { document.getElementById("lista").innerHTML = '<p class="vuoto">Non riesco a leggere l\'elenco dei firmware. Controlla la connessione e ricarica.</p>'; });
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("../sw.js", { scope: "../" }).catch(() => {});
 </script>

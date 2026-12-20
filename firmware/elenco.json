@@ -137,7 +137,8 @@
    ],
    "ordine": 1,
    "guida": "guide/lumen2.pdf",
-   "simulatore": "simulatori/lumen2/"
+   "simulatore": "simulatori/lumen2/",
+   "vecchio": true
   },
   {
    "nome": "LUMEN2 (in prova)",
@@ -165,7 +166,8 @@
     "0.9.0",
     "0.99.99"
    ],
-   "ordine": 2
+   "ordine": 2,
+   "vecchio": true
   },
   {
    "nome": "LUMEN DRONE (in prova)",
@@ -193,7 +195,8 @@
    ],
    "ordine": 2,
    "guida": "guide/baba-oriley.pdf",
-   "simulatore": "simulatori/babaoriley/"
+   "simulatore": "simulatori/babaoriley/",
+   "vecchio": true
   },
   {
    "nome": "BABA O'RILEY (in prova)",
@@ -223,7 +226,8 @@
    ],
    "ordine": 3,
    "guida": "guide/farfy-son.pdf",
-   "simulatore": "simulatori/farfyson/"
+   "simulatore": "simulatori/farfyson/",
+   "vecchio": true
   },
   {
    "nome": "FARFY-SON (in prova)",
@@ -253,7 +257,8 @@
    ],
    "ordine": 4,
    "guida": "guide/ottocifre.pdf",
-   "simulatore": "simulatori/ottocifre/"
+   "simulatore": "simulatori/ottocifre/",
+   "vecchio": true
   },
   {
    "nome": "OTTOCIFRE 2 (in prova)",
