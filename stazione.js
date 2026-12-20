@@ -205,7 +205,16 @@ async function cambia(target) {
         try { await backupNow(acc, famNow); }
         catch (e) {
           if (famNow.key === "babaoriley2" && e && e.code === "stopped") log("backup BABA O'RILEY non risposto: procedo comunque con il caricamento");
-          else throw e;
+          /* (20/12) una copia delle scene che non riesce non deve bloccare il cambio di firmware (succedeva tornando a
+           * versioni vecchie): si dice perché e si chiede se andare avanti senza copia */
+          else {
+            const perche = e && e.message ? e.message : String(e);
+            log(`copia delle scene di ${famNow.nome} non riuscita: ${perche}`);
+            let avanti = false;
+            try { avanti = window.confirm(`Non riesco a copiare le scene di ${famNow.nome} che c'è adesso sull'FM-1.\n\n(${perche})\n\nCarico lo stesso ${target.nome} ${target.versione}? Le scene di ${famNow.nome} che non hai già copiato si possono perdere.`); } catch (_) { avanti = false; }
+            if (!avanti) throw new Error(`Fermato: le scene di ${famNow.nome} non si sono copiate e non ho caricato niente.`);
+            log("vado avanti senza copia, come chiesto");
+          }
         }
       }
     }
