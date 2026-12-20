@@ -110,7 +110,7 @@
    "nome": "AVARIA",
    "id": "FM-1_68",
    "magic": "AVBK",
-   "version": 1,
+   "version": 2,
    "ext": "avaria",
    "nota": "AVARIA ha scene sue: quelle degli altri firmware restano nel telefono e tornano quando rimetti uno di loro."
   },
@@ -290,13 +290,13 @@
   },
   {
    "nome": "AVARIA (in prova)",
-   "versione": "0.9.1",
-   "file": "avaria-0.9.1.fwsc",
+   "versione": "0.9.2",
+   "file": "avaria-0.9.2.fwsc",
    "famiglia": "avaria",
-   "cosa": "Lo strumento sperimentale ed estremo (nome provvisorio). CASO: l'onda che si ridisegna da sola. TRENI: impulsi dal battito alla nota. RETE: filtri ed echi che cantano senza sorgente. GUASTO: conti sbagliati apposta e memoria letta come suono. BOTTI: batteria a 12 colpi. Un limitatore tiene a bada l'uscita. IN PROVA: provato solo al simulatore, mai su un FM-1 vero; i preset non sono ancora tarati a orecchio. Parti col volume basso.",
+   "cosa": "Lo strumento sperimentale ed estremo (nome provvisorio). INTONATO NO/SI: senza intonazione ogni tasto è un suono diverso, non una nota. CASO: l'onda che si ridisegna da sola. TRENI: impulsi dal battito alla nota. BANCO: un mixer senza ingresso a 4 canali, i tasti aprono i ritorni. GUASTO: conti sbagliati apposta, memoria letta come suono, e i tuoi campioni dal telefono. ZOO: grilli, cicale, rane, modem, telegrafo, onde corte. BOTTI: batteria. Le scene della 0.9.0 e 0.9.1 non valgono più. IN PROVA: provato solo al simulatore, mai su un FM-1 vero; il carico stimato con tutto acceso è sopra il limite. Parti col volume basso.",
    "logo": "logo-avaria.svg",
    "serie": [
-    "0.9.0",
+    "0.9.2",
     "0.99.99"
    ],
    "ordine": 7
