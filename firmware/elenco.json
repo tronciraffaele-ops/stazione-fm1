@@ -141,6 +141,14 @@
    "version": 1,
    "ext": "ugola",
    "nota": "UGOLA ha scene sue: quelle degli altri firmware restano nel telefono e tornano quando rimetti uno di loro."
+  },
+  "miraggio": {
+   "nome": "MIRAGGIO",
+   "id": "FM-1_70",
+   "magic": "MGBK",
+   "version": 1,
+   "ext": "miraggio",
+   "nota": "MIRAGGIO ha scene sue: quelle degli altri firmware restano nel telefono e tornano quando rimetti uno di loro."
   }
  },
  "firmware": [
@@ -361,6 +369,19 @@
     "0.99.99"
    ],
    "ordine": 10
+  },
+  {
+   "nome": "MIRAGGIO (in prova)",
+   "versione": "0.9.0",
+   "file": "miraggio-0.9.0.fwsc",
+   "famiglia": "miraggio",
+   "cosa": "Lo strumento delle illusioni sonore (nome provvisorio): quello che suona non è quello che si sente. SPIRALE: scale che salgono per sempre. FANTASMA: note che nessuno suona. BATTITI: battiti che esistono solo in cuffia. RINCORSA: un ritmo che accelera senza fine. SCALINI: una batteria i cui colpi salgono a ogni battuta. Mandate ELICA (un'eco che sale a ogni giro) e BUCHI (un suono che continua sotto il rumore). Molte illusioni si sentono solo in cuffia. IN PROVA: provato solo al simulatore, mai su un FM-1 vero.",
+   "logo": "logo-miraggio.svg",
+   "serie": [
+    "0.9.0",
+    "0.99.99"
+   ],
+   "ordine": 11
   }
  ]
 }
