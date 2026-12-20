@@ -173,6 +173,14 @@
    "version": 1,
    "ext": "monocordo",
    "nota": "MONOCORDO ha scene sue: quelle degli altri firmware restano nel telefono e tornano quando rimetti uno di loro."
+  },
+  "bobina": {
+   "nome": "BOBINA",
+   "id": "FM-1_75",
+   "magic": "BOBK",
+   "version": 1,
+   "ext": "bobina",
+   "nota": "BOBINA ha scene sue: quelle degli altri firmware restano nel telefono e tornano quando rimetti uno di loro."
   }
  },
  "firmware": [
@@ -445,6 +453,19 @@
     "0.99.99"
    ],
    "ordine": 14
+  },
+  {
+   "nome": "BOBINA (in prova)",
+   "versione": "0.9.0",
+   "file": "bobina-0.9.0.fwsc",
+   "famiglia": "bobina",
+   "cosa": "Musica concreta (nome provvisorio): lo strumento registra se stesso su un nastro e ne fa anelli che accelerano e vanno al rovescio, montaggi a pezzi, due macchine che si sfasano piano e una stanza che lascia solo le sue risonanze. Parti OGGETTI, ANELLO, GIUNTE, FASE, STANZA; mandate REGISTRA (bobina di 6 s, anche eco a 4 testine) e CONSUMO (nastro vecchio). Sorgenti: la bobina, 4 campioni dal telefono e 4 suoni di fabbrica. IN PROVA: provato solo al simulatore, mai su un FM-1 vero; tarato coi numeri, non a orecchio.",
+   "logo": "logo-bobina.svg",
+   "serie": [
+    "0.9.0",
+    "0.99.99"
+   ],
+   "ordine": 15
   }
  ]
 }
