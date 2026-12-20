@@ -149,6 +149,14 @@
    "version": 1,
    "ext": "miraggio",
    "nota": "MIRAGGIO ha scene sue: quelle degli altri firmware restano nel telefono e tornano quando rimetti uno di loro."
+  },
+  "materia": {
+   "nome": "MATERIA",
+   "id": "FM-1_71",
+   "magic": "MTBK",
+   "version": 1,
+   "ext": "materia",
+   "nota": "MATERIA ha scene sue: quelle degli altri firmware restano nel telefono e tornano quando rimetti uno di loro."
   }
  },
  "firmware": [
@@ -382,6 +390,19 @@
     "0.99.99"
    ],
    "ordine": 11
+  },
+  {
+   "nome": "MATERIA (in prova)",
+   "versione": "0.9.0",
+   "file": "materia-0.9.0.fwsc",
+   "famiglia": "materia",
+   "cosa": "Oggetti che non possono esistere (nome provvisorio): una corda lunga un chilometro, una campana che si scioglie, un tubo che si allunga mentre ci soffi. URTI: batteria di oggetti che colpiscono, rimbalzano, si rompono, rotolano. CORDA, LASTRA, TUBO, ARCO: i tasti colpiscono, strofinano o soffiano, e la pressione cambia la materia. Mandate MOLLA e RETE di masse. IN PROVA: provato solo al simulatore, mai su un FM-1 vero; tarato coi numeri, non a orecchio.",
+   "logo": "logo-materia.svg",
+   "serie": [
+    "0.9.0",
+    "0.99.99"
+   ],
+   "ordine": 12
   }
  ]
 }
