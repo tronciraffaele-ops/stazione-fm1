@@ -157,6 +157,14 @@
    "version": 1,
    "ext": "glossa",
    "nota": "GLOSSA ha scene sue: quelle degli altri firmware restano nel telefono e tornano quando rimetti uno di loro."
+  },
+  "vivaio": {
+   "nome": "VIVAIO",
+   "id": "FM-1_73",
+   "magic": "VVBK",
+   "version": 1,
+   "ext": "vivaio",
+   "nota": "VIVAIO ha scene sue: quelle degli altri firmware restano nel telefono e tornano quando rimetti uno di loro."
   }
  },
  "firmware": [
@@ -403,6 +411,19 @@
     "0.99.99"
    ],
    "ordine": 12
+  },
+  {
+   "nome": "VIVAIO (in prova)",
+   "versione": "0.9.0",
+   "file": "vivaio-0.9.0.fwsc",
+   "famiglia": "vivaio",
+   "cosa": "Cinque piccoli mondi che suonano da soli (nome provvisorio): tu metti i semi, cambi la regola o il clima, e la musica continua a crescere e a cambiare. VITA: batteria che vive (gioco della vita). REGOLA: automa a una riga con le 256 regole. STORMO: uccelli che volano attorno ai tasti tenuti. PREDE: prede e predatori. PIANTA: piante che crescono dal tasto. Mandate NIDO e BOSCO. La pressione affolla il mondo. IN PROVA: provato solo al simulatore, mai su un FM-1 vero; tarato coi numeri, non a orecchio.",
+   "logo": "logo-vivaio.svg",
+   "serie": [
+    "0.9.0",
+    "0.99.99"
+   ],
+   "ordine": 13
   }
  ]
 }
