@@ -513,19 +513,6 @@
    "ordine": 16
   },
   {
-   "nome": "NODO (in prova)",
-   "versione": "0.9.0",
-   "file": "nodo-0.9.0.fwsc",
-   "famiglia": "nodo",
-   "cosa": "La FM fatta solo di seni (nome provvisorio), dal seno più puro fino agli anelli che tornano su se stessi e vanno nel caos. MICRO-FM: batteria di colpi fatti di seni. PURA: un seno che si accende di armoniche a tempo. ANELLO: tre seni che si modulano in cerchio, dalle campane al caos. SCANSIONE: modulazione che passa lo zero e diventa ritmo. SPILLO: un sub sotto una coppia di seni acutissimi. Mandate TAGLIO (fette a tempo, gelo e bit-crush) e HAAS. IN PROVA: provato solo al simulatore, mai su un FM-1 vero; tarato coi numeri, non a orecchio.",
-   "logo": "logo-nodo.svg",
-   "serie": [
-    "0.9.0",
-    "0.99.99"
-   ],
-   "ordine": 19
-  },
-  {
    "nome": "CODICE (in prova)",
    "versione": "0.9.1",
    "file": "codice-0.9.1.fwsc",
@@ -550,6 +537,19 @@
     "0.99.99"
    ],
    "ordine": 18
+  },
+  {
+   "nome": "NODO (in prova)",
+   "versione": "0.9.1",
+   "file": "nodo-0.9.1.fwsc",
+   "famiglia": "nodo",
+   "cosa": "FM pura agli estremi: anello a tre operatori, TZFM, modulanti estreme; ora con grafica a test pattern, VISIVO e modulante dai dati grezzi del telefono. IN PROVA: provato solo al simulatore, mai su un FM-1 vero; tarato coi numeri, non a orecchio.",
+   "logo": "logo-nodo.svg",
+   "serie": [
+    "0.9.0",
+    "0.99.99"
+   ],
+   "ordine": 19
   }
  ]
 }
