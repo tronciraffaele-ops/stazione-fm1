@@ -513,19 +513,6 @@
    "ordine": 16
   },
   {
-   "nome": "ZERO (in prova)",
-   "versione": "0.9.0",
-   "file": "zero-0.9.0.fwsc",
-   "famiglia": "zero",
-   "cosa": "Lo strumento che suona con quasi niente (nome provvisorio): seni purissimi, battimenti che si sentono nella testa, rumore stretto in una fessura, impulsi e silenzi a tempo. SCATTI: batteria di click, ping e sub minimi. BATTITI: due seni che battono, diversi in ogni orecchio. SPINA: da 2 a 6 seni acutissimi. CAMPO: rumore in due bande strettissime. METRO: impulsi regolari con buchi. Mandate FASE (il destro sfasato e ritardato) e VUOTO (silenzio assoluto a tempo). Da sentire in cuffia; gli acuti sono protetti per le orecchie. IN PROVA: provato solo al simulatore, mai su un FM-1 vero; tarato coi numeri, non a orecchio.",
-   "logo": "logo-zero.svg",
-   "serie": [
-    "0.9.0",
-    "0.99.99"
-   ],
-   "ordine": 18
-  },
-  {
    "nome": "NODO (in prova)",
    "versione": "0.9.0",
    "file": "nodo-0.9.0.fwsc",
@@ -550,6 +537,19 @@
     "0.99.99"
    ],
    "ordine": 17
+  },
+  {
+   "nome": "ZERO (in prova)",
+   "versione": "0.9.1",
+   "file": "zero-0.9.1.fwsc",
+   "famiglia": "zero",
+   "cosa": "Battimenti, campi di seni e silenzi: psicoacustica a impulsi e vuoti; ora con grafica a test pattern, VISIVO, metro a tempo e bit dai dati grezzi del telefono. IN PROVA: provato solo al simulatore, mai su un FM-1 vero; tarato coi numeri, non a orecchio.",
+   "logo": "logo-zero.svg",
+   "serie": [
+    "0.9.0",
+    "0.99.99"
+   ],
+   "ordine": 18
   }
  ]
 }
