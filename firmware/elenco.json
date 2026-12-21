@@ -513,19 +513,6 @@
    "ordine": 16
   },
   {
-   "nome": "CODICE (in prova)",
-   "versione": "0.9.0",
-   "file": "codice-0.9.0.fwsc",
-   "famiglia": "codice",
-   "cosa": "Dati, sinusoidi pure e click di un campione (nome provvisorio): bit che diventano ritmo, come i segnali di prova e i codici a barre. IMPULSI: batteria di click, burst e ping. SINE: seni purissimi con un secondo seno che batte. DATI: una parola di bit letta a tempo. COPPIA: un sub e uno spillo acuto nello stesso colpo. SCATTO: salti di frequenza. Mandate TAGLIO (fette a tempo che si congelano) e HAAS (spazio stretto fra le orecchie). Gli acuti sono protetti per le orecchie. IN PROVA: provato solo al simulatore, mai su un FM-1 vero; tarato coi numeri, non a orecchio.",
-   "logo": "logo-codice.svg",
-   "serie": [
-    "0.9.0",
-    "0.99.99"
-   ],
-   "ordine": 17
-  },
-  {
    "nome": "ZERO (in prova)",
    "versione": "0.9.0",
    "file": "zero-0.9.0.fwsc",
@@ -550,6 +537,19 @@
     "0.99.99"
    ],
    "ordine": 19
+  },
+  {
+   "nome": "CODICE (in prova)",
+   "versione": "0.9.1",
+   "file": "codice-0.9.1.fwsc",
+   "famiglia": "codice",
+   "cosa": "Ritmi di dati, codici a barre e segnali di prova: clic, seni puri, rumore a bit; ora con grafica a test pattern, VISIVO, tempo sincronizzato e dati grezzi dal telefono. IN PROVA: provato solo al simulatore, mai su un FM-1 vero; tarato coi numeri, non a orecchio.",
+   "logo": "logo-codice.svg",
+   "serie": [
+    "0.9.0",
+    "0.99.99"
+   ],
+   "ordine": 17
   }
  ]
 }
