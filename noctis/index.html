@@ -74,13 +74,14 @@ footer a { color: var(--mute) }
 <script>
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const url = (p) => "../" + p;
-fetch("../firmware/elenco.json", { cache: "no-cache" }).then((r) => r.json()).then((L) => {
+Promise.all([fetch("../firmware/elenco.json", { cache: "no-cache" }).then((r) => r.json()), fetch("guide.json", { cache: "no-cache" }).then((r) => r.ok ? r.json() : {}).catch(() => ({}))]).then(([L, GW]) => {
   const fw = L.firmware.slice().sort((a, b) => (a.ordine ?? 50) - (b.ordine ?? 50));
   const scheda = (f) => {
     const a = [];
     if (f.simulatore) a.push(`<a class="sim" href="${esc(url(f.simulatore))}">▶ Simulatore</a>`);
     if (f.editor) a.push(`<a href="${esc(url(f.editor))}">Scene</a>`);
-    if (f.guida_web) a.push(`<a href="${esc(url(f.guida_web))}">Guida</a>`);
+    const gw = f.guida_web || GW[f.famiglia];
+    if (gw) a.push(`<a href="${esc(url(gw))}">Guida</a>`);
     if (f.guida) a.push(`<a href="${esc(url(f.guida))}" target="_blank" rel="noopener">Guida PDF</a>`);
     if (f.guida_en) a.push(`<a href="${esc(url(f.guida_en))}" target="_blank" rel="noopener">Guide EN</a>`);
     a.push(`<a class="carica" href="../">Carica sull'FM-1</a>`);
