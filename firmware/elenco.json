@@ -234,8 +234,8 @@
   },
   {
    "nome": "LUMEN2 (in prova)",
-   "versione": "0.2.15",
-   "file": "lumen2-0.2.15.fwsc",
+   "versione": "0.2.16",
+   "file": "lumen2-0.2.16.fwsc",
    "famiglia": "lumen2",
    "cosa": "Il nostro LUMEN, rifatto da capo con suoni tutti nostri: DRONE, AURA (FM a due operatori), BASS (11 modelli), LEAD e NOCTIS DRUM, con ECO e NUVOLA. Armonia, arpeggiatori, sequencer a 64 passi per strumento, batteria a 32 passi, EVOLVE e CHAOS, LFO, 16 scene. HOME come BABA: K1 volume, K2 timbro, K3 ECO, K4 NUVOLA della parte in uso. SYNC: manda o segue il clock MIDI (USB, Bluetooth; in ingresso anche dal jack), per suonare a tempo con un altro strumento. Novità: GIRO (successioni di accordi, anche una tua), EVOLVE più musicale, LEGATI (scala e tempo uguali fra due FM-1), controllo dal telefono, tastiera SMK-25 e Cardputer.",
    "logo": "logo-lumen2.png",
@@ -292,8 +292,8 @@
   },
   {
    "nome": "BABA O'RILEY (in prova)",
-   "versione": "0.9.18",
-   "file": "baba-oriley-0.9.18.fwsc",
+   "versione": "0.9.19",
+   "file": "baba-oriley-0.9.19.fwsc",
    "famiglia": "babaoriley2",
    "cosa": "Omaggio a Terry Riley (A Rainbow in Curved Air e In C), rifatto sullo scheletro comune NOCTIS: 10 organi combo con la pagina delle linguette, string machine, synth analogici mono, poly e parafonici, clavicembalo elettrico, sitar e lamelle, harmonium e tambura, 4 kit di percussioni con 108 ritmi. TIME LAG a nastro (1,5, 3 o 6 secondi) con FREEZE e SFASA, molla, temperamenti, i 53 moduli di In C anche suonati insieme (GUIDATA, ESECUTORI), 20 arpeggiatori e nastri, sequencer a 32 passi. Le parti allo stesso volume, uscita pulita. SYNC: manda o segue il clock MIDI (USB, Bluetooth; in ingresso anche dal jack), per suonare a tempo con un altro strumento; provata su due FM-1 veri via Bluetooth, e dopo PLAY chi segue parte insieme a chi manda. IN PROVA (non ancora provata su un FM-1 vero): con GIRO, EVOLVE nuovo, LEGATI, NOTE BT, controllo dal telefono, tastiera SMK-25 e Cardputer. Se qualcosa non va, rimetti la versione stabile qui accanto.",
    "logo": "logo-baba-oriley.png",
@@ -323,8 +323,8 @@
   },
   {
    "nome": "FARFY-SON (in prova)",
-   "versione": "0.9.14",
-   "file": "farfy-son-0.9.14.fwsc",
+   "versione": "0.9.15",
+   "file": "farfy-son-0.9.15.fwsc",
    "famiglia": "farfyson3",
    "cosa": "Le tastiere italiane degli anni '60 e '70 in sintesi, rifatte sullo scheletro comune NOCTIS: 12 organi combo a divisori con le linguette, string machine, synth italiani mono, poly e parafonici, piani elettrici (Davoli a lamelle), organetti e fisarmonica, l'unità ritmica da balera con 16 ritmi e l'accompagnamento a un dito, una drum machine a 6 kit, eco a tamburo e molla. Le cinque famiglie allo stesso volume, sei stili, 16 scene. IN PROVA (non ancora provata su un FM-1 vero): con SYNC (manda o segue il clock MIDI), GIRO, EVOLVE nuovo, LEGATI, NOTE BT, controllo dal telefono coi passi di batteria e sequenza, tastiera SMK-25 e Cardputer. Se qualcosa non va, rimetti la versione stabile qui accanto.",
    "logo": "logo-farfy-son.png",
@@ -354,8 +354,8 @@
   },
   {
    "nome": "OTTOCIFRE 2 (in prova)",
-   "versione": "0.9.20",
-   "file": "ottocifre-0.9.20.fwsc",
+   "versione": "0.9.21",
+   "file": "ottocifre-0.9.21.fwsc",
    "famiglia": "ottocifre2",
    "cosa": "L'orchestrina giocattolo lo-fi rifatta da noi sullo scheletro comune NOCTIS: la calcolatrice che suona (17 preset), la distorsione di fase coi DCW a 8 tappe, un campionatore a 8 bit con 4 posti salvati, la batteria giocattolo con 15 kit, eco a 8 bit e altoparlantino, EPOCA col suono del chip vero. Editor dei campioni dal computer. IN PROVA (non ancora provata su un FM-1 vero): con GIRO, EVOLVE nuovo, LEGATI, NOTE BT, controllo dal telefono, tastiera SMK-25 e Cardputer. In più i campioni negli slot dal telefono (pagina di controllo, parte CAMPIONE), col cavo o col Bluetooth. Se qualcosa non va, rimetti la versione stabile qui accanto.",
    "logo": "logo-ottocifre.png",
