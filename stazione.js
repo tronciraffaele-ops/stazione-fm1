@@ -73,9 +73,13 @@ async function midi() {
   }
   return access;
 }
+/* (23/12) due famiglie possono avere lo stesso numero (ZAVOD 0.1 e ZAVOD di oggi, POLLAIO 1.x e quello di oggi): si guarda
+ * la versione («formato»). Prima vinceva sempre la vecchia, e la copia delle scene di ZAVOD falliva. */
 const famOf = (identity) => {
-  for (const [k, f] of Object.entries(LIST.famiglie)) if (identity && identity.startsWith(f.id)) return { key: k, ...f };
-  return null;
+  const c = Object.entries(LIST.famiglie).filter(([, f]) => identity && identity.startsWith(f.id)).map(([k, f]) => ({ key: k, ...f }));
+  if (c.length < 2) return c[0] || null;
+  const dentro = c.find((f) => { const v = verOf(identity, f); return f.formato && v && vnum(v) >= vnum(vparse(f.formato[0])) && vnum(v) <= vnum(vparse(f.formato[1])); });
+  return dentro || c.find((f) => !f.formato) || c[0];
 };
 const IS_STOCK = (p) => /^FM-1_0\d\d$/.test(p || "") && p !== "FM-1_099";
 // i nomi dei firmware che non sono in elenco (quelli che conosciamo)
@@ -301,7 +305,9 @@ async function restoreFile(file) {
   if (!file || busy) return;
   const raw = new Uint8Array(await file.arrayBuffer());
   const ext = (file.name.split(".").pop() || "").toLowerCase();
-  const ent = Object.entries(LIST.famiglie).find(([, f]) => f.ext === ext);
+  const poss = Object.entries(LIST.famiglie).filter(([, f]) => f.ext === ext);   /* (23/12) più famiglie con la stessa estensione: quella che sa leggere il file */
+  const legge = ([k, f]) => { try { const p = pbOf({ key: k, ...f }); p.parse(p.split(raw).image); return true; } catch (_) { return false; } };
+  const ent = poss.find(legge) || poss[poss.length - 1];
   if (!ent) { say(`Non so di che firmware sia «${esc(file.name)}». Scegli un file .${esc(Object.values(LIST.famiglie).map((f) => f.ext).join(" o ."))}.`, "err"); return; }
   const [k, f] = ent, pb = pbOf({ key: k, ...f });
   let image;
@@ -350,7 +356,9 @@ async function start() {
   LIST.firmware.sort((a, b) => (a.ordine ?? 50) - (b.ordine ?? 50));   /* (LUMEN sempre in cima: «ordine» in elenco.json) */
   const grid = $("lista");
   for (const f of LIST.firmware) {
-    try { const b = new Uint8Array(await (await fetch("firmware/" + f.file)).arrayBuffer()); f.product = productOf(b); f.size = b.length; } catch (_) { f.product = ""; }
+    /* (23/12) l'identità si sa già (famiglia + versione): prima, per scriverla, si scaricavano tutti i firmware uno dopo
+     * l'altro (15 MB) e l'elenco compariva solo alla fine */
+    f.product = LIST.famiglie[f.famiglia].id + vparse(f.versione).map((n) => String(n).padStart(2, "0")).join("");
     const c = document.createElement("article"); c.className = "fw"; c.dataset.product = f.product;
     c.innerHTML = (f.logo ? `<img class="logo" src="firmware/${esc(f.logo)}" alt="La schermata d'avvio di ${esc(f.nome)}" width="240" height="240">` : "") +
       `<div class="testo"><h3>${esc(f.nome)} <small>${esc(f.versione)}</small></h3><p>${esc(f.cosa)}</p>` +
@@ -377,11 +385,24 @@ async function start() {
     catch (e) { say(esc(e.message), "err"); } finally { setBusy(false); }
   };
   await listScene();
+  scorta();
   if (!navigator.requestMIDIAccess) { say("Questo browser non ha il MIDI per le pagine web: apri la pagina in Chrome.", "err"); return; }
   // il permesso già dato: la pagina si collega da sola e legge l'FM-1 appena lo attacchi
   try {
     const st = await navigator.permissions.query({ name: "midi", sysex: true });
     if (st.state === "granted") watchPlug(await midi());
+  } catch (_) {}
+}
+
+// i firmware nel telefono, per usarli anche senza internet: con calma, dopo, e solo quelli che non ci sono già
+async function scorta() {
+  if (!("caches" in window)) return;
+  try {
+    await navigator.serviceWorker?.ready;
+    for (const f of LIST.firmware) for (const file of [f.file, f.risorse]) {
+      if (!file || await caches.match("firmware/" + file)) continue;
+      await fetch("firmware/" + file).then((r) => r.arrayBuffer());
+    }
   } catch (_) {}
 }
 
